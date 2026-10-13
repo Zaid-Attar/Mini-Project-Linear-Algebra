@@ -1,5 +1,7 @@
 build/
 .cache/
+output/
+examples/output/
 *.exe
 !README.md
 implement.md

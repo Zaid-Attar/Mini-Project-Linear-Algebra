@@ -7,7 +7,7 @@
 #include <iostream>
 #include <cstddef>
 #include <utility>
-#include <lasc/matrix.hpp>
+#include "matrix.hpp"
 
 namespace lasc {
 

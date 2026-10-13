@@ -1,8 +1,8 @@
 #include <cassert>
 #include <iostream>
-#include <lasc/field_element.hpp>
-#include <lasc/matrix.hpp>
-#include <lasc/vector.hpp>
+#include "../include/lasc/field_element.hpp"
+#include "../include/lasc/matrix.hpp"
+#include "../include/lasc/vector.hpp"
 
 void test_vector_basic_operations() {
   using F31 = lasc::FieldElement<31>;
