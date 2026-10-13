@@ -21,7 +21,7 @@ target_include_directories(lasc INTERFACE
 add_executable(field_element_demo examples/field_element_demo.cpp)
 target_link_libraries(field_element_demo PRIVATE lasc)
 
-add_executable(vector_demo examples/vector_interactive_demo.cpp)
+add_executable(vector_demo examples/vector_demo.cpp)
 target_link_libraries(vector_demo PRIVATE lasc)
 
 # Tests executable
