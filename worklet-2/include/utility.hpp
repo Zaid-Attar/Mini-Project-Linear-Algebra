@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-#include "matrix.hpp"
+#include "lasc/matrix.hpp"
 
 namespace lasc
 {
