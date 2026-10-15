@@ -1,10 +1,9 @@
 #include <cassert>
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 
 #include "secret_sharing.hpp"
-
-using std::cout;
 
 int main() {
   using Field = lasc::FieldElement<17>;
@@ -14,26 +13,48 @@ int main() {
   // Create 3 additive shares.
   auto shares = lasc::share(secret, 3);
 
-  // Verify that exactly 3 shares were created.
   assert(shares.size() == 3);
 
-  // Reconstruct the secret from the shares.
+  // Reconstruct using the Worklet 3 function.
   Field reconstructed = lasc::reconstruct(shares);
 
-  // Reconstruction must recover the original secret.
   assert(reconstructed == secret);
 
-  cout << "Secret: " << secret << '\n';
+  std::cout << "Secret: " << secret << '\n';
 
-  cout << "Shares: ";
+  std::cout << "Shares: ";
   for (const auto& s : shares) {
-    cout << s << ' ';
+    std::cout << s << ' ';
   }
-  cout << '\n';
+  std::cout << '\n';
 
-  cout << "Reconstructed: " << reconstructed << '\n';
+  std::cout << "Reconstructed secret: "
+            << reconstructed << '\n';
 
-  cout << "Secret sharing and reconstruction test passed!\n";
+  // Test invalid share count.
+  bool share_error = false;
+
+  try {
+    lasc::share(secret, 1);
+  } catch (const std::invalid_argument&) {
+    share_error = true;
+  }
+
+  assert(share_error);
+
+  // Test reconstruction with zero shares.
+  bool reconstruct_error = false;
+
+  try {
+    std::vector<Field> empty_shares;
+    lasc::reconstruct(empty_shares);
+  } catch (const std::invalid_argument&) {
+    reconstruct_error = true;
+  }
+
+  assert(reconstruct_error);
+
+  std::cout << "Secret sharing and reconstruction tests passed!\n";
 
   return 0;
 }

@@ -11,6 +11,16 @@
 
 namespace lasc {
 
+// Creates additive shares of a secret.
+//
+// The generated shares satisfy:
+//
+//     share[0] + share[1] + ... + share[n-1] = secret
+//
+// in the finite field modulo P.
+//
+// The first n-1 shares are random. The final share is chosen so that
+// the sum of all shares reconstructs the original secret.
 template <std::uint64_t P>
 std::vector<FieldElement<P>> share(
     const FieldElement<P>& secret,
@@ -26,29 +36,34 @@ std::vector<FieldElement<P>> share(
   std::vector<Field> shares;
   shares.reserve(number_of_shares);
 
-  // Random generator for choosing the first n-1 shares.
   std::random_device rd;
   std::mt19937_64 generator(rd());
 
   std::uniform_int_distribution<std::uint64_t> distribution(
       0, P - 1);
 
-  // Sum of the randomly generated shares.
   Field sum = Field::zero();
 
-  // Generate first n-1 random shares.
+  // Generate the first n-1 random shares.
   for (std::size_t i = 0; i < number_of_shares - 1; ++i) {
     Field random_share(distribution(generator));
+
     shares.push_back(random_share);
     sum += random_share;
   }
 
-  // Final share makes the total equal to the secret.
+  // Choose the final share so that the total equals the secret.
   shares.push_back(secret - sum);
 
   return shares;
 }
 
+// Reconstructs a secret by adding all additive shares.
+//
+//     secret = share[0] + share[1] + ... + share[n-1]
+//
+// All arithmetic is performed by FieldElement<P>, so the addition
+// automatically takes place modulo P.
 template <std::uint64_t P>
 FieldElement<P> reconstruct(
     const std::vector<FieldElement<P>>& shares) {
@@ -60,8 +75,8 @@ FieldElement<P> reconstruct(
 
   FieldElement<P> secret = FieldElement<P>::zero();
 
-  for (const auto& share : shares) {
-    secret += share;
+  for (const auto& current_share : shares) {
+    secret += current_share;
   }
 
   return secret;
