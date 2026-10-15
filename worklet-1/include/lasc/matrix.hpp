@@ -26,7 +26,7 @@ class Matrix {
 
   // Construct a rows x cols matrix, default-initialized (zeros)
   Matrix(size_t rows, size_t cols) 
-      : rows_(rows), cols_(cols), data_(rows * cols, T::zero()) {
+      : rows_(rows), cols_(cols), data_(rows * cols, T()) {
     if (rows == 0 || cols == 0) {
       throw MatrixDimensionError("Matrix dimensions must be greater than zero");
     }
