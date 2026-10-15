@@ -1,5 +1,5 @@
 #include <iostream>
-#include <lasc/field_element.hpp>
+#include "../include/lasc/field_element.hpp"
 
 int main() {
   std::cout << "========================================\n";
