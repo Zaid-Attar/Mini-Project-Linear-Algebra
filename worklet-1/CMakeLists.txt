@@ -17,12 +17,19 @@ target_include_directories(lasc INTERFACE
   $<INSTALL_INTERFACE:include>
 )
 
-# Demo executable
+# Demo executables
 add_executable(field_element_demo examples/field_element_demo.cpp)
 target_link_libraries(field_element_demo PRIVATE lasc)
+
+add_executable(vector_demo examples/vector_demo.cpp)
+target_link_libraries(vector_demo PRIVATE lasc)
 
 # Tests executable
 enable_testing()
 add_executable(test_field_element tests/test_field_element.cpp)
 target_link_libraries(test_field_element PRIVATE lasc)
 add_test(NAME test_field_element COMMAND test_field_element)
+
+add_executable(test_vector tests/test_vector.cpp)
+target_link_libraries(test_vector PRIVATE lasc)
+add_test(NAME test_vector COMMAND test_vector)
