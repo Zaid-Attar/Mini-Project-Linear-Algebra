@@ -10,3 +10,4 @@ implement.md
 skills-lock.json
 graphify-out
 build_asan/
+*.txt
