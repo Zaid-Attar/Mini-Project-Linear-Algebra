@@ -6,3 +6,5 @@ examples/output/
 !README.md
 implement.md
 !BUILD_AND_TEST.md
+.*
+skills-lock.json
