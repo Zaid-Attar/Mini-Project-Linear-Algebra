@@ -1,0 +1,344 @@
+================================================================================
+               WORKLET-1 PROJECT CONTEXT & GRAPH REPORT
+     Prepared for Automated Agent Ingestion & Architecture Continuity
+================================================================================
+
+1. EXECUTIVE SUMMARY & REPOSITORY OVERVIEW
+--------------------------------------------------------------------------------
+Repository Path: /home/trushant/trushant/Mini-Project-Linear-Algebra-/worklet-1
+Project Name:    lasc (Linear Algebra with Scientific/Finite-Field Computation)
+Language/Std:    C++17 (Header-Only Library Architecture)
+Build System:    CMake 3.16+ (or direct g++/clang++ compilation)
+Primary Modules: - FieldElement: Modular arithmetic over finite field F_p
+                 - Vector:       N-dimensional vector templated on scalar type T
+                 - Matrix:       2D matrix templated on scalar type T
+                 - TestFramework: Lightweight single-header testing framework
+
+2. GRAPHIFY KNOWLEDGE GRAPH METRICS
+--------------------------------------------------------------------------------
+Total Graph Nodes:       129
+Total Graph Links/Edges: 211
+Extraction Confidence:   100% EXTRACTED (deterministic AST parsing, 0 tokens)
+Central God Nodes (Most connected abstractions):
+  1. Vector (18 connections)
+  2. TEST_CASE() (15 connections)
+  3. FieldElement (13 connections)
+  4. Matrix (13 connections)
+  5. TestRegistry (7 connections)
+  6. operator+() (7 connections)
+  7. operator==() (6 connections)
+  8. TestCase (5 connections)
+
+3. FILE MANIFEST & COMPONENT ROLES
+--------------------------------------------------------------------------------
+File: include/lasc/field_element.hpp
+  Role: Core header: Finite field arithmetic F_p (p prime). Normalization, Extended Euclid inverse, arithmetic operators.
+File: include/lasc/vector.hpp
+  Role: Core header: Generic Vector<T> template with vector algebra (add, sub, scale, dot) and matrix conversions.
+File: include/lasc/matrix.hpp
+  Role: Core header: Generic Matrix<T> template with 2D grid storage, rows/cols, transpose, and matrix addition.
+File: tests/test_framework.hpp
+  Role: Utility header: Custom lightweight unit test framework (TEST_CASE, ASSERT_EQUALS, ASSERT_TRUE, ASSERT_THROWS).
+File: examples/field_element_demo.cpp
+  Role: Demo application showcasing F_7 arithmetic, inverse calculation, and zero-division error handling.
+File: examples/vector_demo.cpp
+  Role: Demo application demonstrating Vector<FieldElement<7>> and Vector<double> operations.
+File: examples/matrix_demo.cpp
+  Role: Demo application demonstrating Matrix operations and vector-matrix conversions.
+File: tests/test_field_element.cpp
+  Role: Unit test suite for FieldElement covering field axioms, normalization, inverses, and edge cases in F_7 and F_11.
+File: tests/test_vector.cpp
+  Role: Unit test suite for Vector covering dimension validation, dot products, commutativity, scalar scaling, and F_7 wrap.
+File: tests/test_matrix.cpp
+  Role: Unit test suite for Matrix covering dimensions, transposition, addition, and equality checks.
+File: CMakeLists.txt
+  Role: Build configuration declaring the interface library "lasc" and demo/test executables.
+File: BUILD_AND_TEST.md
+  Role: Build and execution guide with step-by-step commands for CMake and g++.
+File: README.md
+  Role: Project documentation covering architecture, mathematical guarantees, and design principles.
+
+4. COMPLETE MODULE INCLUDE & IMPORT DEPENDENCY GRAPH
+--------------------------------------------------------------------------------
+Format: [Source File] --imports--> [Target Header] (Source Location)
+  examples/field_element_demo.cpp:L1    | field_element_demo.cpp -> iostream
+  examples/field_element_demo.cpp:L2    | field_element_demo.cpp -> field_element.hpp
+  examples/matrix_demo.cpp:L1    | matrix_demo.cpp -> iostream
+  examples/matrix_demo.cpp:L2    | matrix_demo.cpp -> matrix.hpp
+  examples/matrix_demo.cpp:L3    | matrix_demo.cpp -> field_element.hpp
+  examples/matrix_demo.cpp:L4    | matrix_demo.cpp -> vector.hpp
+  examples/matrix_demo.cpp:L5    | matrix_demo.cpp -> vector
+  examples/vector_demo.cpp:L1    | vector_demo.cpp -> iostream
+  examples/vector_demo.cpp:L2    | vector_demo.cpp -> field_element.hpp
+  examples/vector_demo.cpp:L3    | vector_demo.cpp -> matrix.hpp
+  examples/vector_demo.cpp:L4    | vector_demo.cpp -> vector.hpp
+  include/lasc/field_element.hpp:L4    | field_element.hpp -> cassert
+  include/lasc/field_element.hpp:L5    | field_element.hpp -> cstdint
+  include/lasc/field_element.hpp:L6    | field_element.hpp -> iostream
+  include/lasc/field_element.hpp:L7    | field_element.hpp -> stdexcept
+  include/lasc/field_element.hpp:L8    | field_element.hpp -> string
+  include/lasc/field_element.hpp:L9    | field_element.hpp -> type_traits
+  include/lasc/matrix.hpp:L4    | matrix.hpp -> vector
+  include/lasc/matrix.hpp:L5    | matrix.hpp -> stdexcept
+  include/lasc/matrix.hpp:L6    | matrix.hpp -> iostream
+  include/lasc/matrix.hpp:L7    | matrix.hpp -> iomanip
+  include/lasc/vector.hpp:L10   | vector.hpp -> matrix.hpp
+  include/lasc/vector.hpp:L4    | vector.hpp -> vector
+  include/lasc/vector.hpp:L5    | vector.hpp -> initializer_list
+  include/lasc/vector.hpp:L6    | vector.hpp -> stdexcept
+  include/lasc/vector.hpp:L7    | vector.hpp -> iostream
+  include/lasc/vector.hpp:L8    | vector.hpp -> cstddef
+  include/lasc/vector.hpp:L9    | vector.hpp -> utility
+  tests/test_field_element.cpp:L1    | test_field_element.cpp -> test_framework.hpp
+  tests/test_field_element.cpp:L2    | test_field_element.cpp -> field_element.hpp
+  tests/test_framework.hpp:L4    | test_framework.hpp -> iostream
+  tests/test_framework.hpp:L5    | test_framework.hpp -> string
+  tests/test_framework.hpp:L6    | test_framework.hpp -> vector
+  tests/test_framework.hpp:L7    | test_framework.hpp -> functional
+  tests/test_matrix.cpp:L1    | test_matrix.cpp -> test_framework.hpp
+  tests/test_matrix.cpp:L2    | test_matrix.cpp -> field_element.hpp
+  tests/test_matrix.cpp:L3    | test_matrix.cpp -> matrix.hpp
+  tests/test_vector.cpp:L1    | test_vector.cpp -> test_framework.hpp
+  tests/test_vector.cpp:L2    | test_vector.cpp -> field_element.hpp
+  tests/test_vector.cpp:L3    | test_vector.cpp -> matrix.hpp
+  tests/test_vector.cpp:L4    | test_vector.cpp -> vector.hpp
+
+5. FUNCTION & METHOD CALL GRAPH (CALLERS & CALLEES)
+--------------------------------------------------------------------------------
+Format: [Source Location] | [Caller Symbol] --calls--> [Callee Symbol]
+  include/lasc/field_element.hpp:L114  | .zero() -> .FieldElement()
+  include/lasc/field_element.hpp:L151  | .inverse() -> extended_euclid_inverse()
+  include/lasc/field_element.hpp:L151  | .inverse() -> .from_canonical()
+  include/lasc/field_element.hpp:L156  | .operator-() -> .FieldElement()
+  include/lasc/field_element.hpp:L156  | .operator-() -> .from_canonical()
+  include/lasc/field_element.hpp:L166  | operator+() -> .from_canonical()
+  include/lasc/field_element.hpp:L184  | operator+() -> .is_zero()
+  include/lasc/field_element.hpp:L185  | operator+() -> .DivisionByZeroError()
+  include/lasc/field_element.hpp:L187  | operator+() -> .inverse()
+  include/lasc/field_element.hpp:L214  | operator+() -> .FieldElement()
+  include/lasc/field_element.hpp:L56   | extended_euclid_inverse() -> .DivisionByZeroError()
+  include/lasc/matrix.hpp:L31   | .Matrix() -> .MatrixDimensionError()
+  include/lasc/matrix.hpp:L90   | .operator+() -> .MatrixDimensionError()
+  include/lasc/vector.hpp:L109  | ._check_compatible() -> .size()
+  include/lasc/vector.hpp:L110  | ._check_compatible() -> .VectorDimensionError()
+  include/lasc/vector.hpp:L121  | .add() -> ._check_compatible()
+  include/lasc/vector.hpp:L123  | .add() -> .size()
+  include/lasc/vector.hpp:L127  | .add() -> .Vector()
+  include/lasc/vector.hpp:L131  | .operator+() -> .add()
+  include/lasc/vector.hpp:L136  | .sub() -> ._check_compatible()
+  include/lasc/vector.hpp:L138  | .sub() -> .size()
+  include/lasc/vector.hpp:L142  | .sub() -> .Vector()
+  include/lasc/vector.hpp:L146  | .operator+() -> .sub()
+  include/lasc/vector.hpp:L152  | .operator+() -> .size()
+  include/lasc/vector.hpp:L156  | .operator+() -> .Vector()
+  include/lasc/vector.hpp:L162  | .scale() -> .size()
+  include/lasc/vector.hpp:L166  | .scale() -> .Vector()
+  include/lasc/vector.hpp:L170  | .operator+() -> .scale()
+  include/lasc/vector.hpp:L174  | operator==() -> .scale()
+  include/lasc/vector.hpp:L180  | .dot() -> ._check_compatible()
+  include/lasc/vector.hpp:L182  | .dot() -> .size()
+  include/lasc/vector.hpp:L192  | .to_row_matrix() -> .empty()
+  include/lasc/vector.hpp:L193  | .to_row_matrix() -> .VectorDimensionError()
+  include/lasc/vector.hpp:L201  | .to_col_matrix() -> .empty()
+  include/lasc/vector.hpp:L202  | .to_col_matrix() -> .VectorDimensionError()
+  include/lasc/vector.hpp:L204  | .to_col_matrix() -> .size()
+  include/lasc/vector.hpp:L230  | operator==() -> .VectorDimensionError()
+  include/lasc/vector.hpp:L50   | .size() -> .size()
+  include/lasc/vector.hpp:L54   | .empty() -> .empty()
+  include/lasc/vector.hpp:L62   | .begin() -> .begin()
+  include/lasc/vector.hpp:L63   | .end() -> .end()
+  include/lasc/vector.hpp:L66   | .cbegin() -> .cbegin()
+  include/lasc/vector.hpp:L67   | .cend() -> .cend()
+  include/lasc/vector.hpp:L96   | operator==() -> .size()
+  tests/test_framework.hpp:L77   | .run_all() -> func
+
+6. TYPE REFERENCES & CROSS-MODULE SYMBOL USAGE
+--------------------------------------------------------------------------------
+  include/lasc/field_element.hpp:L124  | .from_canonical() --references(parameter_type)--> value_type
+  include/lasc/field_element.hpp:L132  | .modulus() --references(return_type)--> value_type
+  include/lasc/field_element.hpp:L136  | .value() --references(return_type)--> value_type
+  include/lasc/field_element.hpp:L24   | is_prime() --references(parameter_type)--> uint64_t
+  include/lasc/field_element.hpp:L277  | operator+() --references(parameter_type)--> FieldElement
+  include/lasc/field_element.hpp:L288  | FieldElement --references(field)--> value_type
+  include/lasc/field_element.hpp:L37   | normalize() --references(return_type)--> uint64_t
+  include/lasc/field_element.hpp:L54   | extended_euclid_inverse() --references(parameter_type)--> uint64_t
+  include/lasc/matrix.hpp:L121  | operator==() --references(parameter_type)--> Matrix
+  include/lasc/matrix.hpp:L171  | Matrix --references(field)--> vector
+  include/lasc/matrix.hpp:L36   | .Matrix() --references(generic_arg)--> vector
+  include/lasc/vector.hpp:L108  | ._check_compatible() --references(parameter_type)--> string
+  include/lasc/vector.hpp:L191  | .to_row_matrix() --references(return_type)--> Matrix
+  include/lasc/vector.hpp:L200  | .to_col_matrix() --references(return_type)--> Matrix
+  include/lasc/vector.hpp:L228  | operator==() --references(parameter_type)--> Matrix
+  include/lasc/vector.hpp:L228  | operator==() --references(parameter_type)--> Vector
+  include/lasc/vector.hpp:L36   | .Vector() --references(parameter_type)--> size_type
+  include/lasc/vector.hpp:L39   | .Vector() --references(parameter_type)--> initializer_list
+  include/lasc/vector.hpp:L49   | .size() --references(return_type)--> size_type
+  tests/test_field_element.cpp:L112  | TEST_CASE() --references(parameter_type)--> EqualityAndCongruence
+  tests/test_field_element.cpp:L112  | TEST_CASE() --references(parameter_type)--> FieldCore
+  tests/test_field_element.cpp:L121  | TEST_CASE() --references(parameter_type)--> ExhaustiveInversesAndF11
+  tests/test_field_element.cpp:L121  | TEST_CASE() --references(parameter_type)--> FieldAxioms
+  tests/test_field_element.cpp:L144  | TEST_CASE() --references(parameter_type)--> CompoundAndMixedOperations
+  tests/test_field_element.cpp:L144  | TEST_CASE() --references(parameter_type)--> FieldArithmetic
+  tests/test_field_element.cpp:L15   | TEST_CASE() --references(parameter_type)--> Section6ChecklistP7
+  tests/test_field_element.cpp:L70   | TEST_CASE() --references(parameter_type)--> DivisionByZero
+  tests/test_field_element.cpp:L70   | TEST_CASE() --references(parameter_type)--> FieldErrors
+  tests/test_field_element.cpp:L80   | TEST_CASE() --references(parameter_type)--> FieldInvariants
+  tests/test_field_element.cpp:L80   | TEST_CASE() --references(parameter_type)--> RangeAndIdentitiesP7
+  tests/test_framework.hpp:L53   | TestCase --references(field)--> string
+  tests/test_framework.hpp:L54   | TestCase --references(field)--> function
+  tests/test_framework.hpp:L62   | .register_test() --references(parameter_type)--> function
+  tests/test_framework.hpp:L62   | .register_test() --references(parameter_type)--> string
+  tests/test_framework.hpp:L96   | TestRegistry --references(field)--> vector
+  tests/test_matrix.cpp:L21   | TEST_CASE() --references(parameter_type)--> TransposeIdentity
+  tests/test_matrix.cpp:L32   | TEST_CASE() --references(parameter_type)--> AdditionDimensionMismatch
+  tests/test_matrix.cpp:L32   | TEST_CASE() --references(parameter_type)--> MatrixErrors
+  tests/test_matrix.cpp:L41   | TEST_CASE() --references(parameter_type)--> StandardMultiplication
+  tests/test_matrix.cpp:L53   | TEST_CASE() --references(parameter_type)--> MatrixAlgebra
+  tests/test_matrix.cpp:L53   | TEST_CASE() --references(parameter_type)--> StandardSubtraction
+  tests/test_matrix.cpp:L9    | TEST_CASE() --references(parameter_type)--> MatrixCore
+  tests/test_matrix.cpp:L9    | TEST_CASE() --references(parameter_type)--> DefaultAndParameterizedConstructors
+  tests/test_vector.cpp:L10   | TEST_CASE() --references(parameter_type)--> DefaultAndParameterizedConstructors
+  tests/test_vector.cpp:L105  | TEST_CASE() --references(parameter_type)--> DimensionMismatch
+  tests/test_vector.cpp:L105  | TEST_CASE() --references(parameter_type)--> VectorErrors
+  tests/test_vector.cpp:L114  | TEST_CASE() --references(parameter_type)--> ModularWrapF7
+  tests/test_vector.cpp:L114  | TEST_CASE() --references(parameter_type)--> VectorAlgebra
+  tests/test_vector.cpp:L133  | TEST_CASE() --references(parameter_type)--> MatrixVectorInteroperability
+  tests/test_vector.cpp:L133  | TEST_CASE() --references(parameter_type)--> MultiplicationAndErrors
+  tests/test_vector.cpp:L20   | TEST_CASE() --references(parameter_type)--> ElementAccessAndImmutability
+  tests/test_vector.cpp:L20   | TEST_CASE() --references(parameter_type)--> VectorCore
+  tests/test_vector.cpp:L39   | TEST_CASE() --references(parameter_type)--> OutOfBounds
+  tests/test_vector.cpp:L46   | TEST_CASE() --references(parameter_type)--> DotProduct
+  tests/test_vector.cpp:L60   | TEST_CASE() --references(parameter_type)--> AdditionAndCommutativity
+  tests/test_vector.cpp:L77   | TEST_CASE() --references(parameter_type)--> ScalarMultiplication
+  tests/test_vector.cpp:L93   | TEST_CASE() --references(parameter_type)--> SubtractionAndNegation
+
+7. DETAILED CLASS DEFINITIONS & SYMBOL SPECIFICATIONS
+--------------------------------------------------------------------------------
+A. FieldElement<uint64_t P>
+   Header: include/lasc/field_element.hpp
+   Class: FieldElement<P>
+   Purpose: Modular arithmetic in Galois Field F_P where P is prime.
+   Constructors & Factories:
+     - FieldElement(int64_t v = 0): Normalizes v into [0, P-1]
+     - static from_canonical(uint64_t v): Direct assignment without modulo (hot path)
+     - static zero(): Returns FieldElement(0)
+     - static one(): Returns FieldElement(1)
+   Members & Accessors:
+     - value(): returns uint64_t
+     - modulus(): returns uint64_t (P)
+     - is_zero(): returns bool
+     - is_one(): returns bool
+     - inverse(): calculates multiplicative inverse via extended_euclid_inverse()
+   Operators:
+     - operator+: (a + b) mod P
+     - operator-: (a - b) mod P
+     - operator*: (a * b) mod P
+     - operator/: (a * b.inverse()) mod P
+     - unary operator-: (P - value) mod P
+     - operator==, operator!=
+     - operator<< (std::ostream)
+   Exceptions:
+     - DivisionByZeroError (inherits std::domain_error): Thrown on inverse(0) or division by 0.
+   Free Functions:
+     - is_prime(uint64_t n): Checks primality for field validity.
+     - normalize(int64_t val, int64_t mod): Euclidean positive remainder.
+     - extended_euclid_inverse(int64_t a, int64_t m): Extended Euclidean algorithm.
+
+B. Vector<typename T>
+   Header: include/lasc/vector.hpp
+   Class: Vector<T>
+   Purpose: Dense 1D algebraic vector supporting finite field and floating point scalars.
+   Storage: std::vector<T> data_
+   Constructors:
+     - Vector(): empty vector
+     - explicit Vector(size_t n, const T& val = T{}): vector of size n
+     - Vector(std::initializer_list<T> list): initializer list constructor
+     - Vector(const std::vector<T>& data): copy from std::vector
+   Element Access & Iterators:
+     - operator[](size_t i): with bounds check throwing std::out_of_range
+     - size(), empty(), begin(), end(), cbegin(), cend()
+   Vector Algebra:
+     - add(const Vector& other) / operator+: Element-wise sum
+     - sub(const Vector& other) / operator-: Element-wise difference
+     - scale(const T& scalar) / operator*: Scalar product
+     - dot(const Vector& other): Inner product returning scalar T
+     - operator==, operator!=
+   Interoperability with Matrix<T>:
+     - to_row_matrix(): Returns Matrix<T> of dimension (1, size())
+     - to_col_matrix(): Returns Matrix<T> of dimension (size(), 1)
+   Exceptions:
+     - VectorDimensionError (inherits std::invalid_argument): Thrown on mismatched dimensions.
+
+C. Matrix<typename T>
+   Header: include/lasc/matrix.hpp
+   Class: Matrix<T>
+   Purpose: 2D dense matrix supporting arbitrary scalar types.
+   Storage: std::vector<std::vector<T>> data_ (row-major)
+   Constructors:
+     - Matrix(size_t rows, size_t cols, const T& init = T{}): Initialized grid
+     - Matrix(std::vector<std::vector<T>> grid): Grid constructor with validation
+     - Matrix(std::initializer_list<std::initializer_list<T>> list)
+   Dimensions & Status:
+     - rows(): returns size_t
+     - cols(): returns size_t
+     - is_square(): returns bool (rows == cols)
+   Matrix Algebra:
+     - transpose(): Returns transposed Matrix<T>(cols, rows)
+     - operator+: Matrix addition for matching dimensions
+     - operator==, operator!=
+     - operator()(size_t r, size_t c): Element access
+   Exceptions:
+     - MatrixDimensionError (inherits std::invalid_argument): Thrown on dimension mismatch or ragged rows.
+
+D. Test Framework (test_framework.hpp)
+   Header: tests/test_framework.hpp
+   Components:
+     - TestRegistry: Singleton collecting test cases
+     - TestCase: Struct holding {name, func}
+     - Macros:
+         * TEST_CASE(name): Auto-registers test function
+         * ASSERT_TRUE(cond), ASSERT_FALSE(cond)
+         * ASSERT_EQUALS(actual, expected)
+         * ASSERT_THROWS(expr, ExceptionType)
+
+8. BUILD & TESTING CONFIGURATION
+--------------------------------------------------------------------------------
+CMake Targets Configured:
+  - lasc (INTERFACE library linking include/)
+  - field_element_demo (Executable -> examples/field_element_demo.cpp)
+  - vector_demo        (Executable -> examples/vector_demo.cpp)
+  - test_field_element (Test Executable -> tests/test_field_element.cpp)
+  - test_vector        (Test Executable -> tests/test_vector.cpp)
+
+IMPORTANT ARCHITECTURAL NOTE FOR FUTURE AGENT:
+  - Currently, examples/matrix_demo.cpp and tests/test_matrix.cpp exist in the repo
+    and compile cleanly, but they are NOT yet hooked up to CMakeLists.txt!
+  - If implementing Matrix extensions, remember to add test_matrix and matrix_demo to CMakeLists.txt.
+
+Build Commands:
+  cmake -B build
+  cmake --build build
+  ctest --test-dir build --output-on-failure
+
+Direct Compilation Commands (without CMake):
+  g++ -std=c++17 -Wall -Wextra -Iinclude examples/field_element_demo.cpp -o field_element_demo
+  g++ -std=c++17 -Wall -Wextra -Iinclude examples/vector_demo.cpp -o vector_demo
+  g++ -std=c++17 -Wall -Wextra -Iinclude examples/matrix_demo.cpp -o matrix_demo
+  g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_field_element.cpp -o test_field_element
+  g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_vector.cpp -o test_vector
+  g++ -std=c++17 -Wall -Wextra -Iinclude tests/test_matrix.cpp -o test_matrix
+
+9. GRAPHIFY CLI WORKFLOW SUMMARY
+--------------------------------------------------------------------------------
+Graph Location: graphify-out/graph.json (129 nodes, 211 edges)
+Report File:    graphify-out/GRAPH_REPORT.md
+Interactive UI: graphify-out/graph.html
+Helpful Commands:
+  graphify query "<query>"       # Semantic & structural BFS query
+  graphify path "<A>" "<B>"       # Shortest path / relationship analysis
+  graphify explain "<Symbol>"    # Plain English symbol analysis
+  graphify update .             # Re-extract and update graph after edits
+
+================================================================================
+                         END OF WORKLET-1 CONTEXT
+================================================================================

@@ -19,14 +19,72 @@ class DivisionByZeroError : public std::runtime_error {
 
 namespace detail {
 
-// Compile-time primality test via trial division.
-// Fast and straightforward for academic and practical prime moduli.
+#if defined(__SIZEOF_INT128__)
+__extension__ typedef unsigned __int128 uint128_t;
+#endif
+
+// Helper for constexpr modular multiplication
+constexpr std::uint64_t constexpr_mulmod(std::uint64_t a, std::uint64_t b, std::uint64_t m) noexcept {
+#if defined(__SIZEOF_INT128__)
+  return static_cast<std::uint64_t>((static_cast<uint128_t>(a) * b) % m);
+#else
+  std::uint64_t res = 0;
+  a %= m;
+  while (b > 0) {
+    if (b & 1) res = (res >= m - a) ? res - (m - a) : res + a;
+    a = (a >= m - a) ? a - (m - a) : a + a;
+    b >>= 1;
+  }
+  return res;
+#endif
+}
+
+// Helper for constexpr modular exponentiation
+constexpr std::uint64_t constexpr_powmod(std::uint64_t base, std::uint64_t exp, std::uint64_t mod) noexcept {
+  std::uint64_t res = 1;
+  base %= mod;
+  while (exp > 0) {
+    if (exp & 1) res = constexpr_mulmod(res, base, mod);
+    base = constexpr_mulmod(base, base, mod);
+    exp >>= 1;
+  }
+  return res;
+}
+
+// Compile-time primality test: trial division for small n, deterministic Miller-Rabin for large 64-bit n.
 constexpr bool is_prime(std::uint64_t n) noexcept {
   if (n < 2) return false;
-  if (n == 2 || n == 3) return true;
-  if (n % 2 == 0 || n % 3 == 0) return false;
-  for (std::uint64_t i = 5; i * i <= n; i += 6) {
-    if (n % i == 0 || n % (i + 2) == 0) return false;
+  if (n == 2 || n == 3 || n == 5 || n == 7 || n == 11 || n == 13 || n == 17 || n == 19 || n == 23 || n == 29 || n == 31 || n == 37) return true;
+  if (n % 2 == 0 || n % 3 == 0 || n % 5 == 0 || n % 7 == 0 || n % 11 == 0 || n % 13 == 0 || n % 17 == 0 || n % 19 == 0 || n % 23 == 0 || n % 29 == 0 || n % 31 == 0 || n % 37 == 0) return false;
+  if (n < 1000000) {
+    for (std::uint64_t i = 41; i * i <= n; i += 6) {
+      if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+  }
+
+  // Deterministic Miller-Rabin for 64-bit integers using proven 7-base set
+  std::uint64_t d = n - 1;
+  int s = 0;
+  while ((d & 1) == 0) {
+    d >>= 1;
+    ++s;
+  }
+
+  constexpr std::uint64_t bases[7] = {2ULL, 325ULL, 9375ULL, 28178ULL, 450775ULL, 9780504ULL, 1795265022ULL};
+  for (std::uint64_t a : bases) {
+    if (a % n == 0) continue;
+    std::uint64_t x = constexpr_powmod(a, d, n);
+    if (x == 1 || x == n - 1) continue;
+    bool composite = true;
+    for (int r = 1; r < s; ++r) {
+      x = constexpr_mulmod(x, x, n);
+      if (x == n - 1) {
+        composite = false;
+        break;
+      }
+    }
+    if (composite) return false;
   }
   return true;
 }

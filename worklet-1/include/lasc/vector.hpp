@@ -69,11 +69,11 @@ class Vector {
   // ---------- Element Access ----------
 
   const T& operator[](size_type index) const {
-    return data_[index];
+    return at(index);
   }
 
   T& operator[](size_type index) {
-    return data_[index];
+    return at(index);
   }
 
   const T& at(size_type index) const {

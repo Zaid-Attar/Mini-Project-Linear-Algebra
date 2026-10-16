@@ -1,0 +1,618 @@
+================================================================================
+ lasc  --  TEST MODULE + DEMO MODULE SPECIFICATION   (Worklet 1)
+ Group UGPCSE : 25  |  Repo: Mini-Project-Linear-Algebra-/worklet-1
+ Audience: an AI coding agent that will write the tests and demos
+================================================================================
+
+--------------------------------------------------------------------------------
+0. RULES FOR THE AGENT
+--------------------------------------------------------------------------------
+0.1  Zero third-party dependencies. C++17 standard library + compiler builtins
+     only. No GoogleTest, Catch2, doctest, Boost, GMP, NumPy-like libraries.
+     The project's own tests/test_framework.hpp stays the test framework.
+0.2  NEVER weaken, delete or loosen a test to make it pass. If a test fails
+     because the library is wrong, keep the test, report the failure, and
+     (if asked) fix the library. If the test itself is wrong, say why and
+     fix it with a written justification.
+0.3  Do not claim anything you did not run. Report real compiler, flags and
+     results. Mark anything you could not run as UNVERIFIED.
+0.4  Keep existing tests and demos working. Extend; do not rewrite them.
+     Existing tests: test_field_element.cpp, test_vector.cpp, test_matrix.cpp.
+     Existing demos: field_element_demo.cpp, vector_demo.cpp, matrix_demo.cpp.
+0.5  Every expected value in this document was computed independently with
+     big-integer arithmetic. Where a value is NOT given, the test must compute
+     the expectation with an INDEPENDENT oracle (Section 4.4) that does not use
+     lasc code. Never use lasc to check lasc.
+0.6  Tests must be deterministic: fixed default seed, seed printed on failure,
+     override via env LASC_TEST_SEED.
+
+--------------------------------------------------------------------------------
+1. WHAT THE REPO LOOKS LIKE (from the project context report)
+--------------------------------------------------------------------------------
+Header-only, C++17, CMake >= 3.16 (or plain g++/clang++).
+
+  include/lasc/field_element.hpp  FieldElement<uint64_t P>
+      ctor FieldElement(int64_t v = 0)  -> normalizes into [0, P-1]
+      static from_canonical(uint64_t), zero(), one()
+      value(), modulus(), is_zero(), is_one(), inverse()
+      operators + - * / unary- == != <<   (compound/mixed ops exist per tests)
+      DivisionByZeroError : std::domain_error
+      free functions: is_prime(uint64_t), normalize(int64_t,int64_t),
+                      extended_euclid_inverse(int64_t,int64_t)
+  include/lasc/vector.hpp         Vector<T>  (std::vector<T> data_)
+      ctors: (), explicit (n, val), initializer_list, from std::vector
+      operator[] bounds-checked (std::out_of_range), size/empty/begin/end/c*
+      add/sub/scale/dot + operators, ==, !=, unary -
+      to_row_matrix() (1,n), to_col_matrix() (n,1); empty vector -> throws
+      VectorDimensionError : std::invalid_argument
+  include/lasc/matrix.hpp         Matrix<T>  (vector<vector<T>> data_)
+      ctors: (r,c,init), grid (validated), initializer_list of lists
+      rows(), cols(), is_square(), transpose(), operator+, ==, !=, operator()(r,c)
+      MatrixDimensionError : std::invalid_argument  (mismatch, ragged rows)
+  tests/test_framework.hpp        TestRegistry, TestCase, TEST_CASE,
+      ASSERT_TRUE/FALSE/EQUALS/THROWS
+  CMakeLists.txt: targets lasc (INTERFACE), field_element_demo, vector_demo,
+      test_field_element, test_vector.
+  KNOWN GAP: tests/test_matrix.cpp and examples/matrix_demo.cpp exist and
+      compile but are NOT in CMakeLists.txt. Fix this first.
+
+1.1  VERIFY BEFORE WRITING ANY TEST (read the headers; do not assume)
+     Pin each answer in a comment at the top of the relevant test file.
+  V1  How does each test file get its main()? (copy the same mechanism)
+  V2  How is FieldElement multiplication implemented? Look for __int128 /
+      unsigned __int128. If products are formed in plain uint64_t or int64_t,
+      primes above 2^31 (signed) / 2^32 (unsigned) WILL overflow. This is
+      exactly what the tiered tests in Section 5 are designed to expose.
+  V3  Does Matrix have operator*, operator-, unary -, scalar multiplication?
+      (The context lists only +, but test_matrix.cpp has cases named
+      StandardMultiplication and StandardSubtraction.) Tests for operations
+      that do not exist yet are written anyway and guarded by a macro
+      (LASC_HAS_MATRIX_MUL etc.) so the missing feature is visible, not hidden.
+      Matrix multiplication is a REQUIRED Worklet-1 deliverable.
+  V4  Is a prime check done by static_assert or runtime assert (<cassert> is
+      included)? Runtime assert cannot be tested in-process (abort). If it is
+      static_assert use compile-fail tests (Section 5.9).
+  V5  Is is_prime / normalize / extended_euclid_inverse in the public
+      namespace or in a detail namespace? Test only what is reachable.
+  V6  Behaviours to PIN with explicit tests (assert whatever the code really
+      does, name the test *_Pins_Behaviour so a later change is deliberate):
+        - Vector == Vector with different sizes: false or throws?
+        - Matrix == Matrix with different shape: false or throws?
+        - Matrix(0,0), Matrix(0,5), Matrix(std::vector<std::vector<T>>{})
+        - Matrix operator()(r,c) out of range: throws what?
+        - from_canonical(v) with v >= P
+        - extended_euclid_inverse(a,m) when gcd(a,m) != 1
+  V7  Does FieldElement have pow()? If not, tests use the test-local pow_ref
+      helper (Section 4.3). Do not add pow to the library unless asked.
+  V8  Maximum supported prime. API is int64_t-based, so P <= 2^63 - 1 is the
+      practical ceiling. Do NOT test P > 2^63 (e.g. 2^64-59) unless the API
+      changes. Document the ceiling in tests/README_TESTS.txt.
+
+--------------------------------------------------------------------------------
+2. DEFINED STRUCTURE
+--------------------------------------------------------------------------------
+2.1  Directory tree (new files marked +, extended files marked ~)
+
+  worklet-1/
+  |-- CMakeLists.txt                       ~ register everything below
+  |-- BUILD_AND_TEST.md                    ~ add new commands
+  |-- include/lasc/                          (library: do not change unless a
+  |       field_element.hpp vector.hpp matrix.hpp   test proves a bug)
+  |-- tests/
+  |   |-- test_framework.hpp               ~ backward-compatible extensions (S3)
+  |   |-- test_support.hpp                 + RNG, primes, oracles, generators (S4)
+  |   |-- test_field_element.cpp           ~ tiers S and M primes          (S5.1)
+  |   |-- test_field_laws.cpp              + exhaustive / random field laws (S5.2)
+  |   |-- test_field_element_large.cpp     + tier L primes (>= 2^32)        (S5.3)
+  |   |-- test_vector.cpp                  ~ extend                         (S5.4)
+  |   |-- test_vector_large.cpp            + dimension ladder               (S5.5)
+  |   |-- test_matrix.cpp                  ~ extend                         (S5.6)
+  |   |-- test_matrix_large.cpp            + size ladder, multiplication    (S5.7)
+  |   |-- test_interop.cpp                 + cross-module pipeline          (S5.8)
+  |   |-- compile_fail/                    + optional control/trigger pairs (S5.9)
+  |   |-- odr/odr_a.cpp  odr/odr_b.cpp     + two-TU link test               (S5.10)
+  |   `-- README_TESTS.txt                 + how to run, tiers, env vars
+  `-- examples/
+      |-- demo_common.hpp                  + shared print/check/timer helpers (S7.1)
+      |-- field_element_demo.cpp           ~ extend                         (S7.2)
+      |-- vector_demo.cpp                  ~ extend                         (S7.3)
+      |-- matrix_demo.cpp                  ~ extend, hook into CMake        (S7.4)
+      |-- large_prime_demo.cpp             + 2^31..2^63 primes              (S7.5)
+      |-- float_vs_field_demo.cpp          + why not floating point         (S7.6)
+      |-- scaling_demo.cpp                 + matrix multiply timing ladder  (S7.7)
+      `-- pipeline_demo.cpp                + narrated end-to-end walkthrough (S7.8)
+
+2.2  Test ID scheme and TEST_CASE naming
+     TEST_CASE name = <ID>_<Area>_<Scenario>, e.g. FE09_Inverse_ExhaustiveSmallPrimes
+     IDs: FE (field element)  FL (field laws)  FEL (field, large primes)
+          VC (vector)  VCL (vector, large)  MX (matrix)  MXL (matrix, large)
+          IX (interop)  CF (compile-fail)  OD (ODR)
+     Every ID listed in Section 5 must exist as a named TEST_CASE.
+
+2.3  Prime tiers (decided by the width needed for a product a*b with a,b < P)
+     Tier S : P < 2^31          product < 2^62   fits even signed 64-bit
+     Tier M : 2^31 <= P < 2^32  product < 2^64   needs UNSIGNED 64-bit
+     Tier L : P >= 2^32         product >= 2^64  needs 128-bit multiply-reduce
+     Boundary primes are included on purpose (smallest prime above 2^31 and
+     2^32, largest below 2^32, 2^62, 2^63) because that is where bugs hide.
+
+2.4  Size tiers (matrices / vectors)
+     quick  : default run, whole suite < 30 s in -O2, < 120 s in -O0
+     large  : default run too (n up to 128, vectors up to 10^4)
+     stress : only when env LASC_TEST_STRESS=1 (n up to 256, vectors up to 10^6)
+     env LASC_TEST_SCALE=<int> multiplies random-iteration counts (default 1)
+
+2.5  CTest labels:  unit | large | stress | demo      Timeout: 300 s per test.
+
+--------------------------------------------------------------------------------
+3. TEST FRAMEWORK EXTENSIONS (tests/test_framework.hpp)
+--------------------------------------------------------------------------------
+Must stay backward compatible: existing TEST_CASE / ASSERT_* usages compile
+unchanged. Add:
+  ASSERT_NOT_EQUALS(a,b)         ASSERT_NO_THROW(expr)
+  ASSERT_NEAR(a,b,eps)           (floating point)
+  ASSERT_THROWS_MSG(expr, Ex)    exception type AND non-empty what()
+  failure output: file:line, expression text, and both values when streamable.
+     If a type has no operator<< (Vector/Matrix may not), print "<unprintable>"
+     via SFINAE instead of failing to compile.
+  runner options: --list, --filter <substring>, --verbose
+  summary line:   "tests=<n> asserts=<n> failures=<n> seed=<s>"
+  exit code: 0 all pass, 1 otherwise. Exceptions escaping a test = failure.
+  Keep TestRegistry as the single registration point.
+
+--------------------------------------------------------------------------------
+4. tests/test_support.hpp  (shared helpers; header-only)
+--------------------------------------------------------------------------------
+4.1  Deterministic RNG: splitmix64.
+       struct Rng { uint64_t s; uint64_t next(); uint64_t below(uint64_t n); };
+       below(n) must be unbiased (rejection sampling). Seed from env
+       LASC_TEST_SEED, default 0x9E3779B97F4A7C15. Print seed on first failure.
+4.2  Prime lists (compile-time) and for_each_prime:
+       template <std::uint64_t... Ps> struct PrimeList {};
+       using PrimesS = PrimeList<2,3,5,7,11,13,17,19,23,29,31,101,257,65537,
+                                 998244353ULL,1000000007ULL,2147483647ULL>;
+       using PrimesM = PrimeList<2147483659ULL, 4294967291ULL>;
+       using PrimesL = PrimeList<4294967311ULL, 2305843009213693951ULL,
+                                 4611686018427387847ULL, 9223372036854775783ULL>;
+       template <class F, std::uint64_t... Ps>
+       void for_each_prime(PrimeList<Ps...>, F&& f) {
+         (f(std::integral_constant<std::uint64_t, Ps>{}), ...);   // C++17 fold
+       }
+       usage inside one TEST_CASE:
+         for_each_prime(PrimesS{}, [&](auto tag){
+           constexpr std::uint64_t P = decltype(tag)::value;
+           check_something<P>();
+         });
+     Include the failing prime in every assertion message (use a message
+     string builder) so a failure says WHICH prime broke.
+4.3  pow_ref<P>(FieldElement<P> base, uint64_t e): square-and-multiply built on
+     FieldElement operator* (test-local; used for Fermat / Frobenius checks).
+4.4  INDEPENDENT ORACLES (raw integers; never call lasc):
+       uint64_t ref_addmod(a,b,p) = (a >= p-b) ? a-(p-b) : a+b
+       uint64_t ref_submod(a,b,p) = (a >= b) ? a-b : a+(p-b)
+       uint64_t ref_mulmod(a,b,p) = (uint64_t)((unsigned __int128)a*b % p)
+       uint64_t ref_powmod(a,e,p)
+       uint64_t ref_invmod(a,p)   = ref_powmod(a,p-2,p)       (p prime, a != 0)
+       uint64_t ref_reduce(int64_t x,uint64_t p)
+                = (uint64_t)((((__int128)x % (__int128)p) + p) % p)
+       ref_matmul(A,B,p) on std::vector<std::vector<uint64_t>>:
+                triple loop, accumulate with ref_addmod(acc, ref_mulmod(..))
+       ref_dot(u,v,p)
+     (g++/clang++ only. If MSVC is ever needed, replace ref_mulmod by
+     double-and-add.)
+4.5  Generators: random_vector<P>(n, rng), random_matrix<P>(r, c, rng),
+     random_raw_matrix(r, c, p, rng), to_lasc / from_lasc converters between
+     raw uint64 grids and Matrix<FieldElement<P>>.
+4.6  edge_values(P): {0,1,2,3,P-1,P-2,P-3,(P-1)/2,(P+1)/2, 2^31 mod P,
+     2^32-1 mod P, 2^32 mod P, 2^32+1 mod P, 2^62 mod P, 2^63-1 mod P},
+     filtered to < P and de-duplicated.
+4.7  env helpers: env_flag("LASC_TEST_STRESS"), env_scale().
+
+--------------------------------------------------------------------------------
+5. TEST MODULE: CASES
+--------------------------------------------------------------------------------
+Notation: "all S+M primes" = PrimesS and PrimesM from 4.2. F<P> = FieldElement<P>.
+
+5.1  tests/test_field_element.cpp   (tiers S and M)  -- label: unit
+ FE01 Normalization        For each prime: F(0)=0, F(P)=0, F(P+1)=1 (when P+1 fits
+      int64), F(-1)=P-1, F(-P)=0, F(-P-1)=P-1, F(INT32_MIN), F(INT32_MAX),
+      F(INT64_MIN), F(INT64_MAX), F(INT64_MIN+1). Expected = ref_reduce.
+      Known answers:  P=7: INT64_MIN->6, INT64_MAX->0, INT32_MIN->5
+                      P=2147483647: INT64_MIN->2147483645, INT64_MAX->1,
+                                    INT32_MIN->2147483646
+ FE02 from_canonical        0 and P-1 round-trip through value(). (Do not test
+      v >= P unless V6 shows it is defined.)
+ FE03 Constants             zero()/one()/is_zero()/is_one(); modulus()==P;
+      one()*x==x; zero()+x==x; x*zero()==zero(). P=2: one()+one()==zero().
+ FE04 CanonicalInvariant    100000*scale random ops (+ - * / unary-, mixed with
+      ints) per prime; after EVERY op value() < P.
+ FE05 Negation              -0 == 0 and (-0).value()==0 (never P); x+(-x)==0;
+      -(-x)==x; -(P-1)==1; P=2: -1==1.
+ FE06 SubUnderflow          0-1==P-1; 1-2==P-1; 0-(P-1)==1; x-x==0.
+ FE07 AddOverflow           (P-1)+(P-1)==P-2 for P>2; 1+1==0 for P=2.
+ FE08 MulExtremes           (P-1)*(P-1)==1; (P-1)*2==P-2; edge_values all pairs
+      for + - * against ref_*; 100000*scale random pairs against ref_mulmod.
+      Boundary primes 2147483659 and 4294967291 are the key cases here.
+ FE09 Inverse               exhaustive for P in {2,3,5,7,11,13,101,257}: a*inv==1,
+      inv(inv(a))==a, inverses form a permutation of 1..P-1.
+      Tables:  P=7  -> 1 4 5 2 3 6
+               P=11 -> 1 6 4 3 9 2 8 7 5 10
+               P=13 -> 1 7 9 10 8 11 2 5 3 4 6 12
+      inv(1)=1, inv(P-1)=P-1, inv(2)=(P+1)/2 for every odd prime.
+      Known: P=1000000007: inv(2)=500000004, inv(3)=333333336;
+             P=998244353:  inv(2)=499122177.
+      Random 10^4*scale per large prime: a*inv(a)==1.
+ FE10 FermatCrossCheck      10^3*scale random a != 0 per prime:
+      a.inverse() == pow_ref(a, P-2)  AND  pow_ref(a, P-1) == 1
+      AND pow_ref(a, P) == a  (also for a=0).
+ FE11 Division              (a/b)*b==a; a/1==a; 0/b==0; a/a==1.
+      a/0, 0/0, zero.inverse() throw DivisionByZeroError (also catchable as
+      std::domain_error and std::exception). After the throw, operands still
+      usable and unchanged.
+ FE12 CompoundAndMixed      += -= *= /= match binary ops; aliasing a+=a, a-=a
+      (==0), a*=a, a/=a (==1); mixed int ops: a+5, 5-a (NOT a-5), a*-1==-a.
+      (Keep the existing CompoundAndMixedOperations case; add these.)
+ FE13 Equality              F(a)==F(a+k*P) for k in -3..3; distinct values !=;
+      reflexive/symmetric; !=  consistent with ==.
+ FE14 Stream                operator<< prints canonical decimal; P=7 value 5 ->
+      "5"; F<2147483647>(-1) -> "2147483646".
+ FE15 KnownAnswers          x=123456789012345678, y=987654321098765432:
+      P = 2147483647 (2^31-1):
+         x*y=707563434  inv(x)=2054233555  x+y=251695900
+         x-y=1144766638 x/y=1158752828
+ FE16 IsPrime               (if reachable, V5) true for 2,3,5,7,11,13,65537,
+      998244353,1000000007,2147483647,2147483659,4294967291,4294967311,
+      2305843009213693951,4611686018427387847,9223372036854775783.
+      false for 0,1,4,9,561,1105,1729,2047,3215031751,3825123056546413051,
+      4294967297 (2^32+1), 9223372036854775807 (2^63-1).
+      Differential vs a sieve of Eratosthenes for all n <= 10^6.
+ FE17 FreeFunctions         normalize(-1,7)=6; normalize(INT64_MIN,7)=6;
+      extended_euclid_inverse(3,11)=4; (2,11)=6; (0,11) throws; non-coprime
+      case pinned per V6.
+
+5.2  tests/test_field_laws.cpp   -- label: unit
+ FL01 ExhaustiveTriples     for P in {2,3,5,7,11,13,17,19,23,29,31}, ALL (a,b,c):
+      + and * associative; + and * commutative; 0 and 1 identities;
+      additive inverse; a*(b+c)==a*b+a*c and (b+c)*a==b*a+c*a;
+      no zero divisors (a*b==0 => a==0 or b==0); a!=0 => a*a^-1==1.
+ FL02 PairsAndRandom        P in {101,257}: all pairs for commutativity,
+      (a+b)-b==a, (a*b)/b==a (b!=0); plus 20000 random triples for
+      associativity and distributivity.
+ FL03 RandomTriples         10^4*scale random triples per prime in PrimesS and
+      PrimesM for every law of FL01.
+ FL04 DerivedIdentities     (a+b)^2 == a^2+2ab+b^2; (a-b)(a+b)==a^2-b^2;
+      (ab)^-1 == a^-1 b^-1; -a == (P-1)*a.
+ FL05 Frobenius             (a+b)^P == a^P + b^P using pow_ref, 1000 random
+      pairs per prime in PrimesS+PrimesM.
+ FL06 Characteristic        adding one() exactly P times gives 0 and fewer never
+      does, for every prime <= 257 in the list.
+ FL07 Bijection             for P in {7,11,101}: x -> a*x is a bijection for every
+      a != 0; x -> x+a is a bijection for every a.
+
+5.3  tests/test_field_element_large.cpp   (tier L)   -- label: large
+     Primes: 4294967311 (2^32+15), 2305843009213693951 (2^61-1),
+             4611686018427387847 (2^62-57), 9223372036854775783 (2^63-25).
+     If V2 shows no 128-bit multiply, THESE TESTS ARE EXPECTED TO FAIL.
+     Keep them in their own executable so the failure is isolated and visible.
+ FEL01 Normalization  INT64_MIN/INT64_MAX/INT32_MIN known answers:
+         P=2305843009213693951:  INT64_MIN->2305843009213693947
+                                 INT64_MAX->3  INT32_MIN->2305843007066210303
+         P=9223372036854775783:  INT64_MIN->9223372036854775758
+                                 INT64_MAX->24 INT32_MIN->9223372034707292135
+ FEL02 Extremes       (P-1)*(P-1)==1; (P-1)+(P-1)==P-2; 0-1==P-1; -0==0;
+         edge_values(P) all pairs for + - * and / (b!=0) vs ref_* oracle.
+ FEL03 RandomDifferential   10^6*scale random (a,b,op) per prime vs oracle.
+ FEL04 Inverse        10^5*scale random a: a*inv==1 AND inv == pow_ref(a,P-2);
+         inv(2)==(P+1)/2; M61: inv(2)==1152921504606846976 (=2^60).
+ FEL05 KnownAnswers   x=123456789012345678, y=987654321098765432
+       P=2305843009213693951:
+         x*y=1974130249480659620   inv(x)=1884067921235876792
+         x+y=1111111110111111110   x-y=1441645477127274197
+         x/y=1669994350851358000
+       P=9223372036854775783:
+         x*y=2251749458989488269   inv(x)=2012932989071905910
+         x+y=1111111110111111110   x-y=8359174504768356029
+         x/y=5139100032285920631
+ FEL06 Laws           10^5*scale random triples per prime: all FL01 laws.
+ FEL07 Structure      by repeated multiplication of F(2):
+         P=2^61-1:   2^61 == 1
+         P=2^62-57:  2^62 == 57
+         P=2^63-25:  2^63 == 25 and 2^64 == 50
+ FEL08 TimingReport   print ns/op for mul and inverse per prime (no assertion).
+
+5.4  tests/test_vector.cpp   (extend)   -- label: unit
+     Element types: F<7>, F<11>, F<2147483647>, and double where noted.
+ VC01 Constructors     (), (n), (n,val), initializer_list, from std::vector;
+      size()/empty(); n=0 explicit ctor; copy and move keep contents.
+ VC02 IndexBounds      v[0], v[size-1] ok; v[size] throws std::out_of_range;
+      v[SIZE_MAX] throws; const access; operator[] on empty vector throws.
+ VC03 AddSub           commutativity, associativity, zero identity, a-a==0,
+      (a+b)-b==a, a+(-a)==0, unary -(-a)==a, sizes 1,2,3,10,100.
+ VC04 Scale            by 0, 1, -1, P, P+1; s*(a+b)==s*a+s*b; (s+t)*a==s*a+t*a;
+      (s*t)*a==s*(t*a); (s*a)*s^-1==a for s!=0.
+ VC05 Dot              (1,2,3).(4,5,6)=32 -> F<7>: 4, F<11>: 10.
+      commutative; bilinear (a.(b+c)==a.b+a.c; (s*a).b==s*(a.b)); a.0==0.
+ VC06 DimensionMismatch  add, sub, dot with sizes (3,4), (0,1), (1,1000):
+      throws VectorDimensionError; also catchable as std::invalid_argument;
+      what() non-empty. Pin == behaviour per V6.
+ VC07 ModularWrap      F<7>: (5,6,3)+(4,2,6) -> (2,1,2); wrap near P for F<2147483647>.
+ VC08 Equality         reflexive; two 1000-element vectors differing at index
+      0 / 500 / 999 are !=; different sizes pinned per V6.
+ VC09 Iterators        range-for sum == manual sum; begin/end/cbegin/cend
+      agree; std::accumulate works.
+ VC10 Immutability     after any binary op both operands equal their saved copies.
+ VC11 Conversions      to_row_matrix() is (1,n), to_col_matrix() is (n,1) with
+      identical elements; empty vector -> VectorDimensionError.
+ VC12 DoubleSanity     Vector<double>: add, scale, dot with ASSERT_NEAR(1e-12).
+ VC13 FloatVsField     (shows why finite fields) double: (0.1+0.2)+0.3 ==
+      0.6000000000000001 but 0.1+(0.2+0.3) == 0.6, so they differ; sum of ten
+      0.1 != 1.0. In F<P> every re-association gives the same value.
+
+5.5  tests/test_vector_large.cpp   -- label: large (stress: 10^6)
+ VCL01 Ladder         n in {1,2,3,7,16,100,1000,10000} (+100000, 1000000 stress),
+      primes {1000000007, 2147483647, 2305843009213693951, 9223372036854775783}.
+ VCL02 AddSubRoundTrip   (a+b)-b==a and (a-b)+b==a for random a,b at every n.
+ VCL03 ScaleInverse      (s*a)*s^-1 == a at every n.
+ VCL04 DotVsOracle       a.b == ref_dot at every n (oracle uses __int128).
+ VCL05 DotKnownAnswers  v=(1,2,...,n), v.v = n(n+1)(2n+1)/6:
+         n=1000, P=1000000007       -> 333833500
+         n=10000, P=2305843009213693951 -> 333383335000
+         n=10000, P=7               -> 2
+ VCL06 AllMax            vector of n copies of (P-1) dotted with itself == n mod P
+         (because (P-1)^2 == 1): n=100, P=7 -> 2; P=2^61-1 -> 100.
+ VCL07 Commutativity/Bilinearity on n=10000 random vectors.
+
+5.6  tests/test_matrix.cpp   (extend)   -- label: unit
+ MX01 Constructors     (r,c,init), grid, initializer_list; rows()/cols();
+      is_square(); shapes 1x1, 1xN, Nx1, 3x4; ragged grid and ragged
+      initializer_list throw MatrixDimensionError; empty cases pinned (V6).
+ MX02 ElementAccess    every (r,c) of a 3x4 readable; out-of-range pinned (V6);
+      const access.
+ MX03 Transpose        shape swap; T(j,i)==A(i,j); (A^T)^T==A for shapes
+      (1,1),(1,7),(7,1),(3,4),(10,10),(100,37); I^T==I.
+ MX04 Addition         commutative, associative, zero identity; mismatches
+      2x3+3x2, 2x3+2x4, 1x1+2x2 throw MatrixDimensionError;
+      (A+B)^T == A^T + B^T.
+ MX05 SubNeg           (if present) A-A==0; (A+B)-B==A; -(-A)==A.
+ MX06 ScalarMul        (if present) 0, 1, -1, P; distributivity.
+ MX07 Multiplication   KNOWN ANSWERS (A=[[1,2],[3,4]], B=[[5,6],[7,8]]):
+         F<7>  A*B = [[5,1],[1,1]]      F<11> A*B = [[8,0],[10,6]]
+         F<7>  B*A = [[2,6],[3,4]]   (so A*B != B*A: non-commutative witness)
+      (A 2x3=[[1,2,3],[4,5,6]]) * (B 3x2=[[7,8],[9,10],[11,12]]):
+         integers [[58,64],[139,154]]
+         F<7>  [[2,1],[6,0]]            F<11> [[3,9],[7,0]]
+      A*I==A, I*A==A, A*0==0; mismatch 2x3 * 2x3 throws MatrixDimensionError;
+      1xn * nx1 == 1x1 equal to dot; nx1 * 1xn is the nxn outer product.
+ MX08 RandomAlgebra    sizes (3x4,4x5,5x2) and squares 8, 16:
+      (AB)C==A(BC); A(B+C)==AB+AC; (A+B)C==AC+BC; (AB)^T==B^T A^T.
+ MX09 MatrixVector     F<11>: A=[[2,3],[1,4]], x=(7,8): A*x = (5,6).
+      A*x via to_col_matrix equals row-wise dot products for random A,x.
+ MX10 DoubleSanity     Matrix<double> add, transpose, multiply with ASSERT_NEAR.
+ MX11 Immutability     operands unchanged after every operation.
+ MX12 Equality         single-element difference at the four corners and centre
+      of a 100x100 matrix is detected; shape mismatch pinned (V6).
+
+5.7  tests/test_matrix_large.cpp   -- label: large (stress: n up to 256)
+ Primes: 7, 998244353, 2147483647 (tier S) and 2305843009213693951,
+         9223372036854775783 (tier L; in the same file, guarded so a tier-L
+         failure is reported separately).
+ MXL01 SquareLadder    n in {1,2,3,4,5,8,10,16,31,32,33,64,100,128}
+       (+200,256 when LASC_TEST_STRESS=1). For each n and prime, random A,B:
+         - A*B == ref_matmul (full comparison)
+         - A*I == A == I*A ;  A*0 == 0
+         - (A*B)^T == B^T * A^T
+         - A+B == B+A ; (A^T)^T == A
+ MXL02 Rectangular     (1x100)*(100x1), (100x1)*(1x100), (3x7)*(7x2),
+       (50x20)*(20x70), (64x1)*(1x64), (7x1)*(1x7): shape (m x p) and
+       A*B == ref_matmul.
+ MXL03 Associativity   (A*B)*C == A*(B*C) for n=32 (and 64 when large).
+ MXL04 ClosedForm (no oracle needed)
+         all-ones (m x k) times all-ones (k x n): every entry == k mod P
+         all-(P-1) times all-(P-1): every entry == k mod P   ((P-1)^2 == 1)
+         diag(d) * A scales row i by d_i;  A * diag(d) scales column j by d_j
+         A * ones-vector = vector of row sums
+         k=100: P=7 -> 2 ; P=998244353 -> 100 ; P=2^61-1 -> 100
+ MXL05 TransposeLarge  (A^T)^T == A and shape for 100x37, 37x100, 128x128, 1x1000.
+ MXL06 Scaling report  time n=16,32,64,128(,256): print ms and ratio
+       t(2n)/t(n) (expect about 8 for O(n^3)). NO assertion on timing.
+ MXL07 ExtremeValues   all entries P-1, all entries 0, all entries 1, sparse
+       (one nonzero per row) at n=64 over 2^61-1 and 2^63-25.
+
+5.8  tests/test_interop.cpp   -- label: unit
+ IX01 WorkedExample   F<11>: A=[[2,3],[1,4]], x=(7,8). Check inv(2)=6, inv(8)=7,
+      A*x=(5,6), and that x solves A*x=b by substitution (Gaussian elimination
+      itself is Worklet 2; here only VERIFY the given solution).
+ IX02 DotVsMatrix     for random sizes and primes:
+      u.dot(v) == (u.to_row_matrix() * v.to_col_matrix())(0,0)
+ IX03 MatVecPipeline  random 64x64 over 2^61-1 times a random vector (as column
+      matrix) equals oracle.
+ IX04 IncludeOrder    translation units that include (a) field_element.hpp,
+      (b) vector.hpp alone, (c) matrix.hpp alone, (d) vector then matrix,
+      (e) matrix then vector. Each must compile (vector.hpp includes
+      matrix.hpp per the include graph).
+ IX05 TypeMixing      Matrix<F<7>> with Matrix<F<11>> must not compile (see S5.9).
+
+5.9  tests/compile_fail/   -- optional but recommended   -- label: unit
+     Pair each case: <name>_control.cpp must compile; <name>_trigger.cpp
+     (same code + TRIGGER macro) must NOT compile. Wire both in CTest with
+     --build and WILL_FAIL on the trigger so a typo cannot pass silently.
+     Cases (only those that the real library rejects; check V4):
+       CF01 FieldElement<4>      CF02 FieldElement<1>     CF03 FieldElement<561>
+       CF04 F<7> + F<11>         CF05 Matrix<F<7>> + Matrix<F<11>>
+       CF06 Vector<F<7>>.dot(Vector<F<11>>)
+
+5.10 tests/odr/odr_a.cpp + odr_b.cpp  (OD01)
+     Both include all three headers and use FieldElement, Vector, Matrix; link
+     into one executable. Must link with no duplicate-symbol errors.
+
+--------------------------------------------------------------------------------
+6. SANITIZER AND BUILD-MODE RUNS (record results in the final report)
+--------------------------------------------------------------------------------
+  -O0 -g                         all tests
+  -O2                            all tests
+  -fsanitize=address,undefined -fno-sanitize-recover=all -O1    unit + large
+  -std=c++17 -pedantic-errors    all headers and tests compile
+  -Wall -Wextra -Wpedantic       zero warnings in tests and demos
+  clang++ as well as g++ if both installed.
+  LASC_TEST_STRESS=1             once, -O2, report wall time.
+
+--------------------------------------------------------------------------------
+7. DEMO MODULE
+--------------------------------------------------------------------------------
+Goal: runnable, narrated programs that SHOW the library working and double as
+smoke tests (non-zero exit when any check fails).
+
+7.1  examples/demo_common.hpp  (header-only)
+       banner(title)          section(title)         kv(key, value)
+       check(label, bool)     prints "[PASS] label" or "[FAIL] label", counts
+       print_matrix(name, M)  aligned columns (use <iomanip>)
+       print_vector(name, v)
+       struct Timer { double ms() const; }
+       finish() -> prints "SUMMARY: <N> checks, <F> failed" and returns exit code
+       dispatch_prime(uint64_t p, F&& f): runtime -> compile-time selection from
+         a fixed list {7, 11, 13, 101, 65537, 998244353, 1000000007, 2147483647,
+         2305843009213693951, 9223372036854775783}; unsupported p prints the
+         list and exits with code 2. (FieldElement<P> needs a compile-time P;
+         this is how a demo lets the user "choose" a prime.)
+     Every demo: optional args, --help, default values need no arguments, last
+     line is the SUMMARY line, exit code 0 iff all checks passed.
+
+7.2  field_element_demo.cpp  (extend; keep existing output)
+       - F<7> full addition and multiplication tables (7x7, printed)
+       - inverse table 1..6 with check a*inv==1
+       - negative input normalization: F<7>(-1)=6, F<7>(-8)=6
+       - division by zero caught as DivisionByZeroError, message printed
+       - option --prime p (via dispatch_prime) reruns the tables for another prime
+
+7.3  vector_demo.cpp  (extend)
+       - Vector<F<7>> add/sub/scale/dot with wrap-around highlighted
+       - (1,2,3).(4,5,6) = 4 in F_7 and 10 in F_11 with the integer value 32 shown
+       - dimension mismatch caught, message printed
+       - Vector<double> beside Vector<F<7>> for the same numbers
+
+7.4  matrix_demo.cpp  (extend; ADD TO CMakeLists.txt)
+       - A=[[1,2],[3,4]], B=[[5,6],[7,8]]: A+B, A^T, A*B in F_7 and F_11
+         (expected A*B: F_7 [[5,1],[1,1]], F_11 [[8,0],[10,6]]) and A*B != B*A
+       - 2x3 times 3x2 example (F_7 -> [[2,1],[6,0]])
+       - to_row_matrix / to_col_matrix of a vector
+       - dimension mismatch demonstration
+
+7.5  large_prime_demo.cpp  (new)
+       For P in { 2147483647, 4294967311, 2305843009213693951,
+                  4611686018427387847, 9223372036854775783 }:
+         - print P and its bit length
+         - (P-1)+(P-1), (P-1)*(P-1), 0-1
+         - 2^k wraparound by repeated multiplication (2^61==1 for 2^61-1, etc.)
+         - inverse of x=123456789012345678 and the check x*inv==1
+         - Fermat check a^(P-1)==1 via local pow
+         - SIDE BY SIDE: the lasc product versus a deliberately NAIVE
+           (uint64_t)(a*b) % P. For tier-L primes the naive value is WRONG;
+           print both and mark the naive one [OVERFLOW]. This teaches why
+           a 128-bit (or double-and-add) multiply is required.
+
+7.6  float_vs_field_demo.cpp  (new)  -- supports the "why a finite field" viva
+       - double: 0.1+0.2 != 0.3 ; (0.1+0.2)+0.3 = 0.6000000000000001 but
+         0.1+(0.2+0.3) = 0.6 ; ten additions of 0.1 != 1.0 (0.9999999999999999)
+       - same structure over F<P>: all re-associations equal; sums exact
+       - share-splitting teaser: split secret s into two random values mod P,
+         sum reconstructs s exactly (no networking; note Worklet 3 does this
+         properly)
+
+7.7  scaling_demo.cpp  (new)
+       Matrix multiplication over F<2305843009213693951>, n = 16,32,64,128
+       (+256 with --stress): table of n, n^3, time ms, ratio to previous (about
+       8). For n <= 128 verify against the raw-integer oracle and print PASS.
+       Print an explicit note: standard multiplication is O(n^3); Strassen
+       (Worklet 2 discussion) would reduce the exponent to about 2.807.
+
+7.8  pipeline_demo.cpp  (new)  -- the "project in one screen" walkthrough
+       p = 11. Narrated steps with checks:
+         1. field: 2+3=5, 2*3=6, inverse(2)=6
+         2. vectors: x=(7,8), y=(3,4); x+y=(10,1); x.y=9
+         3. matrices: A=[[2,3],[1,4]]; A*x=(5,6)  (shows x solves A x = (5,6))
+         4. repeat step 3 over 2^61-1 with a 64x64 random system and verify
+            against the oracle
+         5. closing note: elimination (Worklet 2) and secret sharing /
+            secure products (Worklet 3) will build on exactly these types.
+
+--------------------------------------------------------------------------------
+8. CMAKE AND COMMANDS
+--------------------------------------------------------------------------------
+8.1  CMakeLists.txt additions
+       option(LASC_BUILD_TESTS "Build tests" ON)
+       option(LASC_BUILD_EXAMPLES "Build examples" ON)
+       function(lasc_add_test name labels)
+         add_executable(${name} tests/${name}.cpp)
+         target_link_libraries(${name} PRIVATE lasc)
+         target_include_directories(${name} PRIVATE tests)
+         target_compile_options(${name} PRIVATE -Wall -Wextra -Wpedantic)
+         add_test(NAME ${name} COMMAND ${name})
+         set_tests_properties(${name} PROPERTIES LABELS "${labels}" TIMEOUT 300)
+       endfunction()
+       Register: test_field_element(unit) test_field_laws(unit)
+         test_field_element_large(large) test_vector(unit) test_vector_large(large)
+         test_matrix(unit) test_matrix_large(large) test_interop(unit)
+         odr_test (odr_a.cpp + odr_b.cpp)
+       Register demos (label demo, exit code is the pass/fail): field_element_demo
+         vector_demo matrix_demo large_prime_demo float_vs_field_demo
+         scaling_demo pipeline_demo.
+       Do not put warning flags or sanitizers on the INTERFACE target "lasc".
+8.2  Commands
+       cmake -B build -DCMAKE_BUILD_TYPE=Release
+       cmake --build build -j
+       ctest --test-dir build --output-on-failure
+       ctest --test-dir build -L unit
+       ctest --test-dir build -L large
+       LASC_TEST_STRESS=1 ctest --test-dir build -L stress   (or -L large)
+     Direct g++ (one per new file), e.g.
+       g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -Iinclude -Itests \
+           tests/test_matrix_large.cpp -o test_matrix_large
+       g++ -std=c++17 -O2 -Iinclude examples/large_prime_demo.cpp -o large_prime_demo
+     Sanitizers:
+       g++ -std=c++17 -O1 -g -fsanitize=address,undefined \
+           -fno-sanitize-recover=all -Iinclude -Itests tests/test_vector.cpp -o t
+
+--------------------------------------------------------------------------------
+9. ACCEPTANCE CRITERIA
+--------------------------------------------------------------------------------
+[ ] Every test ID of Section 5 exists as a named TEST_CASE (or is explicitly
+    marked "feature not present" with a guard macro and a reported reason).
+[ ] CMakeLists.txt now builds and runs test_matrix and matrix_demo.
+[ ] Existing tests and demos still pass unchanged.
+[ ] Tier L tests ran. For each tier-L prime: PASS, or FAIL with the failing
+    assertion quoted. No silent skipping.
+[ ] Default `ctest` run finishes within the time budget of 2.4.
+[ ] Zero warnings under -Wall -Wextra -Wpedantic; ASan+UBSan clean.
+[ ] All seven demos exit 0 and print a SUMMARY line with 0 failed.
+[ ] tests/README_TESTS.txt written: tiers, env vars, how to run, the maximum
+    supported prime (V8), and the list of pinned behaviours (V6).
+
+--------------------------------------------------------------------------------
+10. FINAL REPORT FORMAT (agent must output this)
+--------------------------------------------------------------------------------
+  1. Files added / changed (list)
+  2. Answers to V1..V8 (one line each, quoted from the headers)
+  3. Test results table: ID | pass/fail | note
+  4. Environments actually run (compiler + version, flags, sanitizers)
+  5. Library bugs found (with minimal reproducer) and the prime/size that
+     triggers each
+  6. Deviations from this document and why
+  7. UNVERIFIED items
+
+--------------------------------------------------------------------------------
+11. LIKELY FINDINGS (so the agent is not surprised)
+--------------------------------------------------------------------------------
+  - Plain 64-bit multiplication is fine up to P < 2^31 (signed) / 2^32
+    (unsigned) and wrong above. The fix is a 128-bit intermediate:
+        (uint64_t)((unsigned __int128)a * b % P)
+    with a portable double-and-add fallback.
+  - Sums a+b can overflow signed int64 for P near 2^63. Use
+        a >= P - b ? a - (P - b) : a + b      (never form a+b)
+  - Subtraction and negation must stay canonical: -0 is 0, never P.
+  - extended_euclid_inverse uses int64_t: near P ~ 2^63 intermediate values
+    sit at the limit; the tier-L inverse tests exist to prove or disprove it.
+  - from_canonical skips the modulo on purpose; it is a precondition API.
+
+================================================================================
+ END OF SPECIFICATION
+================================================================================
