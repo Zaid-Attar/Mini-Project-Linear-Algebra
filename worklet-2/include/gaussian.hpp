@@ -10,6 +10,7 @@
 #include "lasc/field_element.hpp"
 #include "lasc/matrix.hpp"
 #include "lasc/vector.hpp"
+#include "utility.hpp"
 
 namespace lasc {
 

@@ -8,6 +8,14 @@
 #include <string>
 #include <type_traits>
 
+#if __cplusplus < 201703L
+namespace std {
+template <typename T> constexpr bool is_integral_v = std::is_integral<T>::value;
+template <typename T> constexpr bool is_signed_v = std::is_signed<T>::value;
+template <typename T, typename U> constexpr bool is_same_v = std::is_same<T, U>::value;
+}
+#endif
+
 namespace lasc {
 
 // Exception thrown when division by zero or inverse of zero is attempted
@@ -33,18 +41,19 @@ constexpr bool is_prime(std::uint64_t n) noexcept {
 
 // Normalizes any integral value into the canonical range [0, P).
 // Accurately handles negative signed inputs (e.g. -1 mod 7 = 6).
-template <std::uint64_t P, typename T>
+template <std::uint64_t P, typename T,
+          typename std::enable_if<std::is_signed<T>::value, int>::type = 0>
 constexpr std::uint64_t normalize(T v) noexcept {
-  static_assert(std::is_integral_v<T>, "FieldElement value must be an integral type");
-  if constexpr (std::is_signed_v<T>) {
-    auto rem = v % static_cast<std::int64_t>(P);
-    if (rem < 0) {
-      rem += static_cast<std::int64_t>(P);
-    }
-    return static_cast<std::uint64_t>(rem);
-  } else {
-    return static_cast<std::uint64_t>(v % P);
-  }
+  static_assert(std::is_integral<T>::value, "FieldElement value must be an integral type");
+  auto rem = v % static_cast<std::int64_t>(P);
+  return static_cast<std::uint64_t>(rem < 0 ? rem + static_cast<std::int64_t>(P) : rem);
+}
+
+template <std::uint64_t P, typename T,
+          typename std::enable_if<!std::is_signed<T>::value, int>::type = 0>
+constexpr std::uint64_t normalize(T v) noexcept {
+  static_assert(std::is_integral<T>::value, "FieldElement value must be an integral type");
+  return static_cast<std::uint64_t>(v % P);
 }
 
 // Extended Euclidean Algorithm:

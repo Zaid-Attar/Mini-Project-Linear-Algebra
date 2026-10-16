@@ -48,7 +48,9 @@ Vector<T> solve(const Matrix<T>& A, const Vector<T>& b) {
   }
 
   Matrix<T> augmented(g);
-  auto [reduced, pivots] = rref(augmented);
+  auto rref_res = rref(augmented);
+  const auto& reduced = rref_res.first;
+  const auto& pivots = rref_res.second;
 
   if (pivots.size() < n) {
     throw SingularMatrixError(
