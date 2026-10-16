@@ -1,16 +1,27 @@
 #ifndef LASC_WORKLET3_UNIFIED_HPP_
 #define LASC_WORKLET3_UNIFIED_HPP_
 
-// Worklet 3 Unified Header
+// Worklet 1: Core Algebra
 #include "field_element.hpp"
 #include "vector.hpp"
 #include "matrix.hpp"
+
+// Worklet 2: Linear Algebra Algorithms over GF(p)
+#include "utility.hpp"
+#include "gaussian.hpp"
+#include "rank.hpp"
+#include "determinant.hpp"
+#include "inverse.hpp"
+#include "solve.hpp"
+
+// Worklet 3: Secure Computation Primitives
 #include "secret_sharing.hpp"
 #include "secure_addition.hpp"
 #include "beaver_triple.hpp"
 #include "private_inner_product.hpp"
 #include "private_matrix_product.hpp"
 #include "verify.hpp"
+
 
 namespace lasc {
 
