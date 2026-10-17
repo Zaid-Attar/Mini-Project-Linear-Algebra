@@ -8,7 +8,7 @@
 
 ## Worklet 1 overview (full scope, for context)
 
-- [ ] Implement modular arithmetic over a prime field (add, sub, mul, inverse) — *Trushant, `field.py`*
+- [] Implement modular arithmetic over a prime field (add, sub, mul, inverse) — *Trushant, `field.py`*
 - [ ] Design Vector and Matrix classes parameterised by the field — *me (Vector) + Swayam (Matrix)*
 - [ ] Implement addition, scalar multiplication, transpose, and equality
 - [ ] Implement matrix multiplication and analyse its complexity — *Swayam*
