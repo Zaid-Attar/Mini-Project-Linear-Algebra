@@ -1,10 +1,10 @@
-Start testing: Oct 16 18:26 IST
+Start testing: Oct 17 09:26 IST
 ----------------------------------------------------------
 1/2 Testing: test_rank
 1/2 Test: test_rank
 Command: "/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/test_rank"
 Directory: /home/anay/Desktop/sem5/core/mini project/project/worklet-2/build
-"test_rank" start time: Oct 16 18:26 IST
+"test_rank" start time: Oct 17 09:26 IST
 Output:
 ----------------------------------------------------------
 Running Rank tests...
@@ -17,7 +17,7 @@ All Rank tests passed successfully!
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_rank" end time: Oct 16 18:26 IST
+"test_rank" end time: Oct 17 09:26 IST
 "test_rank" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -25,16 +25,16 @@ Test Passed.
 2/2 Test: test_linear_algebra
 Command: "/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/test_linear_algebra"
 Directory: /home/anay/Desktop/sem5/core/mini project/project/worklet-2/build
-"test_linear_algebra" start time: Oct 16 18:26 IST
+"test_linear_algebra" start time: Oct 17 09:26 IST
 Output:
 ----------------------------------------------------------
 All worklet-2 linear algebra tests passed.
 <end of output>
-Test time =   0.01 sec
+Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_linear_algebra" end time: Oct 16 18:26 IST
+"test_linear_algebra" end time: Oct 17 09:26 IST
 "test_linear_algebra" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Oct 16 18:26 IST
+End testing: Oct 17 09:26 IST

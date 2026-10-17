@@ -5,8 +5,10 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(WORKLET1_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../worklet-1/include/lasc")
+set(WORKLET1_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../worklet-1/include")
+set(WORKLET1_SUBDIR_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../worklet-1/include/lasc")
 set(WORKLET2_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../worklet-2/include")
+set(WORKLET2_SUBDIR_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../worklet-2/include/lasc")
 set(WORKLET3_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include/lasc")
 set(COMMON_INCLUDE_DIR   "${CMAKE_CURRENT_SOURCE_DIR}/../include/lasc")
 
@@ -15,7 +17,9 @@ macro(add_worklet3_target target_name source_file)
   target_include_directories(${target_name} PRIVATE
       "${WORKLET3_INCLUDE_DIR}"
       "${WORKLET2_INCLUDE_DIR}"
+      "${WORKLET2_SUBDIR_INCLUDE_DIR}"
       "${WORKLET1_INCLUDE_DIR}"
+      "${WORKLET1_SUBDIR_INCLUDE_DIR}"
       "${COMMON_INCLUDE_DIR}")
 endmacro()
 
