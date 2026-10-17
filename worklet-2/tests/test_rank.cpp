@@ -1,15 +1,25 @@
 #include <cassert>
 #include <iostream>
 #include <vector>
+<<<<<<< HEAD
 #include <lasc/rank.hpp>
+=======
+#include <rank.hpp>
+>>>>>>> Pratik
 
 using F7 = lasc::FieldElement<7>;
 using F2 = lasc::FieldElement<2>;
 using Grid = std::vector<std::vector<F7>>;
 
+<<<<<<< HEAD
 // Basic shapes => identity, zero matrix, wide & tall matrices
 void test_basic_shapes() {
   // Identity 3x3 -> rank 3
+=======
+// Basic shapes => identity, zero matrix, wide and tall matrices
+void test_basic_shapes() {
+  // Identity 3x3 => rank 3
+>>>>>>> Pratik
   Grid id = {{F7(1), F7(0), F7(0)},
              {F7(0), F7(1), F7(0)},
              {F7(0), F7(0), F7(1)}};
@@ -19,7 +29,11 @@ void test_basic_shapes() {
   lasc::Matrix<F7> zero(2, 3);
   assert(lasc::rank(zero) == 0);
 
+<<<<<<< HEAD
   // Wide 2x4 =>  rank 2 (cannot be more than number of rows)
+=======
+  // Wide 2x4 => rank 2 (cannot be more than number of rows)
+>>>>>>> Pratik
   Grid wide = {{F7(1), F7(0), F7(2), F7(3)},
                {F7(0), F7(1), F7(4), F7(5)}};
   assert(lasc::rank(lasc::Matrix<F7>(wide)) == 2);
@@ -102,7 +116,11 @@ int main() {
   std::cout << "Running Rank tests...\n";
 
   test_basic_shapes();
+<<<<<<< HEAD
   std::cout << "  [PASS] Identity, zero, large matrices\n";
+=======
+  std::cout << "  [PASS] Identity, zero, wide and tall matrices\n";
+>>>>>>> Pratik
 
   test_dependent_rows();
   std::cout << "  [PASS] Dependent and independent rows\n";

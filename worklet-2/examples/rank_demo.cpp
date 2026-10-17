@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <lasc/rank.hpp>
+#include <rank.hpp>
 
 // Prints a matrix and its rank, with a short note on why
 template <typename T>
@@ -11,12 +11,12 @@ void show(const std::string& title, const lasc::Matrix<T>& m, const std::string&
 }
 
 int main() {
-  std::cout << "------------------ Rank Demo ------------------ \n";
+  std::cout << "------------------------- Rank Demo -------------------------\n";
 
   using F7 = lasc::FieldElement<7>;
   using F2 = lasc::FieldElement<2>;
 
-  // 1) Full rank => rows are independent
+  // 10 Full rank => rows are independent
   show("1. Full rank matrix over F_7:",
        lasc::Matrix<F7>({{F7(1), F7(2)},
                          {F7(3), F7(4)}}),

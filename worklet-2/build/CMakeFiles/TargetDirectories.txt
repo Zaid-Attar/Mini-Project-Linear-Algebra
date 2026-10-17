@@ -1,0 +1,7 @@
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/rank_demo.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/linear_algebra_demo.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/test_rank.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/test_linear_algebra.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/test.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/edit_cache.dir
+/home/anay/Desktop/sem5/core/mini project/project/worklet-2/build/CMakeFiles/rebuild_cache.dir
