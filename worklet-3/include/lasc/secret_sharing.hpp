@@ -1,6 +1,7 @@
 #ifndef LASC_SECRET_SHARING_HPP_
 #define LASC_SECRET_SHARING_HPP_
 
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <random>
@@ -29,8 +30,8 @@ vector<FieldElement<P>> share(
   vector<Field> shares;
   shares.reserve(number_of_shares);
 
-  random_device rd;
-  mt19937_64 generator(rd());
+  static mt19937_64 generator(
+      static_cast<uint64_t>(chrono::high_resolution_clock::now().time_since_epoch().count()));
   uniform_int_distribution<uint64_t> distribution(0, P - 1);
 
   Field sum = Field::zero();

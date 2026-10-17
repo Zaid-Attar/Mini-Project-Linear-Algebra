@@ -1,38 +1,38 @@
 #include <iostream>
-#include <vector>
 #include "lasc.hpp"
 
 using namespace std;
 using namespace lasc;
 
 int main() {
-  constexpr uint64_t P = 97;
-  using Field = FieldElement<P>;
+  using Field = FieldElement<97>;
 
   int x1, x2, y1, y2;
-  cout << "Enter 2 integers for Vector X (space-separated): ";
+  cout << "Enter 2 numbers for Vector X (space-separated): ";
   cin >> x1 >> x2;
-
-  cout << "Enter 2 integers for Vector Y (space-separated): ";
+  cout << "Enter 2 numbers for Vector Y (space-separated): ";
   cin >> y1 >> y2;
 
   Vector<Field> X(2), Y(2);
   X[0] = Field(x1); X[1] = Field(x2);
   Y[0] = Field(y1); Y[1] = Field(y2);
 
-  const size_t num_parties = 3;
-  auto x_shares = share(X, num_parties);
-  auto y_shares = share(Y, num_parties);
+  // 1. Split vectors into 3 additive secret shares
+  auto x_shares = share(X, 3);
+  auto y_shares = share(Y, 3);
 
-  cout << "\nParty 0 share of X: [" << x_shares[0][0] << ", " << x_shares[0][1] << "]\n";
-  cout << "Party 1 share of X: [" << x_shares[1][0] << ", " << x_shares[1][1] << "]\n";
-  cout << "Party 2 share of X: [" << x_shares[2][0] << ", " << x_shares[2][1] << "]\n";
+  cout << "\nParty 0 holds share of X: [" << x_shares[0][0] << ", " << x_shares[0][1] << "]\n";
+  cout << "Party 1 holds share of X: [" << x_shares[1][0] << ", " << x_shares[1][1] << "]\n";
+  cout << "Party 2 holds share of X: [" << x_shares[2][0] << ", " << x_shares[2][1] << "]\n";
 
-  Field secure_dot = private_inner_product(x_shares, y_shares);
-  Field plain_dot  = (X[0] * Y[0]) + (X[1] * Y[1]);
+  // 2. Compute Private Inner Product directly on shares
+  Field result = private_inner_product(x_shares, y_shares);
 
-  cout << "\nSecure Inner Product <X, Y> mod 97 = " << secure_dot << '\n';
-  cout << "Plaintext Expected Result          = " << plain_dot << '\n';
+  // 3. Expected plaintext: (x1*y1 + x2*y2) mod 97
+  Field expected = (X[0] * Y[0]) + (X[1] * Y[1]);
+
+  cout << "\nSecure Inner Product <X, Y> mod 97 = " << result << '\n';
+  cout << "Plaintext Expected Result          = " << expected << '\n';
 
   return 0;
 }
