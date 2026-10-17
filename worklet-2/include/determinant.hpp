@@ -7,10 +7,10 @@
 #include <utility>
 #include <vector>
 
-#include "field_element.hpp"
-#include "matrix.hpp"
+#include "lasc/field_element.hpp"
+#include "lasc/matrix.hpp"
+#include "lasc/vector.hpp"
 #include "utility.hpp"
-#include "vector.hpp"
 
 namespace lasc {
 
@@ -36,4 +36,4 @@ T determinant(const Matrix<T>& A) {
 
 }
 
-#endif 
+#endif

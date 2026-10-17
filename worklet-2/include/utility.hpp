@@ -1,8 +1,8 @@
-
 #ifndef LASC_UTILITY_HPP_
 #define LASC_UTILITY_HPP_
 
 #include <cstddef>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
