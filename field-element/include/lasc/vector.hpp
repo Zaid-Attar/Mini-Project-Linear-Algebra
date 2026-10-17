@@ -22,38 +22,44 @@ template <typename T>
 class Vector {
  public:
   using value_type = T;
-  using size_type = std::size_t;
+  using size_type = std::size_t; //an unsigned integer type for sizes.
 
   // ---------- Constructors ----------
 
-  // Default constructor: 0-length empty vector
+  // Default constructor: Makes an Empty Vector
   Vector() : data_() {}
 
-  // Explicit constructor: vector of given size initialized with default T() (zero)
+  // Explicit constructor: Make a Vector of given size initialized with default T() (zero)
   explicit Vector(size_type size) : data_(size, T()) {}
 
-  // Construct vector of given size filled with value
+  // Explicit constructor: Make a Vector of given size filled with value
   Vector(size_type size, const T& initial_value) : data_(size, initial_value) {}
 
-  // Construct from initializer list: Vector<T> v = {a, b, c};
+  // Explicit constructor: Make a Vector from initializer list: Vector<T> v = {a, b, c};
   Vector(std::initializer_list<T> list) : data_(list) {}
 
-  // Construct from existing std::vector
+  // Explicit constructor: Make a Vector from existing std::vector
   explicit Vector(const std::vector<T>& data) : data_(data) {}
-
-  // Move constructor from std::vector
+/////////////////////////////////////////////////////////////////////////////////////////
+  // Explicit constructor: Move from existing std::vector
   explicit Vector(std::vector<T>&& data) noexcept : data_(std::move(data)) {}
-
+/////////////////////////////////////////////////////////////////////////////////////////
   // ---------- Observers & Dimensions ----------
 
+  // Returns the total number of elements in the vector (its length / dimension n)
+  // 'const' guarantees this function will only read data, not modify it
+  // 'noexcept' promises to the compiler that this function will never throw an exception
   size_type size() const noexcept {
     return data_.size();
   }
 
+  // Returns true if the vector has 0 elements (is empty), false otherwise
   bool empty() const noexcept {
     return data_.empty();
   }
 
+  // Returns a read-only (const) reference to the underlying std::vector
+  // Useful when you need to inspect raw data or pass it to other code without making an expensive copy
   const std::vector<T>& data() const noexcept {
     return data_;
   }
