@@ -1,2 +1,8 @@
 trushant-field-Element/implementation.md
 *.md
+!README.md
+!**/README.md
+!WORKLET3_*.md
+.temp_docs/
+*.exe
+
