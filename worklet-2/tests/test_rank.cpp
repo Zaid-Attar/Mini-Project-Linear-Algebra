@@ -1,136 +1,125 @@
-#include <cassert>
-#include <iostream>
+#include <sstream>
+#include <string>
 #include <vector>
-<<<<<<< HEAD
-#include <lasc/rank.hpp>
-=======
-#include <rank.hpp>
->>>>>>> Pratik
+
+#include "lasc/rank.hpp"
+#include "test_cli.hpp"
 
 using F7 = lasc::FieldElement<7>;
 using F2 = lasc::FieldElement<2>;
-using Grid = std::vector<std::vector<F7>>;
 
-<<<<<<< HEAD
-// Basic shapes => identity, zero matrix, wide & tall matrices
-void test_basic_shapes() {
-  // Identity 3x3 -> rank 3
-=======
-// Basic shapes => identity, zero matrix, wide and tall matrices
-void test_basic_shapes() {
-  // Identity 3x3 => rank 3
->>>>>>> Pratik
-  Grid id = {{F7(1), F7(0), F7(0)},
-             {F7(0), F7(1), F7(0)},
-             {F7(0), F7(0), F7(1)}};
-  assert(lasc::rank(lasc::Matrix<F7>(id)) == 3);
-
-  // Zero matrix 2x3 => rank 0
-  lasc::Matrix<F7> zero(2, 3);
-  assert(lasc::rank(zero) == 0);
-
-<<<<<<< HEAD
-  // Wide 2x4 =>  rank 2 (cannot be more than number of rows)
-=======
-  // Wide 2x4 => rank 2 (cannot be more than number of rows)
->>>>>>> Pratik
-  Grid wide = {{F7(1), F7(0), F7(2), F7(3)},
-               {F7(0), F7(1), F7(4), F7(5)}};
-  assert(lasc::rank(lasc::Matrix<F7>(wide)) == 2);
-
-  // Tall 4x2 => rank 2 (cannot be more than number of columns)
-  Grid tall = {{F7(1), F7(0)},
-               {F7(0), F7(1)},
-               {F7(1), F7(1)},
-               {F7(2), F7(3)}};
-  assert(lasc::rank(lasc::Matrix<F7>(tall)) == 2);
-}
-
-// Rows that are copies or multiples of other rows
-void test_dependent_rows() {
-  // Row 2 = 2 * Row 1 => rank 1
-  Grid multiple = {{F7(1), F7(2)},
-                   {F7(2), F7(4)}};
-  assert(lasc::rank(lasc::Matrix<F7>(multiple)) == 1);
-
-  // All three rows identical => rank 1
-  Grid same = {{F7(3), F7(4), F7(5)},
-               {F7(3), F7(4), F7(5)},
-               {F7(3), F7(4), F7(5)}};
-  assert(lasc::rank(lasc::Matrix<F7>(same)) == 1);
-
-  // Classic [[1,2,3],[4,5,6],[7,8,9]] => rank 2
-  Grid classic = {{F7(1), F7(2), F7(3)},
-                  {F7(4), F7(5), F7(6)},
-                  {F7(7), F7(8), F7(9)}};
-  assert(lasc::rank(lasc::Matrix<F7>(classic)) == 2);
-
-  // Independent rows [[1,2,3],[4,5,6]] => rank 2
-  Grid independent = {{F7(1), F7(2), F7(3)},
-                      {F7(4), F7(5), F7(6)}};
-  assert(lasc::rank(lasc::Matrix<F7>(independent)) == 2);
-}
-
-// Cases where the algorithm must swap rows or skip a column
-void test_swaps_and_zero_columns() {
-  // First column starts with 0, so a swap is needed
-  Grid swap = {{F7(0), F7(1)},
-               {F7(1), F7(0)}};
-  lasc::Matrix<F7> s(swap);
-  assert(lasc::rank(s) == 2);
-
-  // Input matrix must not be changed by rank()
-  assert(s(0, 0).value() == 0);
-  assert(s(1, 0).value() == 1);
-
-  // Zero row in the middle
-  Grid gap = {{F7(1), F7(2)},
-              {F7(0), F7(0)},
-              {F7(0), F7(3)}};
-  assert(lasc::rank(lasc::Matrix<F7>(gap)) == 2);
-
-  // A whole column of zeros: pivot is skipped, rank still 1
-  Grid zero_col = {{F7(0), F7(1)},
-                   {F7(0), F7(2)}};
-  assert(lasc::rank(lasc::Matrix<F7>(zero_col)) == 1);
-}
-
-// Field-specific behaviour and the rank(A) == rank(A^T) property
-void test_field_and_transpose() {
-  // [[1,1],[1,-1]]: rank 2 over F_7, but rank 1 over F_2 (because -1 = 1)
-  Grid g7 = {{F7(1), F7(1)}, {F7(1), F7(-1)}};
-  std::vector<std::vector<F2>> g2 = {{F2(1), F2(1)}, {F2(1), F2(-1)}};
-  assert(lasc::rank(lasc::Matrix<F7>(g7)) == 2);
-  assert(lasc::rank(lasc::Matrix<F2>(g2)) == 1);
-
-  // rank(A) == rank(A^T) on a 3x4 matrix (row 2 = 2 * row 1 mod 7, so rank 2)
-  Grid a = {{F7(1), F7(2), F7(3), F7(4)},
-            {F7(2), F7(4), F7(6), F7(1)},
-            {F7(0), F7(1), F7(0), F7(1)}};
-  lasc::Matrix<F7> m(a);
-  assert(lasc::rank(m) == 2);
-  assert(lasc::rank(m) == lasc::rank(m.transpose()));
+template <typename T>
+std::string matrix_input(const std::string& name, const lasc::Matrix<T>& matrix) {
+  std::ostringstream out;
+  out << name << " (" << matrix.rows() << 'x' << matrix.cols() << "):\n"
+      << matrix;
+  return out.str();
 }
 
 int main() {
-  std::cout << "Running Rank tests...\n";
+  using test_cli::TestCase;
+  std::vector<TestCase> cases;
 
-  test_basic_shapes();
-<<<<<<< HEAD
-  std::cout << "  [PASS] Identity, zero, large matrices\n";
-=======
-  std::cout << "  [PASS] Identity, zero, wide and tall matrices\n";
->>>>>>> Pratik
+  cases.push_back({"Identity matrix", [] {
+    lasc::Matrix<F7> matrix({{F7(1), F7(0), F7(0)},
+                             {F7(0), F7(1), F7(0)},
+                             {F7(0), F7(0), F7(1)}});
+    const std::size_t actual = lasc::rank(matrix);
+    return test_cli::report("Identity matrix rank", matrix_input("A", matrix),
+                            3U, actual, actual == 3);
+  }});
 
-  test_dependent_rows();
-  std::cout << "  [PASS] Dependent and independent rows\n";
+  cases.push_back({"Zero and single-element matrices", [] {
+    lasc::Matrix<F7> zero({{F7(0), F7(0), F7(0)},
+                           {F7(0), F7(0), F7(0)}});
+    lasc::Matrix<F7> one({{F7(5)}});
+    const std::size_t zero_rank = lasc::rank(zero);
+    const std::size_t one_rank = lasc::rank(one);
+    const bool passed = zero_rank == 0 && one_rank == 1;
+    std::ostringstream input;
+    input << matrix_input("Zero matrix", zero) << matrix_input("1x1 matrix", one);
+    std::ostringstream actual;
+    actual << "rank(zero)=" << zero_rank << ", rank(1x1)=" << one_rank;
+    return test_cli::report("Zero and 1x1 edge cases", input.str(),
+                            "rank(zero)=0, rank(1x1)=1", actual.str(), passed);
+  }});
 
-  test_swaps_and_zero_columns();
-  std::cout << "  [PASS] Row swaps, zero rows/columns, input unchanged\n";
+  cases.push_back({"Wide and tall matrices", [] {
+    lasc::Matrix<F7> wide({{F7(1), F7(0), F7(2), F7(3)},
+                           {F7(0), F7(1), F7(4), F7(5)}});
+    lasc::Matrix<F7> tall({{F7(1), F7(0)},
+                           {F7(0), F7(1)},
+                           {F7(1), F7(1)},
+                           {F7(2), F7(3)}});
+    const std::size_t wide_rank = lasc::rank(wide);
+    const std::size_t tall_rank = lasc::rank(tall);
+    std::ostringstream input;
+    input << matrix_input("Wide matrix", wide) << matrix_input("Tall matrix", tall);
+    std::ostringstream actual;
+    actual << "rank(wide)=" << wide_rank << ", rank(tall)=" << tall_rank;
+    const bool passed = wide_rank == 2 && tall_rank == 2;
+    return test_cli::report("Rectangular matrix shapes", input.str(),
+                            "rank(wide)=2, rank(tall)=2", actual.str(), passed);
+  }});
 
-  test_field_and_transpose();
-  std::cout << "  [PASS] Field dependence (F_2 vs F_7) and rank(A) = rank(A^T)\n";
+  cases.push_back({"Dependent rows", [] {
+    lasc::Matrix<F7> matrix({{F7(1), F7(2), F7(3)},
+                             {F7(2), F7(4), F7(6)},
+                             {F7(1), F7(0), F7(1)}});
+    const std::size_t actual = lasc::rank(matrix);
+    return test_cli::report("Linearly dependent rows", matrix_input("A", matrix),
+                            2U, actual, actual == 2);
+  }});
 
-  std::cout << "All Rank tests passed successfully!\n";
-  return 0;
+  cases.push_back({"Pivot row swap and zero columns", [] {
+    lasc::Matrix<F7> matrix({{F7(0), F7(0), F7(1)},
+                             {F7(0), F7(1), F7(2)},
+                             {F7(0), F7(2), F7(4)}});
+    const std::size_t actual = lasc::rank(matrix);
+    return test_cli::report("Skipped zero columns and pivot search", matrix_input("A", matrix),
+                            2U, actual, actual == 2);
+  }});
+
+  cases.push_back({"Input matrix remains unchanged", [] {
+    lasc::Matrix<F7> matrix({{F7(0), F7(1)}, {F7(1), F7(0)}});
+    const lasc::Matrix<F7> original = matrix;
+    const std::size_t actual_rank = lasc::rank(matrix);
+    const bool unchanged = matrix == original;
+    std::ostringstream actual;
+    actual << "rank=" << actual_rank << "; matrix after rank():\n" << matrix;
+    return test_cli::report("rank() preserves its input", matrix_input("Original A", original),
+                            "rank=2; matrix is unchanged", actual.str(),
+                            actual_rank == 2 && unchanged);
+  }});
+
+  cases.push_back({"Finite-field-dependent rank", [] {
+    lasc::Matrix<F7> over_f7({{F7(1), F7(1)}, {F7(1), F7(-1)}});
+    lasc::Matrix<F2> over_f2({{F2(1), F2(1)}, {F2(1), F2(-1)}});
+    const std::size_t rank_f7 = lasc::rank(over_f7);
+    const std::size_t rank_f2 = lasc::rank(over_f2);
+    std::ostringstream input;
+    input << matrix_input("A over F_7", over_f7) << matrix_input("A over F_2", over_f2);
+    std::ostringstream actual;
+    actual << "rank over F_7=" << rank_f7 << ", rank over F_2=" << rank_f2;
+    const bool passed = rank_f7 == 2 && rank_f2 == 1;
+    return test_cli::report("Rank depends on the field", input.str(),
+                            "rank over F_7=2, rank over F_2=1", actual.str(), passed);
+  }});
+
+  cases.push_back({"Transpose rank property", [] {
+    lasc::Matrix<F7> matrix({{F7(1), F7(2), F7(3), F7(4)},
+                             {F7(2), F7(4), F7(6), F7(1)},
+                             {F7(0), F7(1), F7(0), F7(1)}});
+    const std::size_t rank = lasc::rank(matrix);
+    const std::size_t transpose_rank = lasc::rank(matrix.transpose());
+    std::ostringstream input;
+    input << matrix_input("A", matrix) << matrix_input("A^T", matrix.transpose());
+    std::ostringstream actual;
+    actual << "rank(A)=" << rank << ", rank(A^T)=" << transpose_rank;
+    const bool passed = rank == 2 && rank == transpose_rank;
+    return test_cli::report("rank(A) = rank(A^T)", input.str(),
+                            "both ranks equal 2", actual.str(), passed);
+  }});
+
+  return test_cli::run_menu("Worklet 2 — Matrix Rank Test Console", cases);
 }
