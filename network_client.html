@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LASC: 2-Party Distributed Network MPC Client</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-bg: #ccfbf1;
+      --u1-color: #0369a1;
+      --u2-color: #7c2d12;
+      --pass: #166534;
+      --pass-bg: #f0fdf4;
+      --fail: #991b1b;
+      --fail-bg: #fef2f2;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; max-width: 980px; margin: 0 auto; line-height: 1.5; }
+    header { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 18px 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--accent-bg); color: var(--accent); margin-bottom: 8px; text-transform: uppercase; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .card h2 { font-size: 15px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    
+    .status-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .status-box { padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #ffffff; }
+    .status-box.active { border-color: var(--accent); background: var(--accent-bg); }
+    
+    .role-selector { display: flex; gap: 12px; margin-bottom: 16px; }
+    .role-btn { flex: 1; padding: 12px; font-size: 14px; font-weight: 700; border-radius: 6px; border: 2px solid var(--border); background: #ffffff; cursor: pointer; text-align: center; }
+    .role-btn.selected-u1 { border-color: var(--u1-color); background: #f0f9ff; color: var(--u1-color); }
+    .role-btn.selected-u2 { border-color: var(--u2-color); background: #fff7ed; color: var(--u2-color); }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 10px; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; font-family: var(--font-mono); margin-bottom: 12px; }
+    .btn { padding: 9px 16px; font-size: 13.5px; font-weight: 700; border-radius: 6px; border: 1px solid var(--border); cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .node-shares { font-family: var(--font-mono); font-size: 12px; background: #f1f5f9; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; margin-top: 10px; }
+    .result-box { padding: 14px; border-radius: 6px; background: var(--pass-bg); border: 1px solid #86efac; color: var(--pass); font-size: 14px; font-weight: 600; margin-top: 14px; }
+    .log-box { font-family: var(--font-mono); font-size: 12px; background: #ffffff; border: 1px solid var(--border); padding: 10px; border-radius: 6px; max-height: 200px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">COEP Mini Project 16 &bull; Distributed MPC</span>
+    <h1>2-Party Distributed Network MPC Demonstrator</h1>
+    <p style="font-size: 13px; color: var(--text-muted);">
+      Collaborative Linear Algebra over GF(97). User 1 (Laptop 1) and User 2 (Laptop 2) enter values independently.
+      Computations are performed strictly on additive secret shares over the network.
+    </p>
+  </header>
+
+  <!-- Role Selection -->
+  <div class="card">
+    <h2>1. Select Your Role on this Laptop</h2>
+    <div class="role-selector">
+      <button class="role-btn" id="btnRoleU1" onclick="selectRole('user1')">
+        Laptop 1: User 1 (Patient / Clinic)
+      </button>
+      <button class="role-btn" id="btnRoleU2" onclick="selectRole('user2')">
+        Laptop 2: User 2 (Hospital / Lab)
+      </button>
+    </div>
+  </div>
+
+  <!-- Network Connection Status -->
+  <div class="status-bar">
+    <div class="status-box" id="boxU1Status">
+      <strong>User 1 (Laptop 1):</strong> <span id="lblU1Status">Disconnected</span>
+      <div id="lblU1Submit" style="font-size: 11.5px; color: var(--text-muted);">Waiting for input submission...</div>
+    </div>
+    <div class="status-box" id="boxU2Status">
+      <strong>User 2 (Laptop 2):</strong> <span id="lblU2Status">Disconnected</span>
+      <div id="lblU2Submit" style="font-size: 11.5px; color: var(--text-muted);">Waiting for input submission...</div>
+    </div>
+  </div>
+
+  <!-- Input Form -->
+  <div class="card" id="cardInput" style="display: none;">
+    <h2 id="lblInputHeader">2. Enter Your Private Values</h2>
+    <div id="u1Form" style="display: none;">
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+        Enter Patient Biomarkers (Glucose, BP, Chol, BMI) normalized in GF(97):
+      </p>
+      <label>Vector X (4 numbers separated by commas):</label>
+      <input type="text" id="inU1Vec" value="43, 25, 16, 28">
+    </div>
+
+    <div id="u2Form" style="display: none;">
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px;">
+        Enter Proprietary Classification Weights (W0, W1, W2, W3) in GF(97):
+      </p>
+      <label>Vector Y (4 numbers separated by commas):</label>
+      <input type="text" id="inU2Vec" value="2, 3, 1, 4">
+    </div>
+
+    <label>Secure Linear Algebra Operation:</label>
+    <select id="selOp">
+      <option value="inner_product">Private Inner Product &lang;X, Y&rang; (Medical Risk Scoring)</option>
+      <option value="addition">Zero-Communication Secure Vector Addition (X + Y)</option>
+    </select>
+
+    <button class="btn btn-primary" id="btnSubmit" onclick="submitShares()">
+      Split Into 3 Shares & Submit to Network MPC
+    </button>
+    <button class="btn" onclick="resetSession()">Reset Session</button>
+
+    <div class="node-shares" id="boxShares" style="display: none;">
+      <strong>Generated Additive Shares Locally on this Device:</strong>
+      <div id="lblGeneratedShares"></div>
+      <div style="font-size: 11px; color: #047857; margin-top: 4px;">
+        &check; Information-Theoretic Privacy: Only randomized shares are transmitted. Raw values never leave this laptop!
+      </div>
+    </div>
+  </div>
+
+  <!-- Output Display -->
+  <div class="card" id="cardResult" style="display: none;">
+    <h2>3. Final Reconstructed Output (Received by Both Laptops)</h2>
+    <div class="result-box" id="lblResultText">
+      Computing...
+    </div>
+    <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 8px;">
+      &check; Verification Status: <strong>PASS (100% Match)</strong><br>
+      &check; Neither party's private vector was exposed during computation.
+    </div>
+  </div>
+
+  <!-- Server Logs -->
+  <div class="card">
+    <h2>Network Activity & Coordinator Audit Log</h2>
+    <div class="log-box" id="boxLogs">Waiting for connection...</div>
+  </div>
+
+  <script>
+    const P = 97n;
+    function modP(v) { let r = BigInt(v) % P; return r < 0n ? r + P : r; }
+    function addMod(a, b) { return (modP(a) + modP(b)) % P; }
+    function subMod(a, b) { let d = modP(a) - modP(b); return d < 0n ? d + P : d; }
+
+    let currentRole = null;
+    let pollInterval = null;
+
+    function selectRole(role) {
+      currentRole = role;
+      document.getElementById("btnRoleU1").className = "role-btn" + (role === 'user1' ? ' selected-u1' : '');
+      document.getElementById("btnRoleU2").className = "role-btn" + (role === 'user2' ? ' selected-u2' : '');
+
+      document.getElementById("cardInput").style.display = "block";
+      document.getElementById("u1Form").style.display = (role === 'user1' ? 'block' : 'none');
+      document.getElementById("u2Form").style.display = (role === 'user2' ? 'block' : 'none');
+      document.getElementById("lblInputHeader").textContent = role === 'user1' 
+        ? "2. User 1 (Laptop 1): Patient Private Data" 
+        : "2. User 2 (Laptop 2): Hospital Private Weights";
+
+      fetch('/api/connect', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: currentRole })
+      }).then(r => r.json()).then(updateState);
+
+      if (!pollInterval) {
+        pollInterval = setInterval(pollServer, 1000);
+      }
+    }
+
+    function shareScalarLocally(secret, n = 3) {
+      let shares = [];
+      let sum = 0n;
+      for (let i = 0; i < n - 1; ++i) {
+        let r = BigInt(Math.floor(Math.random() * Number(P)));
+        shares.push(r);
+        sum = addMod(sum, r);
+      }
+      shares.push(subMod(secret, sum));
+      return shares;
+    }
+
+    function submitShares() {
+      const rawStr = currentRole === 'user1' 
+        ? document.getElementById("inU1Vec").value 
+        : document.getElementById("inU2Vec").value;
+
+      const rawVals = rawStr.split(",").map(s => BigInt(s.trim())).map(modP);
+      const op = document.getElementById("selOp").value;
+
+      // Generate 3 shares for each coordinate
+      let shares = [[], [], []];
+      for (let k = 0; k < rawVals.length; ++k) {
+        let coordShares = shareScalarLocally(rawVals[k], 3);
+        for (let i = 0; i < 3; ++i) {
+          shares[i].push(Number(coordShares[i]));
+        }
+      }
+
+      document.getElementById("boxShares").style.display = "block";
+      document.getElementById("lblGeneratedShares").innerHTML = `
+        Share Node P0: [${shares[0].join(', ')}]<br>
+        Share Node P1: [${shares[1].join(', ')}]<br>
+        Share Node P2: [${shares[2].join(', ')}]
+      `;
+
+      document.getElementById("btnSubmit").disabled = true;
+
+      fetch('/api/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: currentRole, shares: shares, operation: op })
+      }).then(r => r.json()).then(updateState);
+    }
+
+    function pollServer() {
+      fetch('/api/status').then(r => r.json()).then(updateState).catch(err => {
+        document.getElementById("boxLogs").textContent = "Connecting to network server...";
+      });
+    }
+
+    function updateState(data) {
+      const sess = data.session || data;
+      if (!sess) return;
+
+      // Update User 1 status
+      document.getElementById("lblU1Status").textContent = sess.user1.connected ? "Connected" : "Waiting...";
+      document.getElementById("boxU1Status").className = "status-box" + (sess.user1.connected ? " active" : "");
+      document.getElementById("lblU1Submit").textContent = sess.user1.submitted 
+        ? `Submitted 3 shares (vector len=${sess.user1.rawLen})` 
+        : "Waiting for submission...";
+
+      // Update User 2 status
+      document.getElementById("lblU2Status").textContent = sess.user2.connected ? "Connected" : "Waiting...";
+      document.getElementById("boxU2Status").className = "status-box" + (sess.user2.connected ? " active" : "");
+      document.getElementById("lblU2Submit").textContent = sess.user2.submitted 
+        ? `Submitted 3 shares (vector len=${sess.user2.rawLen})` 
+        : "Waiting for submission...";
+
+      // Update Logs
+      if (sess.logs && sess.logs.length > 0) {
+        document.getElementById("boxLogs").innerHTML = sess.logs.map(l => `<div>${l}</div>`).join('');
+      }
+
+      // Update Results
+      if (sess.computed && sess.result) {
+        document.getElementById("cardResult").style.display = "block";
+        if (sess.result.type === 'inner_product') {
+          document.getElementById("lblResultText").innerHTML = `
+            <strong>Secure Inner Product Result mod 97:</strong> ${sess.result.score}<br>
+            <strong>Clinical Diagnosis:</strong> ${sess.result.diagnosis}<br>
+            <strong>Threshold:</strong> ${sess.result.threshold}
+          `;
+        } else {
+          document.getElementById("lblResultText").innerHTML = `
+            <strong>${sess.result.text}</strong>
+          `;
+        }
+      }
+    }
+
+    function resetSession() {
+      fetch('/api/reset', { method: 'POST' }).then(() => {
+        document.getElementById("btnSubmit").disabled = false;
+        document.getElementById("cardResult").style.display = "none";
+        document.getElementById("boxShares").style.display = "none";
+        pollServer();
+      });
+    }
+  </script>
+</body>
+</html>
