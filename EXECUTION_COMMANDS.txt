@@ -1,0 +1,66 @@
+================================================================================
+LASC: LINEAR ALGEBRA LIBRARY FOR SECURE COMPUTATION (COEP MINI PROJECT 16)
+COMPLETE COMMAND EXECUTION REFERENCE GUIDE
+================================================================================
+
+1. 2-PARTY DISTRIBUTED NETWORK MPC DEMONSTRATION (LAPTOP 1 & LAPTOP 2)
+--------------------------------------------------------------------------------
+Demonstrates two separate users on two laptops (or two browser windows)
+entering custom inputs and computing securely over the network.
+
+Command to start the network coordinator (run on Laptop 1):
+    node network_mpc_server.js
+
+How to use:
+  - Laptop 1: Open http://localhost:3000 in your browser, select "User 1 (Clinic)",
+    and enter patient biomarkers (e.g. 43, 25, 16, 28).
+  - Laptop 2: Connect to the same Wi-Fi/LAN, open http://<IP>:3000 (the IP printed
+    on the terminal, e.g. http://10.200.56.119:3000), select "User 2 (Hospital)",
+    and enter model weights (e.g. 2, 3, 1, 4).
+  - Both users click "Submit" -> computation runs on shares over the network ->
+    both laptops display the verified diagnosis simultaneously.
+
+
+2. WHOLE-PROJECT INTERACTIVE DEMONSTRATION (WEB UI)
+--------------------------------------------------------------------------------
+Launches the single-page visual demonstrator with multi-node visualization,
+pacing controls, tamper attack simulation, and positive/negative test suites:
+
+    Start-Process "demo_ui.html"
+
+(Or simply double-click demo_ui.html to open it in Chrome, Edge, or Firefox).
+
+
+3. INTERACTIVE STEP-BY-STEP CONSOLE EVALUATOR (VIVA EXAMINATION MODE)
+--------------------------------------------------------------------------------
+Runs in terminal with step-by-step arithmetic breakdown, pacing delays, and
+error tracing for negative test cases:
+
+    g++ -std=c++14 -Wall -Wextra -I include interactive_demo.cpp -o interactive_demo.exe
+    .\interactive_demo.exe
+
+Menu choices inside:
+  - Press 1: Walkthrough of Medical Diagnostics MPC
+  - Press 2: Worklet 3 Positive Test Cases (detailed modular arithmetic)
+  - Press 3: Worklet 3 Negative Test Cases (demonstrates caught safety exceptions)
+  - Press 4: Worklets 1 & 2 Negative Tests (Division by Zero, Singular Matrix)
+  - Press 6: Toggle between Automatic Delay (700ms) and Manual [Enter Key] pacing
+
+
+4. AUTOMATED REGRESSION TEST SUITE (ALL 3 WORKLETS COMBINED)
+--------------------------------------------------------------------------------
+Validates exact field laws, Extended Euclidean inverse, Gaussian elimination,
+rank, determinant, matrix inversion, secret sharing, and the verification engine:
+
+    g++ -std=c++14 -I include tests/test_unified_library.cpp -o test_unified.exe
+    .\test_unified.exe
+
+
+5. FULL PIPELINE LIBRARY SHOWCASE (WORKLETS 1 -> 2 -> 3)
+--------------------------------------------------------------------------------
+Solves Ax = b via Gaussian elimination, splits the solution vector into secret
+shares, adds a query securely, and computes the private inner product:
+
+    g++ -std=c++14 -I include examples/showcase_library_usage.cpp -o showcase.exe
+    .\showcase.exe
+================================================================================
