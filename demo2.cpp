@@ -4,7 +4,8 @@
 using namespace std;
 using namespace lasc;
 
-int main() {
+int main()
+{
   using Field = FieldElement<97>;
 
   int x, y;
@@ -35,6 +36,7 @@ int main() {
   Field result = reconstruct(sum_shares);
 
   cout << "\nSecret sum (" << a << " + " << b << ") mod 97 = " << result << '\n';
+  cout << "Plaintext Expected Result          = " << (a + b) << '\n';
 
   return 0;
 }

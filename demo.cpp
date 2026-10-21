@@ -25,6 +25,9 @@ int main() {
   cout << "Party 1 holds share of X: [" << x_shares[1][0] << ", " << x_shares[1][1] << "]\n";
   cout << "Party 2 holds share of X: [" << x_shares[2][0] << ", " << x_shares[2][1] << "]\n";
 
+  cout << "\nParty 0 holds share of Y: [" << y_shares[0][0] << ", " << y_shares[0][1] << "]\n";
+  cout << "Party 1 holds share of Y: [" << y_shares[1][0] << ", " << y_shares[1][1] << "]\n";
+  cout << "Party 2 holds share of Y: [" << y_shares[2][0] << ", " << y_shares[2][1] << "]\n";
   // 2. Compute Private Inner Product directly on shares
   Field result = private_inner_product(x_shares, y_shares);
 
