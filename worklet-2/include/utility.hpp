@@ -10,15 +10,20 @@
 
 namespace lasc
 {
+#ifndef LASC_SINGULAR_MATRIX_ERROR_DEFINED_
+#define LASC_SINGULAR_MATRIX_ERROR_DEFINED_
+    class SingularMatrixError : public std::runtime_error
+    {
+    public:
+        explicit SingularMatrixError(const std::string &msg = "Matrix is singular")
+            : std::runtime_error(msg) {}
+    };
+#endif
+
     namespace detail
     {
+        using SingularMatrixError = lasc::SingularMatrixError;
 
-        class SingularMatrixError : public std::runtime_error
-        {
-        public:
-            explicit SingularMatrixError(const std::string &msg = "Matrix is singular")
-                : std::runtime_error(msg) {}
-        };
 
         template <typename T>
         std::vector<std::vector<T>> to_grid(const Matrix<T> &A)
