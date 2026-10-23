@@ -4,8 +4,9 @@
 // Single include that brings in all 3 worklets:
 // - Worklet 1: FieldElement, Vector, Matrix
 // - Worklet 2: Gaussian Elimination, Rank, Determinant, Inverse, Solve
-// - Worklet 3: Secret Sharing, Secure Addition, Beaver Triples, Private Inner Product, Verifier
-#include "lasc.hpp"
+// - Worklet 3: Secret Sharing, Secure Addition, Beaver Triples, Private Inner
+// Product, Verifier
+#include "../lasc/lasc.hpp"
 
 using namespace std;
 using namespace lasc;
@@ -16,19 +17,25 @@ int main() {
   constexpr uint64_t P = 97;
   using Field = FieldElement<P>;
 
-  cout << "====================================================================\n";
-  cout << "     SHOWCASE: LINEAR ALGEBRA LIBRARY FOR SECURE COMPUTATION        \n";
-  cout << "====================================================================\n\n";
+  cout << "===================================================================="
+          "\n";
+  cout << "     SHOWCASE: LINEAR ALGEBRA LIBRARY FOR SECURE COMPUTATION        "
+          "\n";
+  cout << "===================================================================="
+          "\n\n";
 
   // -------------------------------------------------------------------------------
   // 1. WORKLET 1: Exact Field Arithmetic & Vector/Matrix Construction
   // -------------------------------------------------------------------------------
-  cout << "--- 1. Worklet 1: Exact Finite Field Arithmetic & Linear Algebra Types ---\n";
+  cout << "--- 1. Worklet 1: Exact Finite Field Arithmetic & Linear Algebra "
+          "Types ---\n";
 
   // Matrix A (2x2) and Vector b (length 2)
   Matrix<Field> A(2, 2);
-  A(0, 0) = Field(3); A(0, 1) = Field(1);
-  A(1, 0) = Field(1); A(1, 1) = Field(2);
+  A(0, 0) = Field(3);
+  A(0, 1) = Field(1);
+  A(1, 0) = Field(1);
+  A(1, 1) = Field(2);
 
   Vector<Field> b(2);
   b[0] = Field(9);
@@ -54,7 +61,8 @@ int main() {
   // -------------------------------------------------------------------------------
   // 3. WORKLET 3: Additive Secret Sharing & Secure Computation
   // -------------------------------------------------------------------------------
-  cout << "--- 3. Worklet 3: Privacy-Preserving Secure Computation Primitives ---\n";
+  cout << "--- 3. Worklet 3: Privacy-Preserving Secure Computation Primitives "
+          "---\n";
 
   const size_t num_parties = 3;
   cout << "  [Step A] Splitting solution vector x into " << num_parties
@@ -63,8 +71,8 @@ int main() {
   // Each party gets a share vector; individual shares look like random noise
   auto x_shares = share(x, num_parties);
   for (size_t i = 0; i < num_parties; ++i) {
-    cout << "    Party " << i << " holds share: ["
-         << x_shares[i][0] << ", " << x_shares[i][1] << "]\n";
+    cout << "    Party " << i << " holds share: [" << x_shares[i][0] << ", "
+         << x_shares[i][1] << "]\n";
   }
 
   // Query vector y (e.g. sensitive query from a client)
@@ -78,10 +86,11 @@ int main() {
   auto sum_shares = secure_add(x_shares, y_shares);
   auto reconstructed_sum = reconstruct(sum_shares);
 
-  cout << "    Reconstructed sum = [" << reconstructed_sum[0]
-       << ", " << reconstructed_sum[1] << "]\n";
+  cout << "    Reconstructed sum = [" << reconstructed_sum[0] << ", "
+       << reconstructed_sum[1] << "]\n";
 
-  cout << "\n  [Step C] Performing Beaver-Triple Private Inner Product <x, y>:\n";
+  cout << "\n  [Step C] Performing Beaver-Triple Private Inner Product <x, "
+          "y>:\n";
   // Computes inner product directly on shares; reveals ONLY the final scalar
   Field secure_dot = private_inner_product(x_shares, y_shares);
   cout << "    Secure Inner Product Result = " << secure_dot << '\n';
@@ -90,15 +99,20 @@ int main() {
   // 4. VERIFICATION: Compare Secure Output with Plaintext Output
   // -------------------------------------------------------------------------------
   cout << "\n--- 4. Verification Engine ---\n";
-  Field expected_dot = (x[0] * y[0]) + (x[1] * y[1]); // 2*5 + 3*4 = 10 + 12 = 22
+  Field expected_dot =
+      (x[0] * y[0]) + (x[1] * y[1]); // 2*5 + 3*4 = 10 + 12 = 22
   cout << "  Plaintext Expected = (2 * 5) + (3 * 4) = " << expected_dot << '\n';
 
   bool match = verify(secure_dot, expected_dot, true, "Showcase Dot Product");
-  cout << "  Verification: " << (match ? "MATCH [100% Correct]" : "MISMATCH") << "\n\n";
+  cout << "  Verification: " << (match ? "MATCH [100% Correct]" : "MISMATCH")
+       << "\n\n";
 
-  cout << "====================================================================\n";
-  cout << "     DEMONSTRATION COMPLETED SUCCESSFULLY USING THE LASC LIBRARY    \n";
-  cout << "====================================================================\n";
+  cout << "===================================================================="
+          "\n";
+  cout << "     DEMONSTRATION COMPLETED SUCCESSFULLY USING THE LASC LIBRARY    "
+          "\n";
+  cout << "===================================================================="
+          "\n";
 
   return 0;
 }

@@ -1,17 +1,12 @@
-#ifndef LASC_ALL_HPP_
-#define LASC_ALL_HPP_
+#ifndef LASC_HPP_
+#define LASC_HPP_
 
-// ============================================================================
-// LASC: Linear Algebra Library for Secure Computation
-// Unified Header combining Worklet 1, Worklet 2, and Worklet 3
-// ============================================================================
-
-// --- Worklet 1: Field Arithmetic and Core Data Types ---
+// Worklet 1: Core Algebra
 #include "field_element.hpp"
 #include "vector.hpp"
 #include "matrix.hpp"
 
-// --- Worklet 2: Linear Algebra Algorithms over GF(p) ---
+// Worklet 2: Linear Algebra Algorithms over GF(p)
 #include "utility.hpp"
 #include "gaussian.hpp"
 #include "rank.hpp"
@@ -19,7 +14,7 @@
 #include "inverse.hpp"
 #include "solve.hpp"
 
-// --- Worklet 3: Secure Computation Primitives ---
+// Worklet 3: Secure Computation Primitives
 #include "secret_sharing.hpp"
 #include "secure_addition.hpp"
 #include "beaver_triple.hpp"
@@ -27,13 +22,13 @@
 #include "private_matrix_product.hpp"
 #include "verify.hpp"
 
+
 namespace lasc {
 
-// High-level API Controller for Secure Computation as defined in Section 5 API Contract
+// High-level API Controller for Secure Computation
 template <std::uint64_t P>
 class SCEngine {
  public:
-  // Additive secret sharing
   static std::vector<FieldElement<P>> share(
       const FieldElement<P>& secret, std::size_t n) {
     return lasc::share(secret, n);
@@ -49,7 +44,6 @@ class SCEngine {
     return lasc::share(secret, n);
   }
 
-  // Secret reconstruction
   static FieldElement<P> reconstruct(
       const std::vector<FieldElement<P>>& shares) {
     return lasc::reconstruct(shares);
@@ -65,7 +59,6 @@ class SCEngine {
     return lasc::reconstruct(shares);
   }
 
-  // Share-wise secure addition (no communication)
   static std::vector<FieldElement<P>> secure_add(
       const std::vector<FieldElement<P>>& sa,
       const std::vector<FieldElement<P>>& sb) {
@@ -84,14 +77,12 @@ class SCEngine {
     return lasc::secure_add(sa, sb);
   }
 
-  // Beaver-triple based private inner product
   static FieldElement<P> private_inner_product(
       const std::vector<Vector<FieldElement<P>>>& va,
       const std::vector<Vector<FieldElement<P>>>& vb) {
     return lasc::private_inner_product(va, vb);
   }
 
-  // Beaver-triple based private matrix multiplication
   static Matrix<FieldElement<P>> private_matrix_product(
       const std::vector<Matrix<FieldElement<P>>>& A,
       const std::vector<Matrix<FieldElement<P>>>& B) {
@@ -99,7 +90,7 @@ class SCEngine {
   }
 };
 
-// High-level Verifier component as defined in Section 5 API Contract
+// High-level Verifier component
 template <std::uint64_t P>
 class Verifier {
  public:
@@ -130,4 +121,4 @@ class Verifier {
 
 }  // namespace lasc
 
-#endif  // LASC_ALL_HPP_
+#endif  // LASC_HPP_
