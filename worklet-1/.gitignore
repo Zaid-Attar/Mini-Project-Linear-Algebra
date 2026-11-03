@@ -1,8 +1,0 @@
-build/
-.cache/
-output/
-examples/output/
-*.exe
-!README.md
-implement.md
-!BUILD_AND_TEST.md

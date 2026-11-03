@@ -10,28 +10,32 @@
 #include "matrix.hpp"
 #include "vector.hpp"
 
-using namespace std;
-
 namespace lasc {
 
-class VerificationMismatchError : public runtime_error {
+// Exception thrown when a secure computation result does not match the plaintext expectation
+class VerificationMismatchError : public std::runtime_error {
  public:
-  explicit VerificationMismatchError(const string& msg)
-      : runtime_error(msg) {}
+  explicit VerificationMismatchError(const std::string& msg)
+      : std::runtime_error(msg) {}
 };
 
-template <uint64_t P>
+// ============================================================================
+// Scalar Verification
+// ============================================================================
+
+// Asserts that a secure scalar computation matches an independently computed plaintext result.
+template <std::uint64_t P>
 bool verify(
     const FieldElement<P>& secure_res,
     const FieldElement<P>& plain_res,
     bool throw_on_mismatch = false,
-    const string& label = "") {
+    const std::string& label = "") {
 
   if (secure_res == plain_res) {
     return true;
   }
 
-  ostringstream oss;
+  std::ostringstream oss;
   oss << "Verification MISMATCH";
   if (!label.empty()) {
     oss << " [" << label << "]";
@@ -44,32 +48,37 @@ bool verify(
     throw VerificationMismatchError(oss.str());
   }
 
-  cerr << oss.str() << '\n';
+  std::cerr << oss.str() << '\n';
   return false;
 }
 
-template <uint64_t P>
+// ============================================================================
+// Vector Verification
+// ============================================================================
+
+// Compares a reconstructed vector against an independently computed plaintext vector.
+template <std::uint64_t P>
 bool verify(
     const Vector<FieldElement<P>>& secure_vec,
     const Vector<FieldElement<P>>& plain_vec,
     bool throw_on_mismatch = false,
-    const string& label = "") {
+    const std::string& label = "") {
 
   if (secure_vec.size() != plain_vec.size()) {
-    string msg = "Verification dimension MISMATCH";
+    std::string msg = "Verification dimension MISMATCH";
     if (!label.empty()) msg += " [" + label + "]";
-    msg += ": secure size (" + to_string(secure_vec.size()) +
-           ") != plain size (" + to_string(plain_vec.size()) + ")";
+    msg += ": secure size (" + std::to_string(secure_vec.size()) +
+           ") != plain size (" + std::to_string(plain_vec.size()) + ")";
     if (throw_on_mismatch) {
       throw VectorDimensionError(msg);
     }
-    cerr << msg << '\n';
+    std::cerr << msg << '\n';
     return false;
   }
 
-  for (size_t i = 0; i < secure_vec.size(); ++i) {
+  for (std::size_t i = 0; i < secure_vec.size(); ++i) {
     if (secure_vec[i] != plain_vec[i]) {
-      ostringstream oss;
+      std::ostringstream oss;
       oss << "Verification coordinate MISMATCH";
       if (!label.empty()) oss << " [" << label << "]";
       oss << " at index " << i << ": secure (" << secure_vec[i].value()
@@ -78,7 +87,7 @@ bool verify(
       if (throw_on_mismatch) {
         throw VerificationMismatchError(oss.str());
       }
-      cerr << oss.str() << '\n';
+      std::cerr << oss.str() << '\n';
       return false;
     }
   }
@@ -86,32 +95,37 @@ bool verify(
   return true;
 }
 
-template <uint64_t P>
+// ============================================================================
+// Matrix Verification
+// ============================================================================
+
+// Compares a reconstructed matrix against an independently computed plaintext matrix.
+template <std::uint64_t P>
 bool verify(
     const Matrix<FieldElement<P>>& secure_mat,
     const Matrix<FieldElement<P>>& plain_mat,
     bool throw_on_mismatch = false,
-    const string& label = "") {
+    const std::string& label = "") {
 
   if (secure_mat.rows() != plain_mat.rows() ||
       secure_mat.cols() != plain_mat.cols()) {
-    string msg = "Verification matrix shape MISMATCH";
+    std::string msg = "Verification matrix shape MISMATCH";
     if (!label.empty()) msg += " [" + label + "]";
-    msg += ": secure shape (" + to_string(secure_mat.rows()) + "x" +
-           to_string(secure_mat.cols()) + ") != plain shape (" +
-           to_string(plain_mat.rows()) + "x" +
-           to_string(plain_mat.cols()) + ")";
+    msg += ": secure shape (" + std::to_string(secure_mat.rows()) + "x" +
+           std::to_string(secure_mat.cols()) + ") != plain shape (" +
+           std::to_string(plain_mat.rows()) + "x" +
+           std::to_string(plain_mat.cols()) + ")";
     if (throw_on_mismatch) {
       throw MatrixDimensionError(msg);
     }
-    cerr << msg << '\n';
+    std::cerr << msg << '\n';
     return false;
   }
 
-  for (size_t r = 0; r < secure_mat.rows(); ++r) {
-    for (size_t c = 0; c < secure_mat.cols(); ++c) {
+  for (std::size_t r = 0; r < secure_mat.rows(); ++r) {
+    for (std::size_t c = 0; c < secure_mat.cols(); ++c) {
       if (secure_mat(r, c) != plain_mat(r, c)) {
-        ostringstream oss;
+        std::ostringstream oss;
         oss << "Verification cell MISMATCH";
         if (!label.empty()) oss << " [" << label << "]";
         oss << " at (" << r << ", " << c << "): secure ("
@@ -121,7 +135,7 @@ bool verify(
         if (throw_on_mismatch) {
           throw VerificationMismatchError(oss.str());
         }
-        cerr << oss.str() << '\n';
+        std::cerr << oss.str() << '\n';
         return false;
       }
     }
@@ -130,6 +144,6 @@ bool verify(
   return true;
 }
 
-}
+}  // namespace lasc
 
-#endif
+#endif  // LASC_VERIFY_HPP_

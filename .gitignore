@@ -4,6 +4,12 @@ trushant-field-Element/implementation.md
 !**/README.md
 !WORKLET3_*.md
 !PROJECT_EVALUATION_GUIDE.md
+!Todo.md
 .temp_docs/
 *.exe
-
+.vscode/
+PROJECT_SUMMARY.txt
+build/
+*/build/
+network/__pycache__/
+*.pyc

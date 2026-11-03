@@ -11,6 +11,7 @@
 #include "matrix.hpp"
 #include "utility.hpp"
 #include "vector.hpp"
+#include "gaussian.hpp"
 
 namespace lasc {
 
