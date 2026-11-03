@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LASC - Linear Algebra Library for Secure Computation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-badge">LASC</div>
+        <div>
+          <h1>Linear Algebra for Secure Computation</h1>
+          <p class="subtitle">Layman-Proof Simulation & Multi-Laptop ZK Secret Sharing Platform</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="badge badge-field">Field: GF(97)</div>
+        <div class="badge badge-cpp">C++17 Library</div>
+        <div class="status-indicator" id="server-status-pill">
+          <span class="status-dot online"></span>
+          <span id="server-status-text">Server Online</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+      <button class="nav-btn active" data-tab="tab-sandbox">🧪 Interactive Sandbox</button>
+      <button class="nav-btn" data-tab="tab-scenarios">🏢 Real-World Scenarios</button>
+      <button class="nav-btn highlight" data-tab="tab-multilaptop">💻 Multi-Laptop Demo</button>
+      <button class="nav-btn" data-tab="tab-guide">📖 Layman Guide</button>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="content-area">
+
+      <!-- ============================================================== -->
+      <!-- TAB 1: INTERACTIVE SANDBOX -->
+      <!-- ============================================================== -->
+      <section id="tab-sandbox" class="tab-content active">
+        <div class="control-banner">
+          <div class="control-group">
+            <label>Mode:</label>
+            <select id="sandbox-op-select">
+              <option value="sharing">1. Additive Secret Sharing & Hacker Attack</option>
+              <option value="addition">2. Share-Wise Secure Addition (0-Comm)</option>
+              <option value="beaver">3. Beaver Triple Private Multiplication (Inner Product)</option>
+              <option value="solver">4. Linear System Solver (Ax = b)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label>Number of Parties (N):</label>
+            <select id="sandbox-parties-select">
+              <option value="3" selected>3 Parties (Alice, Bob, Charlie)</option>
+              <option value="2">2 Parties</option>
+              <option value="4">4 Parties</option>
+              <option value="5">5 Parties</option>
+            </select>
+          </div>
+          <button id="sandbox-run-btn" class="btn btn-primary">▶ Run Simulation</button>
+        </div>
+
+        <!-- Layman Explanation Alert Box -->
+        <div class="layman-box" id="sandbox-layman-box">
+          <div class="layman-header">
+            <span class="layman-icon">💡</span>
+            <span class="layman-title">What is happening in layman terms?</span>
+          </div>
+          <div class="layman-body" id="sandbox-layman-text">
+            Additive Secret Sharing splits any private number into <em>N</em> random pieces. No single piece contains any clue about the secret. Only when all pieces are combined does the secret appear!
+          </div>
+        </div>
+
+        <!-- Dynamic Visualization Canvas -->
+        <div class="sandbox-display-grid">
+          <!-- Inputs Column -->
+          <div class="card card-inputs">
+            <h3>1. Private Plaintext Input</h3>
+            <div id="sandbox-inputs-container">
+              <!-- Dynamically populated based on selected op -->
+            </div>
+          </div>
+
+          <!-- Shares Column -->
+          <div class="card card-shares">
+            <div class="card-header-flex">
+              <h3>2. Distributed Secret Shares</h3>
+              <button id="btn-hacker-view" class="btn btn-danger btn-xs">🕵️ Hacker View</button>
+            </div>
+            <p class="section-hint">Each party only sees their own share. Individual shares look like uniform random noise.</p>
+            <div id="sandbox-shares-container" class="shares-grid">
+              <!-- Dynamically populated with cards for each party -->
+            </div>
+          </div>
+
+          <!-- Computation & Reconstruction Column -->
+          <div class="card card-results">
+            <h3>3. Secure Computation & Verification</h3>
+            <div id="sandbox-computation-steps">
+              <!-- Progress steps & Beaver exchange -->
+            </div>
+            <div class="verification-badge-container" id="sandbox-verification-badge">
+              <!-- Green badge upon completion -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Hacker Simulation Modal / Drawer -->
+        <div id="hacker-modal" class="modal hidden">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>🕵️ Hacker Simulation: Can Bob steal the secret?</h3>
+              <button class="modal-close" id="hacker-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+              <p>Suppose an adversary eavesdrops on <strong>Bob (Party 2)</strong> and steals his share.</p>
+              <div class="hacker-inspect-box">
+                <div>Stolen Share: <span id="hacker-stolen-val" class="code-val">[85, 37]</span></div>
+                <div>Modulus: <span class="code-val">GF(97)</span></div>
+              </div>
+              <p>Can the hacker determine whether the original secret was 2, 42, 90, or any other number?</p>
+              <button id="btn-run-hacker-crack" class="btn btn-warning">Attempt Brute-Force Mathematical Attack</button>
+              <div id="hacker-crack-results" class="crack-log hidden">
+                <div class="crack-status">Analyzing possible solutions mod 97...</div>
+                <div class="crack-math">
+                  Since $S = \text{Share}_1 + \text{Share}_2 + \text{Share}_3 \pmod{97}$, and $\text{Share}_1$ and $\text{Share}_3$ are unknown independent random variables, every value in $\{0, 1, \dots, 96\}$ has <strong>identical probability $1/97 \approx 1.03\%$</strong>.
+                </div>
+                <div class="alert alert-success">
+                  🛡️ <strong>Information-Theoretic Security Proven:</strong> Even a quantum supercomputer with infinite time learns ZERO information about the secret!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- TAB 2: REAL-WORLD SCENARIOS -->
+      <!-- ============================================================== -->
+      <section id="tab-scenarios" class="tab-content">
+        <div class="scenario-selector-cards">
+          <div class="scenario-card active" data-scenario="similarity">
+            <div class="scenario-icon">🤝</div>
+            <h4>Collaborative Customer Similarity</h4>
+            <p>Two competing companies compute vector similarity without leaking customer data.</p>
+          </div>
+          <div class="scenario-card" data-scenario="salary">
+            <div class="scenario-icon">💰</div>
+            <h4>Blind Salary Averaging</h4>
+            <p>Employees compute total/average compensation without revealing their own paycheck.</p>
+          </div>
+          <div class="scenario-card" data-scenario="linear_model">
+            <div class="scenario-icon">📐</div>
+            <h4>Confidential Linear System ($Ax = b$)</h4>
+            <p>Solve proprietary linear equations and privately share model weights.</p>
+          </div>
+        </div>
+
+        <div class="card scenario-active-card">
+          <div class="scenario-details-header">
+            <h2 id="scenario-title">Customer Similarity Score</h2>
+            <button id="btn-run-scenario" class="btn btn-primary">▶ Execute Scenario</button>
+          </div>
+
+          <div class="layman-box">
+            <div class="layman-header">
+              <span class="layman-icon">💡</span>
+              <span class="layman-title">Scenario Real-World Story</span>
+            </div>
+            <div class="layman-body" id="scenario-story-text">
+              Company A (e.g., streaming service) and Company B (e.g., e-commerce) want to collaborate to identify common user interests by computing the inner product of customer profile vectors:
+              <code>Company A = [3, 7, 2]</code> and <code>Company B = [4, 1, 5]</code>.
+              Data privacy regulations forbid them from sharing raw user profiles. Using LASC, 3 independent computation parties compute the exact score without seeing either company's profile!
+            </div>
+          </div>
+
+          <div id="scenario-output-container" class="scenario-output-area">
+            <!-- Output visual cards -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- TAB 3: MULTI-LAPTOP LIVE DEMO -->
+      <!-- ============================================================== -->
+      <section id="tab-multilaptop" class="tab-content">
+        <!-- Connection Banner -->
+        <div class="network-connection-banner">
+          <div class="net-info-left">
+            <span class="net-icon">🌐</span>
+            <div>
+              <div class="net-title">Multi-Laptop Demonstration Hub</div>
+              <div class="net-desc">Connect multiple laptops on the same Wi-Fi / Hotspot to simulate distributed Zero-Knowledge sharing in real time.</div>
+            </div>
+          </div>
+          <div class="net-info-right">
+            <div class="ip-box">
+              <span class="ip-label">Share this URL to other laptops:</span>
+              <code id="net-lan-url" class="ip-url">http://192.168.1.15:8080</code>
+              <button id="btn-copy-url" class="btn btn-secondary btn-xs">📋 Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Configuration on this laptop -->
+        <div class="card role-selector-card">
+          <div class="card-header-flex">
+            <h3>My Role on THIS Laptop:</h3>
+            <span id="role-badge" class="badge badge-party">Host / Coordinator</span>
+          </div>
+          <div class="role-options">
+            <label class="role-radio">
+              <input type="radio" name="device_role" value="coordinator" checked>
+              <span>👑 Coordinator / Host (Laptop 1)</span>
+            </label>
+            <label class="role-radio">
+              <input type="radio" name="device_role" value="party1">
+              <span>💻 Participant 1 (Alice)</span>
+            </label>
+            <label class="role-radio">
+              <input type="radio" name="device_role" value="party2">
+              <span>💻 Participant 2 (Bob - Laptop 2)</span>
+            </label>
+            <label class="role-radio">
+              <input type="radio" name="device_role" value="party3">
+              <span>💻 Participant 3 (Charlie - Laptop 3)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Connected Laptops Grid -->
+        <div class="multilaptop-dashboard">
+          <div class="dashboard-top-actions">
+            <div>
+              <h3>Connected Computation Parties</h3>
+              <p class="section-hint">Each laptop holds only 1 share. Watch their status update live as you run distributed calculations.</p>
+            </div>
+            <div class="action-buttons">
+              <button id="btn-sim-tabs" class="btn btn-secondary">🗂️ Simulate 3 Laptops on this Device</button>
+              <button id="btn-start-multilaptop-mpc" class="btn btn-primary">🚀 Trigger Distributed MPC</button>
+            </div>
+          </div>
+
+          <!-- Laptops Status Grid -->
+          <div class="laptops-grid" id="laptops-grid">
+            <!-- Party 0 (Alice) -->
+            <div class="laptop-node-card" id="node-card-0">
+              <div class="node-header">
+                <span class="node-title">Party 1 (Alice)</span>
+                <span class="status-dot online"></span>
+              </div>
+              <div class="node-device-info">Device: <span class="val">Host Laptop</span></div>
+              <div class="node-share-box">
+                <div class="share-title">Private Share:</div>
+                <div class="share-content" id="node-share-0">Awaiting task...</div>
+              </div>
+              <div class="node-masked-box">
+                <div class="masked-title">Masked Diff (d₁, e₁):</div>
+                <div class="masked-content" id="node-masked-0">-</div>
+              </div>
+            </div>
+
+            <!-- Party 1 (Bob) -->
+            <div class="laptop-node-card" id="node-card-1">
+              <div class="node-header">
+                <span class="node-title">Party 2 (Bob)</span>
+                <span class="status-dot waiting" id="node-dot-1"></span>
+              </div>
+              <div class="node-device-info">Device: <span class="val" id="node-dev-1">Waiting to connect...</span></div>
+              <div class="node-share-box">
+                <div class="share-title">Private Share:</div>
+                <div class="share-content" id="node-share-1">Awaiting task...</div>
+              </div>
+              <div class="node-masked-box">
+                <div class="masked-title">Masked Diff (d₂, e₂):</div>
+                <div class="masked-content" id="node-masked-1">-</div>
+              </div>
+            </div>
+
+            <!-- Party 2 (Charlie) -->
+            <div class="laptop-node-card" id="node-card-2">
+              <div class="node-header">
+                <span class="node-title">Party 3 (Charlie)</span>
+                <span class="status-dot waiting" id="node-dot-2"></span>
+              </div>
+              <div class="node-device-info">Device: <span class="val" id="node-dev-2">Waiting to connect...</span></div>
+              <div class="node-share-box">
+                <div class="share-title">Private Share:</div>
+                <div class="share-content" id="node-share-2">Awaiting task...</div>
+              </div>
+              <div class="node-masked-box">
+                <div class="masked-title">Masked Diff (d₃, e₃):</div>
+                <div class="masked-content" id="node-masked-2">-</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Network Event Log -->
+          <div class="card terminal-card">
+            <div class="terminal-header">
+              <span>📡 Live Multi-Device Network Traffic & Beaver Exchange Log</span>
+              <button id="btn-clear-netlog" class="btn btn-xs btn-secondary">Clear</button>
+            </div>
+            <div class="terminal-body" id="network-log-console">
+              <div class="term-line info">[INIT] Multi-Laptop MPC Network Coordinator initialized on port 8080.</div>
+              <div class="term-line info">[INIT] Listening for secondary laptops over LAN/Wi-Fi...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- TAB 4: LAYMAN GUIDE -->
+      <!-- ============================================================== -->
+      <section id="tab-guide" class="tab-content">
+        <div class="guide-grid">
+          <div class="card">
+            <h3>1. What is Multi-Party Computation (MPC)?</h3>
+            <p>
+              Imagine 3 employees who want to know who is the highest earner without any of them revealing their salary.
+              MPC is a branch of cryptography that allows multiple computers to calculate a function together over their inputs
+              while keeping those inputs <strong>strictly confidential</strong>.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>2. What is Additive Secret Sharing?</h3>
+            <p>
+              To hide a secret number $S$, we pick random numbers $s_1, s_2$ from a finite field (like $\mathbb{F}_{97}$).
+              We calculate $s_3 = S - (s_1 + s_2) \pmod{97}$.
+              Each laptop receives one $s_i$. In isolation, each $s_i$ is pure random uniform noise!
+              Unless all 3 laptops collaborate, no information can ever be extracted.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>3. What is Donald Beaver's Multiplication Trick?</h3>
+            <p>
+              Adding secret shares is easy (everyone adds locally with <strong>0 communication</strong>).
+              Multiplying secret shares is hard because $(a_1 + a_2)(b_1 + b_2) = a_1 b_1 + a_1 b_2 + a_2 b_1 + a_2 b_2$,
+              which has cross-terms.
+              Donald Beaver solved this using pre-shared random "triples" $(u, v, w)$ where $w = u \cdot v$.
+              The parties use $u$ and $v$ as random one-time masks to safely broadcast blinded differences $d = a - u$ and $e = b - v$.
+              These masks cancel out cleanly in the formula, enabling multiplication without decrypting!
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>4. Why Finite Fields ($\mathbb{F}_p$)?</h3>
+            <p>
+              Computers normally use floating-point numbers, which suffer from rounding errors and overflow vulnerabilities.
+              In cryptography, we use exact prime fields $\mathbb{F}_p$ (like $p = 97$ or $p = 2^{61}-1$).
+              Arithmetic wraps around modularly without any loss of precision, ensuring exact mathematical proofs and zero data leakage.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
