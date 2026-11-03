@@ -22,33 +22,21 @@ template <typename T>
 class Vector {
  public:
   using value_type = T;
-  using size_type = std::size_t; //an unsigned integer type for sizes.
+  using size_type = std::size_t;
 
-  // ---------- Constructors ----------
+  Vector() : data_() {}  // Makes an Empty Vector
 
-  // Default constructor: Makes an Empty Vector
-  Vector() : data_() {}
+  explicit Vector(size_type size) : data_(size, T()) {}  // Make a Vector of given size initialized with default T() (zero)
 
-  // Explicit constructor: Make a Vector of given size initialized with default T() (zero)
-  explicit Vector(size_type size) : data_(size, T()) {}
+  Vector(size_type size, const T& initial_value) : data_(size, initial_value) {}    // Explicit constructor: Make a Vector of given size filled with value
 
-  // Explicit constructor: Make a Vector of given size filled with value
-  Vector(size_type size, const T& initial_value) : data_(size, initial_value) {}
+  Vector(std::initializer_list<T> list) : data_(list) {}  // Explicit constructor: Make a Vector from initializer list: Vector<T> v = {a, b, c};
+  
+  explicit Vector(const std::vector<T>& data) : data_(data) {}  // Explicit constructor: Make a Vector from existing std::vector
 
-  // Explicit constructor: Make a Vector from initializer list: Vector<T> v = {a, b, c};
-  Vector(std::initializer_list<T> list) : data_(list) {}
-
-  // Explicit constructor: Make a Vector from existing std::vector
-  explicit Vector(const std::vector<T>& data) : data_(data) {}
-/////////////////////////////////////////////////////////////////////////////////////////
-  // Explicit constructor: Move from existing std::vector
-  explicit Vector(std::vector<T>&& data) noexcept : data_(std::move(data)) {}
-/////////////////////////////////////////////////////////////////////////////////////////
-  // ---------- Observers & Dimensions ----------
+  explicit Vector(std::vector<T>&& data) noexcept : data_(std::move(data)) {}  // Explicit constructor: Move from existing std::vector
 
   // Returns the total number of elements in the vector (its length / dimension n)
-  // 'const' guarantees this function will only read data, not modify it
-  // 'noexcept' promises to the compiler that this function will never throw an exception
   size_type size() const noexcept {
     return data_.size();
   }
@@ -59,7 +47,6 @@ class Vector {
   }
 
   // Returns a read-only (const) reference to the underlying std::vector
-  // Useful when you need to inspect raw data or pass it to other code without making an expensive copy
   const std::vector<T>& data() const noexcept {
     return data_;
   }
@@ -71,8 +58,6 @@ class Vector {
   auto end() const noexcept { return data_.end(); }
   auto cbegin() const noexcept { return data_.cbegin(); }
   auto cend() const noexcept { return data_.cend(); }
-
-  // ---------- Element Access ----------
 
   const T& operator[](size_type index) const {
     return data_[index];
@@ -96,8 +81,6 @@ class Vector {
     return data_[index];
   }
 
-  // ---------- Equality Operators ----------
-
   friend bool operator==(const Vector& lhs, const Vector& rhs) {
     if (lhs.size() != rhs.size()) {
       return false;
@@ -109,8 +92,6 @@ class Vector {
     return !(lhs == rhs);
   }
 
-  // ---------- Validation Helper ----------
-
   void _check_compatible(const Vector& other, const std::string& op_name) const {
     if (data_.size() != other.size()) {
       throw VectorDimensionError(
@@ -119,8 +100,6 @@ class Vector {
           std::to_string(other.size()));
     }
   }
-
-  // ---------- Arithmetic Operations (Immutable / Value Semantics) ----------
 
   // Element-wise Vector Addition: O(n)
   Vector add(const Vector& other) const {
@@ -180,8 +159,7 @@ class Vector {
     return vec.scale(scalar);
   }
 
-  // ---------- Inner Product (Dot Product): O(n) ----------
-  // Computes sum of products over the finite field: sum(a_i * b_i)
+  // Computes dot product over the finite field: sum(a_i * b_i)
   T dot(const Vector& other) const {
     _check_compatible(other, "dot product");
     T acc = T();
@@ -190,8 +168,6 @@ class Vector {
     }
     return acc;
   }
-
-  // ---------- Matrix Interoperability ----------
 
   // Convert vector to a 1 x N row Matrix
   Matrix<T> to_row_matrix() const {
@@ -214,8 +190,6 @@ class Vector {
     return Matrix<T>(grid);
   }
 
-  // ---------- Stream Output ----------
-
   friend std::ostream& operator<<(std::ostream& os, const Vector& vec) {
     os << "[";
     for (size_type i = 0; i < vec.size(); ++i) {
@@ -229,7 +203,6 @@ class Vector {
   std::vector<T> data_;
 };
 
-// ---------- Matrix * Vector Multiplication: O(rows * cols) ----------
 template <typename T>
 Vector<T> operator*(const Matrix<T>& mat, const Vector<T>& vec) {
   if (mat.cols() != vec.size()) {
