@@ -1,0 +1,42 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/lasc_demo_tests.dir/link.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/analysis_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/analysis_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/bank_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/bank_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/csv_parser.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/csv_parser.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/feature_engineering.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/feature_engineering.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/json_parser.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/json_parser.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/lasc_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/lasc_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/protocol_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/protocol_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/routes.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/routes.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/session_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/session_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/session_store.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/session_store.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/src/upload_service.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/src/upload_service.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/tests/feature_engineering_tests.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/tests/feature_engineering_tests.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/tests/lasc_integration_tests.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/tests/lasc_integration_tests.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/tests/session_api_tests.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/tests/session_api_tests.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/tests/test_runner.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/tests/test_runner.cpp.o.d"
+  "CMakeFiles/lasc_demo_tests.dir/tests/upload_tests.cpp.o"
+  "CMakeFiles/lasc_demo_tests.dir/tests/upload_tests.cpp.o.d"
+  "lasc_demo_tests"
+  "lasc_demo_tests.pdb"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/lasc_demo_tests.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

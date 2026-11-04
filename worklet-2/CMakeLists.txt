@@ -5,6 +5,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+option(LASC_PHASE4_TESTS "Build the GoogleTest Phase 4 suite" ON)
+option(LASC_PHASE4_COVERAGE "Compile the Phase 4 suite with gcov coverage" OFF)
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
@@ -13,6 +16,7 @@ endif()
 add_library(lasc_w2 INTERFACE)
 target_include_directories(lasc_w2 INTERFACE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/include/lasc
   ${CMAKE_CURRENT_SOURCE_DIR}/../worklet-1/include
 )
 
@@ -27,8 +31,31 @@ target_link_libraries(linear_algebra_demo PRIVATE lasc_w2)
 enable_testing()
 add_executable(test_rank tests/test_rank.cpp)
 target_link_libraries(test_rank PRIVATE lasc_w2)
-add_test(NAME test_rank COMMAND test_rank)
 
 add_executable(test_linear_algebra tests/test_linear_algebra.cpp)
 target_link_libraries(test_linear_algebra PRIVATE lasc_w2)
-add_test(NAME test_linear_algebra COMMAND test_linear_algebra)
+
+if(LASC_PHASE4_TESTS)
+  include(FetchContent)
+  FetchContent_Declare(
+    googletest
+    URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+  )
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(googletest)
+
+  add_executable(test_phase4 tests/test_phase4.cpp)
+  target_link_libraries(test_phase4 PRIVATE lasc_w2 GTest::gtest_main)
+
+  add_executable(phase4_benchmark benchmarks/phase4_benchmark.cpp)
+  target_link_libraries(phase4_benchmark PRIVATE lasc_w2)
+
+  if(LASC_PHASE4_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(test_phase4 PRIVATE --coverage -O0 -g)
+    target_link_options(test_phase4 PRIVATE --coverage)
+  endif()
+
+  include(GoogleTest)
+  gtest_discover_tests(test_phase4)
+endif()

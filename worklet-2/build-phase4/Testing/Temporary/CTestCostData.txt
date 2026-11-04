@@ -1,0 +1,11 @@
+Rank.HandlesZeroRectangularAndDependentMatrices 1 0.0029558
+Rank.PreservesInputAndFindsPivotsAfterZeroColumns 1 0.00302109
+Determinant.ComputesValuesAndRejectsNonSquareInput 1 0.00264639
+GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps 1 0.00267594
+GaussianElimination.RrefReportsPivotColumnsForZeroInput 1 0.00246567
+Inverse.HandlesIdentityOneByOneAndVerifiesProduct 1 0.00261794
+Inverse.RejectsSingularAndNonSquareInput 1 0.00281102
+Solve.SolvesUniqueSystemsIncludingPivotSwap 1 0.00259757
+Solve.RejectsSingularNonSquareAndMismatchedSystems 1 0.00245156
+Integration.RankDeterminantInverseAndSolveAgree 1 0.00238319
+---

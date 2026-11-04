@@ -1,0 +1,272 @@
+Start testing: Nov 04 12:39 IST
+----------------------------------------------------------
+1/12 Testing: Rank.HandlesZeroRectangularAndDependentMatrices
+1/12 Test: Rank.HandlesZeroRectangularAndDependentMatrices
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Rank.HandlesZeroRectangularAndDependentMatrices" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Rank.HandlesZeroRectangularAndDependentMatrices" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Rank.HandlesZeroRectangularAndDependentMatrices
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Rank
+[ RUN      ] Rank.HandlesZeroRectangularAndDependentMatrices
+[       OK ] Rank.HandlesZeroRectangularAndDependentMatrices (0 ms)
+[----------] 1 test from Rank (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Rank.HandlesZeroRectangularAndDependentMatrices" end time: Nov 04 12:39 IST
+"Rank.HandlesZeroRectangularAndDependentMatrices" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/12 Testing: Rank.PreservesInputAndFindsPivotsAfterZeroColumns
+2/12 Test: Rank.PreservesInputAndFindsPivotsAfterZeroColumns
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Rank.PreservesInputAndFindsPivotsAfterZeroColumns" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Rank.PreservesInputAndFindsPivotsAfterZeroColumns" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Rank.PreservesInputAndFindsPivotsAfterZeroColumns
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Rank
+[ RUN      ] Rank.PreservesInputAndFindsPivotsAfterZeroColumns
+[       OK ] Rank.PreservesInputAndFindsPivotsAfterZeroColumns (0 ms)
+[----------] 1 test from Rank (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Rank.PreservesInputAndFindsPivotsAfterZeroColumns" end time: Nov 04 12:39 IST
+"Rank.PreservesInputAndFindsPivotsAfterZeroColumns" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/12 Testing: Determinant.ComputesValuesAndRejectsNonSquareInput
+3/12 Test: Determinant.ComputesValuesAndRejectsNonSquareInput
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Determinant.ComputesValuesAndRejectsNonSquareInput" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Determinant.ComputesValuesAndRejectsNonSquareInput" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Determinant.ComputesValuesAndRejectsNonSquareInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Determinant
+[ RUN      ] Determinant.ComputesValuesAndRejectsNonSquareInput
+[       OK ] Determinant.ComputesValuesAndRejectsNonSquareInput (0 ms)
+[----------] 1 test from Determinant (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Determinant.ComputesValuesAndRejectsNonSquareInput" end time: Nov 04 12:39 IST
+"Determinant.ComputesValuesAndRejectsNonSquareInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/12 Testing: GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps
+4/12 Test: GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussianElimination
+[ RUN      ] GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps
+[       OK ] GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps (0 ms)
+[----------] 1 test from GaussianElimination (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps" end time: Nov 04 12:39 IST
+"GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/12 Testing: GaussianElimination.RrefReportsPivotColumnsForZeroInput
+5/12 Test: GaussianElimination.RrefReportsPivotColumnsForZeroInput
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=GaussianElimination.RrefReportsPivotColumnsForZeroInput" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"GaussianElimination.RrefReportsPivotColumnsForZeroInput" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = GaussianElimination.RrefReportsPivotColumnsForZeroInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from GaussianElimination
+[ RUN      ] GaussianElimination.RrefReportsPivotColumnsForZeroInput
+[       OK ] GaussianElimination.RrefReportsPivotColumnsForZeroInput (0 ms)
+[----------] 1 test from GaussianElimination (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"GaussianElimination.RrefReportsPivotColumnsForZeroInput" end time: Nov 04 12:39 IST
+"GaussianElimination.RrefReportsPivotColumnsForZeroInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/12 Testing: Inverse.HandlesIdentityOneByOneAndVerifiesProduct
+6/12 Test: Inverse.HandlesIdentityOneByOneAndVerifiesProduct
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Inverse.HandlesIdentityOneByOneAndVerifiesProduct" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Inverse.HandlesIdentityOneByOneAndVerifiesProduct" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Inverse.HandlesIdentityOneByOneAndVerifiesProduct
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Inverse
+[ RUN      ] Inverse.HandlesIdentityOneByOneAndVerifiesProduct
+[       OK ] Inverse.HandlesIdentityOneByOneAndVerifiesProduct (0 ms)
+[----------] 1 test from Inverse (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Inverse.HandlesIdentityOneByOneAndVerifiesProduct" end time: Nov 04 12:39 IST
+"Inverse.HandlesIdentityOneByOneAndVerifiesProduct" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/12 Testing: Inverse.RejectsSingularAndNonSquareInput
+7/12 Test: Inverse.RejectsSingularAndNonSquareInput
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Inverse.RejectsSingularAndNonSquareInput" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Inverse.RejectsSingularAndNonSquareInput" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Inverse.RejectsSingularAndNonSquareInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Inverse
+[ RUN      ] Inverse.RejectsSingularAndNonSquareInput
+[       OK ] Inverse.RejectsSingularAndNonSquareInput (0 ms)
+[----------] 1 test from Inverse (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Inverse.RejectsSingularAndNonSquareInput" end time: Nov 04 12:39 IST
+"Inverse.RejectsSingularAndNonSquareInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/12 Testing: Solve.SolvesUniqueSystemsIncludingPivotSwap
+8/12 Test: Solve.SolvesUniqueSystemsIncludingPivotSwap
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Solve.SolvesUniqueSystemsIncludingPivotSwap" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Solve.SolvesUniqueSystemsIncludingPivotSwap" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Solve.SolvesUniqueSystemsIncludingPivotSwap
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Solve
+[ RUN      ] Solve.SolvesUniqueSystemsIncludingPivotSwap
+[       OK ] Solve.SolvesUniqueSystemsIncludingPivotSwap (0 ms)
+[----------] 1 test from Solve (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Solve.SolvesUniqueSystemsIncludingPivotSwap" end time: Nov 04 12:39 IST
+"Solve.SolvesUniqueSystemsIncludingPivotSwap" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/12 Testing: Solve.RejectsSingularNonSquareAndMismatchedSystems
+9/12 Test: Solve.RejectsSingularNonSquareAndMismatchedSystems
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Solve.RejectsSingularNonSquareAndMismatchedSystems" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Solve.RejectsSingularNonSquareAndMismatchedSystems" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Solve.RejectsSingularNonSquareAndMismatchedSystems
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Solve
+[ RUN      ] Solve.RejectsSingularNonSquareAndMismatchedSystems
+[       OK ] Solve.RejectsSingularNonSquareAndMismatchedSystems (0 ms)
+[----------] 1 test from Solve (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Solve.RejectsSingularNonSquareAndMismatchedSystems" end time: Nov 04 12:39 IST
+"Solve.RejectsSingularNonSquareAndMismatchedSystems" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/12 Testing: Integration.RankDeterminantInverseAndSolveAgree
+10/12 Test: Integration.RankDeterminantInverseAndSolveAgree
+Command: "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4" "--gtest_filter=Integration.RankDeterminantInverseAndSolveAgree" "--gtest_also_run_disabled_tests"
+Directory: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage
+"Integration.RankDeterminantInverseAndSolveAgree" start time: Nov 04 12:39 IST
+Output:
+----------------------------------------------------------
+Running main() from /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Integration.RankDeterminantInverseAndSolveAgree
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Integration
+[ RUN      ] Integration.RankDeterminantInverseAndSolveAgree
+[       OK ] Integration.RankDeterminantInverseAndSolveAgree (0 ms)
+[----------] 1 test from Integration (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Integration.RankDeterminantInverseAndSolveAgree" end time: Nov 04 12:39 IST
+"Integration.RankDeterminantInverseAndSolveAgree" time elapsed: 00:00:00
+----------------------------------------------------------
+

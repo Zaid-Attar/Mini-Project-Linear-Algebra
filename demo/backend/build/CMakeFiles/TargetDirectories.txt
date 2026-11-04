@@ -1,0 +1,5 @@
+/home/sumit/projects/Mini-Project-Linear-Algebra/demo/backend/build/CMakeFiles/lasc_demo_backend.dir
+/home/sumit/projects/Mini-Project-Linear-Algebra/demo/backend/build/CMakeFiles/lasc_demo_tests.dir
+/home/sumit/projects/Mini-Project-Linear-Algebra/demo/backend/build/CMakeFiles/test.dir
+/home/sumit/projects/Mini-Project-Linear-Algebra/demo/backend/build/CMakeFiles/edit_cache.dir
+/home/sumit/projects/Mini-Project-Linear-Algebra/demo/backend/build/CMakeFiles/rebuild_cache.dir

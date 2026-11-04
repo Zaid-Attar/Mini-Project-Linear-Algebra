@@ -1,0 +1,5 @@
+if(EXISTS "/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4[1]_tests.cmake")
+  include("/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/test_phase4[1]_tests.cmake")
+else()
+  add_test(test_phase4_NOT_BUILT test_phase4_NOT_BUILT)
+endif()

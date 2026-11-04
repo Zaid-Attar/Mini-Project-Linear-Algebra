@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/linear_algebra_demo.dir/link.d CMakeFiles/linear_algebra_demo.dir/examples/linear_algebra_demo.cpp.o -o linear_algebra_demo

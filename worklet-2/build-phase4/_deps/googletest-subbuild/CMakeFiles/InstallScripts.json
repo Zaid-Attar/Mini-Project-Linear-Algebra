@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-phase4/_deps/googletest-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

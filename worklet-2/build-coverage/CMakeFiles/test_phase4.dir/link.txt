@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage -Wl,--dependency-file=CMakeFiles/test_phase4.dir/link.d CMakeFiles/test_phase4.dir/tests/test_phase4.cpp.o -o test_phase4  lib/libgtest_main.a lib/libgtest.a
