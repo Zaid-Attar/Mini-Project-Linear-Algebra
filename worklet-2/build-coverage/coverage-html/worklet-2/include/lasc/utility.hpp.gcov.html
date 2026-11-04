@@ -37,12 +37,21 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-04 12:40:39</td>
+            <td class="headerValue">2026-11-04 18:14:21</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">3</td>
             <td class="headerCovTableEntry">3</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryMed">75.0&nbsp;%</td>
+            <td class="headerCovTableEntry">16</td>
+            <td class="headerCovTableEntry">12</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -58,65 +67,65 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>              : #ifndef LASC_UTILITY_HPP_</span>
-<span id="L2"><span class="lineNum">       2</span>              : #define LASC_UTILITY_HPP_</span>
-<span id="L3"><span class="lineNum">       3</span>              : </span>
-<span id="L4"><span class="lineNum">       4</span>              : #include &lt;cstddef&gt;</span>
-<span id="L5"><span class="lineNum">       5</span>              : #include &lt;stdexcept&gt;</span>
-<span id="L6"><span class="lineNum">       6</span>              : #include &lt;utility&gt;</span>
-<span id="L7"><span class="lineNum">       7</span>              : #include &lt;vector&gt;</span>
-<span id="L8"><span class="lineNum">       8</span>              : </span>
-<span id="L9"><span class="lineNum">       9</span>              : #include &quot;lasc/matrix.hpp&quot;</span>
-<span id="L10"><span class="lineNum">      10</span>              : </span>
-<span id="L11"><span class="lineNum">      11</span>              : namespace lasc</span>
-<span id="L12"><span class="lineNum">      12</span>              : {</span>
-<span id="L13"><span class="lineNum">      13</span>              : #ifndef LASC_SINGULAR_MATRIX_ERROR_DEFINED_</span>
-<span id="L14"><span class="lineNum">      14</span>              : #define LASC_SINGULAR_MATRIX_ERROR_DEFINED_</span>
-<span id="L15"><span class="lineNum">      15</span>              :     class SingularMatrixError : public std::runtime_error</span>
-<span id="L16"><span class="lineNum">      16</span>              :     {</span>
-<span id="L17"><span class="lineNum">      17</span>              :     public:</span>
-<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC">           2 :         explicit SingularMatrixError(const std::string &amp;msg = &quot;Matrix is singular&quot;)</span></span>
-<span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">           2 :             : std::runtime_error(msg) {}</span></span>
-<span id="L20"><span class="lineNum">      20</span>              :     };</span>
-<span id="L21"><span class="lineNum">      21</span>              : #endif</span>
-<span id="L22"><span class="lineNum">      22</span>              : </span>
-<span id="L23"><span class="lineNum">      23</span>              :     namespace detail</span>
-<span id="L24"><span class="lineNum">      24</span>              :     {</span>
-<span id="L25"><span class="lineNum">      25</span>              :         using SingularMatrixError = lasc::SingularMatrixError;</span>
-<span id="L26"><span class="lineNum">      26</span>              : </span>
-<span id="L27"><span class="lineNum">      27</span>              : </span>
-<span id="L28"><span class="lineNum">      28</span>              :         template &lt;typename T&gt;</span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">          16 :         std::vector&lt;std::vector&lt;T&gt;&gt; to_grid(const Matrix&lt;T&gt; &amp;A)</span></span>
-<span id="L30"><span class="lineNum">      30</span>              :         {</span>
-<span id="L31"><span class="lineNum">      31</span> <span class="tlaGNC">          32 :             std::vector&lt;std::vector&lt;T&gt;&gt; grid(A.rows(), std::vector&lt;T&gt;(A.cols()));</span></span>
-<span id="L32"><span class="lineNum">      32</span> <span class="tlaGNC">          46 :             for (std::size_t r = 0; r &lt; A.rows(); ++r)</span></span>
-<span id="L33"><span class="lineNum">      33</span>              :             {</span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">         113 :                 for (std::size_t c = 0; c &lt; A.cols(); ++c)</span></span>
-<span id="L35"><span class="lineNum">      35</span>              :                 {</span>
-<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">          83 :                     grid[r][c] = A(r, c);</span></span>
-<span id="L37"><span class="lineNum">      37</span>              :                 }</span>
-<span id="L38"><span class="lineNum">      38</span>              :             }</span>
-<span id="L39"><span class="lineNum">      39</span> <span class="tlaGNC">          16 :             return grid;</span></span>
-<span id="L40"><span class="lineNum">      40</span> <span class="tlaUNC">           0 :         }</span></span>
-<span id="L41"><span class="lineNum">      41</span>              : </span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">           5 :         inline bool pivots_are_full(const std::vector&lt;std::size_t&gt; &amp;pivot_cols, std::size_t n)</span></span>
-<span id="L43"><span class="lineNum">      43</span>              :         {</span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">           5 :             if (pivot_cols.size() &lt; n)</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaUNC">           0 :                 return false;</span></span>
-<span id="L46"><span class="lineNum">      46</span> <span class="tlaGNC">          13 :             for (std::size_t i = 0; i &lt; n; ++i)</span></span>
-<span id="L47"><span class="lineNum">      47</span>              :             {</span>
-<span id="L48"><span class="lineNum">      48</span> <span class="tlaGNC">           9 :                 if (pivot_cols[i] != i)</span></span>
-<span id="L49"><span class="lineNum">      49</span> <span class="tlaGNC">           1 :                     return false;</span></span>
-<span id="L50"><span class="lineNum">      50</span>              :             }</span>
-<span id="L51"><span class="lineNum">      51</span> <span class="tlaGNC">           4 :             return true;</span></span>
-<span id="L52"><span class="lineNum">      52</span>              :         }</span>
-<span id="L53"><span class="lineNum">      53</span>              : </span>
-<span id="L54"><span class="lineNum">      54</span>              :     }</span>
-<span id="L55"><span class="lineNum">      55</span>              : }</span>
-<span id="L56"><span class="lineNum">      56</span>              : </span>
-<span id="L57"><span class="lineNum">      57</span>              : #endif</span>
+<span id="L1"><span class="lineNum">       1</span>                 :             : #ifndef LASC_UTILITY_HPP_</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : #define LASC_UTILITY_HPP_</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : #include &lt;cstddef&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : #include &lt;stdexcept&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : #include &lt;utility&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : #include &lt;vector&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : </span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : #include &quot;lasc/matrix.hpp&quot;</span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : </span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : namespace lasc</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : {</span>
+<span id="L13"><span class="lineNum">      13</span>                 :             : #ifndef LASC_SINGULAR_MATRIX_ERROR_DEFINED_</span>
+<span id="L14"><span class="lineNum">      14</span>                 :             : #define LASC_SINGULAR_MATRIX_ERROR_DEFINED_</span>
+<span id="L15"><span class="lineNum">      15</span>                 :             :     class SingularMatrixError : public std::runtime_error</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             :     {</span>
+<span id="L17"><span class="lineNum">      17</span>                 :             :     public:</span>
+<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">           2 :         explicit SingularMatrixError(const std::string &amp;msg = &quot;Matrix is singular&quot;)</span></span>
+<span id="L19"><span class="lineNum">      19</span>                 :<span class="tlaGNC">           2 :             : std::runtime_error(msg) {}</span></span>
+<span id="L20"><span class="lineNum">      20</span>                 :             :     };</span>
+<span id="L21"><span class="lineNum">      21</span>                 :             : #endif</span>
+<span id="L22"><span class="lineNum">      22</span>                 :             : </span>
+<span id="L23"><span class="lineNum">      23</span>                 :             :     namespace detail</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             :     {</span>
+<span id="L25"><span class="lineNum">      25</span>                 :             :         using SingularMatrixError = lasc::SingularMatrixError;</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : </span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : </span>
+<span id="L28"><span class="lineNum">      28</span>                 :             :         template &lt;typename T&gt;</span>
+<span id="L29"><span class="lineNum">      29</span>                 :<span class="tlaGNC">          16 :         std::vector&lt;std::vector&lt;T&gt;&gt; to_grid(const Matrix&lt;T&gt; &amp;A)</span></span>
+<span id="L30"><span class="lineNum">      30</span>                 :             :         {</span>
+<span id="L31"><span class="lineNum">      31</span>   [<span class="tlaGBC" title="Branch 0 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 16 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">          32 :             std::vector&lt;std::vector&lt;T&gt;&gt; grid(A.rows(), std::vector&lt;T&gt;(A.cols()));</span></span>
+<span id="L32"><span class="lineNum">      32</span>         [<span class="tlaGBC" title="Branch 0 was taken 30 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 16 times"> + </span>]:<span class="tlaGNC">          46 :             for (std::size_t r = 0; r &lt; A.rows(); ++r)</span></span>
+<span id="L33"><span class="lineNum">      33</span>                 :             :             {</span>
+<span id="L34"><span class="lineNum">      34</span>         [<span class="tlaGBC" title="Branch 0 was taken 83 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 30 times"> + </span>]:<span class="tlaGNC">         113 :                 for (std::size_t c = 0; c &lt; A.cols(); ++c)</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :             :                 {</span>
+<span id="L36"><span class="lineNum">      36</span>         [<span class="tlaGBC" title="Branch 0 was taken 83 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          83 :                     grid[r][c] = A(r, c);</span></span>
+<span id="L37"><span class="lineNum">      37</span>                 :             :                 }</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             :             }</span>
+<span id="L39"><span class="lineNum">      39</span>                 :<span class="tlaGNC">          16 :             return grid;</span></span>
+<span id="L40"><span class="lineNum">      40</span>                 :<span class="tlaUNC">           0 :         }</span></span>
+<span id="L41"><span class="lineNum">      41</span>                 :             : </span>
+<span id="L42"><span class="lineNum">      42</span>                 :<span class="tlaGNC">           5 :         inline bool pivots_are_full(const std::vector&lt;std::size_t&gt; &amp;pivot_cols, std::size_t n)</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :             :         {</span>
+<span id="L44"><span class="lineNum">      44</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :             if (pivot_cols.size() &lt; n)</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaUNC">           0 :                 return false;</span></span>
+<span id="L46"><span class="lineNum">      46</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          13 :             for (std::size_t i = 0; i &lt; n; ++i)</span></span>
+<span id="L47"><span class="lineNum">      47</span>                 :             :             {</span>
+<span id="L48"><span class="lineNum">      48</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 8 times"> + </span>]:<span class="tlaGNC">           9 :                 if (pivot_cols[i] != i)</span></span>
+<span id="L49"><span class="lineNum">      49</span>                 :<span class="tlaGNC">           1 :                     return false;</span></span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :             }</span>
+<span id="L51"><span class="lineNum">      51</span>                 :<span class="tlaGNC">           4 :             return true;</span></span>
+<span id="L52"><span class="lineNum">      52</span>                 :             :         }</span>
+<span id="L53"><span class="lineNum">      53</span>                 :             : </span>
+<span id="L54"><span class="lineNum">      54</span>                 :             :     }</span>
+<span id="L55"><span class="lineNum">      55</span>                 :             : }</span>
+<span id="L56"><span class="lineNum">      56</span>                 :             : </span>
+<span id="L57"><span class="lineNum">      57</span>                 :             : #endif</span>
         </pre>
               </td>
             </tr>

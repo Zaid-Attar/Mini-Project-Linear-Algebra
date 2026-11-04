@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,sans-serif;fill:#1f2937}.grid{stroke:#e5e7eb}.axis{stroke:#374151}.line{fill:none;stroke-width:3}.point{stroke:#ffffff;stroke-width:1}</style>
+<text x="600" y="32" text-anchor="middle" font-size="22" font-weight="bold">Dense GF(101) Linear Algebra Performance</text>
+<text x="600" y="55" text-anchor="middle" font-size="13">Log-log plot of measured 10-repetition mean execution times</text>
+<line class="grid" x1="110" y1="595.0" x2="1155" y2="595.0"/>
+<text x="98" y="600.0" text-anchor="end" font-size="12">0.2</text>
+<line class="grid" x1="110" y1="518.3" x2="1155" y2="518.3"/>
+<text x="98" y="523.3" text-anchor="end" font-size="12">0.5</text>
+<line class="grid" x1="110" y1="460.3" x2="1155" y2="460.3"/>
+<text x="98" y="465.3" text-anchor="end" font-size="12">1</text>
+<line class="grid" x1="110" y1="402.3" x2="1155" y2="402.3"/>
+<text x="98" y="407.3" text-anchor="end" font-size="12">2</text>
+<line class="grid" x1="110" y1="325.7" x2="1155" y2="325.7"/>
+<text x="98" y="330.7" text-anchor="end" font-size="12">5</text>
+<line class="grid" x1="110" y1="267.7" x2="1155" y2="267.7"/>
+<text x="98" y="272.7" text-anchor="end" font-size="12">10</text>
+<line class="grid" x1="110" y1="209.7" x2="1155" y2="209.7"/>
+<text x="98" y="214.7" text-anchor="end" font-size="12">20</text>
+<line class="grid" x1="110" y1="133.0" x2="1155" y2="133.0"/>
+<text x="98" y="138.0" text-anchor="end" font-size="12">50</text>
+<line class="grid" x1="110" y1="75.0" x2="1155" y2="75.0"/>
+<text x="98" y="80.0" text-anchor="end" font-size="12">100</text>
+<line class="grid" x1="110.0" y1="75" x2="110.0" y2="595"/>
+<text x="110.0" y="619" text-anchor="middle" font-size="12">50</text>
+<line class="grid" x1="632.5" y1="75" x2="632.5" y2="595"/>
+<text x="632.5" y="619" text-anchor="middle" font-size="12">100</text>
+<line class="grid" x1="938.1" y1="75" x2="938.1" y2="595"/>
+<text x="938.1" y="619" text-anchor="middle" font-size="12">150</text>
+<line class="grid" x1="1155.0" y1="75" x2="1155.0" y2="595"/>
+<text x="1155.0" y="619" text-anchor="middle" font-size="12">200</text>
+<line class="axis" x1="110" y1="75" x2="110" y2="595" stroke-width="1.5"/>
+<line class="axis" x1="110" y1="595" x2="1155" y2="595" stroke-width="1.5"/>
+<polyline class="line" stroke="#0072B2" points="110.0,577.3 632.5,396.1 938.1,293.6 1155.0,222.0"/>
+<circle class="point" cx="110.0" cy="577.3" r="5" fill="#0072B2"/>
+<circle class="point" cx="632.5" cy="396.1" r="5" fill="#0072B2"/>
+<circle class="point" cx="938.1" cy="293.6" r="5" fill="#0072B2"/>
+<circle class="point" cx="1155.0" cy="222.0" r="5" fill="#0072B2"/>
+<polyline class="line" stroke="#CC79A7" points="110.0,576.4 632.5,394.3 938.1,290.7 1155.0,213.8"/>
+<circle class="point" cx="110.0" cy="576.4" r="5" fill="#CC79A7"/>
+<circle class="point" cx="632.5" cy="394.3" r="5" fill="#CC79A7"/>
+<circle class="point" cx="938.1" cy="290.7" r="5" fill="#CC79A7"/>
+<circle class="point" cx="1155.0" cy="213.8" r="5" fill="#CC79A7"/>
+<polyline class="line" stroke="#D55E00" points="110.0,538.3 632.5,362.4 938.1,261.2 1155.0,189.3"/>
+<circle class="point" cx="110.0" cy="538.3" r="5" fill="#D55E00"/>
+<circle class="point" cx="632.5" cy="362.4" r="5" fill="#D55E00"/>
+<circle class="point" cx="938.1" cy="261.2" r="5" fill="#D55E00"/>
+<circle class="point" cx="1155.0" cy="189.3" r="5" fill="#D55E00"/>
+<polyline class="line" stroke="#E69F00" points="110.0,458.1 632.5,284.9 938.1,181.5 1155.0,108.4"/>
+<circle class="point" cx="110.0" cy="458.1" r="5" fill="#E69F00"/>
+<circle class="point" cx="632.5" cy="284.9" r="5" fill="#E69F00"/>
+<circle class="point" cx="938.1" cy="181.5" r="5" fill="#E69F00"/>
+<circle class="point" cx="1155.0" cy="108.4" r="5" fill="#E69F00"/>
+<polyline class="line" stroke="#F0E442" points="110.0,553.4 632.5,376.3 938.1,275.6 1155.0,204.0"/>
+<circle class="point" cx="110.0" cy="553.4" r="5" fill="#F0E442"/>
+<circle class="point" cx="632.5" cy="376.3" r="5" fill="#F0E442"/>
+<circle class="point" cx="938.1" cy="275.6" r="5" fill="#F0E442"/>
+<circle class="point" cx="1155.0" cy="204.0" r="5" fill="#F0E442"/>
+<polyline class="line" stroke="#009E73" points="110.0,535.0 632.5,358.3 938.1,258.9 1155.0,186.5"/>
+<circle class="point" cx="110.0" cy="535.0" r="5" fill="#009E73"/>
+<circle class="point" cx="632.5" cy="358.3" r="5" fill="#009E73"/>
+<circle class="point" cx="938.1" cy="258.9" r="5" fill="#009E73"/>
+<circle class="point" cx="1155.0" cy="186.5" r="5" fill="#009E73"/>
+<line x1="110" y1="643" x2="135" y2="643" stroke="#0072B2" stroke-width="3"/>
+<text x="145" y="648" font-size="13">determinant</text>
+<line x1="460" y1="643" x2="485" y2="643" stroke="#CC79A7" stroke-width="3"/>
+<text x="495" y="648" font-size="13">gaussian elimination</text>
+<line x1="810" y1="643" x2="835" y2="643" stroke="#D55E00" stroke-width="3"/>
+<text x="845" y="648" font-size="13">rref</text>
+<line x1="110" y1="668" x2="135" y2="668" stroke="#E69F00" stroke-width="3"/>
+<text x="145" y="673" font-size="13">inverse</text>
+<line x1="460" y1="668" x2="485" y2="668" stroke="#F0E442" stroke-width="3"/>
+<text x="495" y="673" font-size="13">rank</text>
+<line x1="810" y1="668" x2="835" y2="668" stroke="#009E73" stroke-width="3"/>
+<text x="845" y="673" font-size="13">solve</text>
+<text x="22" y="335.0" transform="rotate(-90 22 335.0)" text-anchor="middle" font-size="13">Mean execution time (ms, log scale)</text>
+<text x="600.0" y="692" text-anchor="middle" font-size="13">Matrix size n (log scale)</text>
+</svg>

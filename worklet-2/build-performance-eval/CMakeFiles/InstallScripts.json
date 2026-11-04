@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-performance-eval/cmake_install.cmake",
+		"/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-performance-eval/_deps/googlebenchmark-build/cmake_install.cmake",
+		"/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-performance-eval/_deps/googlebenchmark-build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

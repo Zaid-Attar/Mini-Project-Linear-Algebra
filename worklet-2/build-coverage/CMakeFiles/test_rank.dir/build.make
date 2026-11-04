@@ -76,15 +76,15 @@ CMakeFiles/test_rank.dir/tests/test_rank.cpp.o: CMakeFiles/test_rank.dir/flags.m
 CMakeFiles/test_rank.dir/tests/test_rank.cpp.o: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp
 CMakeFiles/test_rank.dir/tests/test_rank.cpp.o: CMakeFiles/test_rank.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_rank.dir/tests/test_rank.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_rank.dir/tests/test_rank.cpp.o -MF CMakeFiles/test_rank.dir/tests/test_rank.cpp.o.d -o CMakeFiles/test_rank.dir/tests/test_rank.cpp.o -c /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_rank.dir/tests/test_rank.cpp.o -MF CMakeFiles/test_rank.dir/tests/test_rank.cpp.o.d -o CMakeFiles/test_rank.dir/tests/test_rank.cpp.o -c /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp
 
 CMakeFiles/test_rank.dir/tests/test_rank.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_rank.dir/tests/test_rank.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp > CMakeFiles/test_rank.dir/tests/test_rank.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp > CMakeFiles/test_rank.dir/tests/test_rank.cpp.i
 
 CMakeFiles/test_rank.dir/tests/test_rank.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_rank.dir/tests/test_rank.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp -o CMakeFiles/test_rank.dir/tests/test_rank.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/tests/test_rank.cpp -o CMakeFiles/test_rank.dir/tests/test_rank.cpp.s
 
 # Object files for target test_rank
 test_rank_OBJECTS = \

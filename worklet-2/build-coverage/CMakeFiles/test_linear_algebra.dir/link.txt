@@ -1,1 +1,1 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/test_linear_algebra.dir/link.d CMakeFiles/test_linear_algebra.dir/tests/test_linear_algebra.cpp.o -o test_linear_algebra
+/usr/bin/g++ -Wl,--dependency-file=CMakeFiles/test_linear_algebra.dir/link.d CMakeFiles/test_linear_algebra.dir/tests/test_linear_algebra.cpp.o -o test_linear_algebra

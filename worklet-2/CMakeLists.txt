@@ -6,11 +6,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(LASC_PHASE4_TESTS "Build the GoogleTest Phase 4 suite" ON)
+option(LASC_PHASE4_BENCHMARKS "Build the Google Benchmark Phase 4 suite" ON)
 option(LASC_PHASE4_COVERAGE "Compile the Phase 4 suite with gcov coverage" OFF)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
+
 
 # Worklet 2 library interface target includes both its own headers and worklet-1 dependencies.
 add_library(lasc_w2 INTERFACE)
@@ -48,9 +50,6 @@ if(LASC_PHASE4_TESTS)
   add_executable(test_phase4 tests/test_phase4.cpp)
   target_link_libraries(test_phase4 PRIVATE lasc_w2 GTest::gtest_main)
 
-  add_executable(phase4_benchmark benchmarks/phase4_benchmark.cpp)
-  target_link_libraries(phase4_benchmark PRIVATE lasc_w2)
-
   if(LASC_PHASE4_COVERAGE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(test_phase4 PRIVATE --coverage -O0 -g)
     target_link_options(test_phase4 PRIVATE --coverage)
@@ -58,4 +57,19 @@ if(LASC_PHASE4_TESTS)
 
   include(GoogleTest)
   gtest_discover_tests(test_phase4)
+endif()
+
+if(LASC_PHASE4_BENCHMARKS)
+  include(FetchContent)
+  FetchContent_Declare(
+    googlebenchmark
+    URL https://github.com/google/benchmark/archive/refs/tags/v1.8.4.tar.gz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+  )
+  set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+  set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(googlebenchmark)
+
+  add_executable(phase4_benchmark benchmarks/phase4_benchmark.cpp)
+  target_link_libraries(phase4_benchmark PRIVATE lasc_w2 benchmark::benchmark)
 endif()

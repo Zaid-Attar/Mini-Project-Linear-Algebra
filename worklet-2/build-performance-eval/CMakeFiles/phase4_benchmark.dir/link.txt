@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/phase4_benchmark.dir/link.d CMakeFiles/phase4_benchmark.dir/benchmarks/phase4_benchmark.cpp.o -o phase4_benchmark  _deps/googlebenchmark-build/src/libbenchmark.a -lrt

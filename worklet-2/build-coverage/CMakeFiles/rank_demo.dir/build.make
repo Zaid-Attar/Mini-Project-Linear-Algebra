@@ -76,15 +76,15 @@ CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o: CMakeFiles/rank_demo.dir/flag
 CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o: /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp
 CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o: CMakeFiles/rank_demo.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/build-coverage/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o -MF CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o.d -o CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o -c /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o -MF CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o.d -o CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o -c /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp
 
 CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp > CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp > CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.i
 
 CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp -o CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sumit/projects/Mini-Project-Linear-Algebra/worklet-2/examples/rank_demo.cpp -o CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.s
 
 # Object files for target rank_demo
 rank_demo_OBJECTS = \

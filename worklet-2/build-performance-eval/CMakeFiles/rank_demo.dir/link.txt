@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/rank_demo.dir/link.d CMakeFiles/rank_demo.dir/examples/rank_demo.cpp.o -o rank_demo

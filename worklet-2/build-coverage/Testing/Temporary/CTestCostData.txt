@@ -1,0 +1,13 @@
+FieldElement.SatisfiesFieldAxiomsOverPrimeField 1 0.00409693
+FieldElement.RejectsDivisionByZero 1 0.00418857
+Rank.HandlesZeroRectangularAndDependentMatrices 1 0.00434391
+Rank.PreservesInputAndFindsPivotsAfterZeroColumns 1 0.00364258
+Determinant.ComputesValuesAndRejectsNonSquareInput 1 0.00411687
+GaussianElimination.ProducesUpperTriangularFormAndCountsSwaps 1 0.00377251
+GaussianElimination.RrefReportsPivotColumnsForZeroInput 1 0.0043626
+Inverse.HandlesIdentityOneByOneAndVerifiesProduct 1 0.00357629
+Inverse.RejectsSingularAndNonSquareInput 1 0.00344155
+Solve.SolvesUniqueSystemsIncludingPivotSwap 1 0.00337709
+Solve.RejectsSingularNonSquareAndMismatchedSystems 1 0.0031019
+Integration.RankDeterminantInverseAndSolveAgree 1 0.00295667
+---

@@ -1,1 +1,1 @@
-genhtml worklet-2/build-coverage/project-coverage.info --output-directory worklet-2/build-coverage/coverage-html --ignore-errors inconsistent,corrupt
+genhtml --rc branch_coverage=1 worklet-2/build-coverage/project-coverage.info --output-directory worklet-2/build-coverage/coverage-html --ignore-errors inconsistent,corrupt

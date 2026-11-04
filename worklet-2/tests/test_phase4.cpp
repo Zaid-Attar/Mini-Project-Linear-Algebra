@@ -12,6 +12,36 @@ using Field = lasc::FieldElement<7>;
 
 namespace {
 
+TEST(FieldElement, SatisfiesFieldAxiomsOverPrimeField) {
+  for (std::uint64_t a_value = 0; a_value < Field::modulus(); ++a_value) {
+    for (std::uint64_t b_value = 0; b_value < Field::modulus(); ++b_value) {
+      for (std::uint64_t c_value = 0; c_value < Field::modulus(); ++c_value) {
+        const Field a = Field::from_canonical(a_value);
+        const Field b = Field::from_canonical(b_value);
+        const Field c = Field::from_canonical(c_value);
+        EXPECT_EQ(a + b, b + a);
+        EXPECT_EQ((a + b) + c, a + (b + c));
+        EXPECT_EQ(a * b, b * a);
+        EXPECT_EQ((a * b) * c, a * (b * c));
+        EXPECT_EQ(a * (b + c), a * b + a * c);
+        EXPECT_EQ(a + Field::zero(), a);
+        EXPECT_EQ(a * Field::one(), a);
+        EXPECT_EQ(a - a, Field::zero());
+      }
+    }
+    const Field a = Field::from_canonical(a_value);
+    if (!a.is_zero()) {
+      EXPECT_EQ(a * a.inverse(), Field::one());
+      EXPECT_EQ(a / a, Field::one());
+    }
+  }
+}
+
+TEST(FieldElement, RejectsDivisionByZero) {
+  EXPECT_THROW((Field(1) / Field::zero()), lasc::DivisionByZeroError);
+  EXPECT_THROW(Field::zero().inverse(), lasc::DivisionByZeroError);
+}
+
 lasc::Matrix<Field> sample_matrix() {
   return lasc::Matrix<Field>(
       {{Field(1), Field(3)}, {Field(2), Field(5)}});

@@ -37,12 +37,21 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-11-04 12:40:39</td>
+            <td class="headerValue">2026-11-04 18:14:21</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
             <td class="headerCovTableEntry">1</td>
             <td class="headerCovTableEntry">1</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td class="headerItem">Branches:</td>
+            <td class="headerCovTableEntryLo">63.0&nbsp;%</td>
+            <td class="headerCovTableEntry">46</td>
+            <td class="headerCovTableEntry">29</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -58,57 +67,58 @@
             </tr>
             <tr>
               <td>
-<pre class="sourceHeading">            Line data    Source code</pre>
+<pre class="sourceHeading">             Branch data     Line data    Source code</pre>
 <pre class="source">
-<span id="L1"><span class="lineNum">       1</span>              : #ifndef LASC_INVERSE_HPP_</span>
-<span id="L2"><span class="lineNum">       2</span>              : #define LASC_INVERSE_HPP_</span>
-<span id="L3"><span class="lineNum">       3</span>              : </span>
-<span id="L4"><span class="lineNum">       4</span>              : #include &lt;cstddef&gt;</span>
-<span id="L5"><span class="lineNum">       5</span>              : #include &lt;string&gt;</span>
-<span id="L6"><span class="lineNum">       6</span>              : #include &lt;stdexcept&gt;</span>
-<span id="L7"><span class="lineNum">       7</span>              : #include &lt;utility&gt;</span>
-<span id="L8"><span class="lineNum">       8</span>              : #include &lt;vector&gt;</span>
-<span id="L9"><span class="lineNum">       9</span>              : </span>
-<span id="L10"><span class="lineNum">      10</span>              : #include &quot;lasc/field_element.hpp&quot;</span>
-<span id="L11"><span class="lineNum">      11</span>              : #include &quot;lasc/matrix.hpp&quot;</span>
-<span id="L12"><span class="lineNum">      12</span>              : #include &quot;lasc/vector.hpp&quot;</span>
-<span id="L13"><span class="lineNum">      13</span>              : #include &quot;utility.hpp&quot;</span>
-<span id="L14"><span class="lineNum">      14</span>              : </span>
-<span id="L15"><span class="lineNum">      15</span>              : namespace lasc {</span>
-<span id="L16"><span class="lineNum">      16</span>              : </span>
-<span id="L17"><span class="lineNum">      17</span>              : template &lt;typename T&gt;</span>
-<span id="L18"><span class="lineNum">      18</span> <span class="tlaGNC">           6 : Matrix&lt;T&gt; matrix_inverse(const Matrix&lt;T&gt;&amp; A) {</span></span>
-<span id="L19"><span class="lineNum">      19</span> <span class="tlaGNC">           6 :   if (!A.is_square()) {</span></span>
-<span id="L20"><span class="lineNum">      20</span> <span class="tlaGNC">           2 :     throw MatrixDimensionError(</span></span>
-<span id="L21"><span class="lineNum">      21</span> <span class="tlaGNC">           2 :         &quot;Only square matrices can be inverted, got shape &quot; +</span></span>
-<span id="L22"><span class="lineNum">      22</span> <span class="tlaGNC">           4 :         std::to_string(A.rows()) + &quot;x&quot; + std::to_string(A.cols()));</span></span>
-<span id="L23"><span class="lineNum">      23</span>              :   }</span>
-<span id="L24"><span class="lineNum">      24</span>              : </span>
-<span id="L25"><span class="lineNum">      25</span> <span class="tlaGNC">           5 :   const std::size_t n = A.rows();</span></span>
-<span id="L26"><span class="lineNum">      26</span>              : </span>
-<span id="L27"><span class="lineNum">      27</span> <span class="tlaGNC">           5 :   std::vector&lt;std::vector&lt;T&gt;&gt; aug(n, std::vector&lt;T&gt;(2 * n, T::zero()));</span></span>
-<span id="L28"><span class="lineNum">      28</span> <span class="tlaGNC">          14 :   for (std::size_t r = 0; r &lt; n; ++r) {</span></span>
-<span id="L29"><span class="lineNum">      29</span> <span class="tlaGNC">          26 :     for (std::size_t c = 0; c &lt; n; ++c) aug[r][c] = A(r, c);</span></span>
-<span id="L30"><span class="lineNum">      30</span> <span class="tlaGNC">           9 :     aug[r][n + r] = T::one();</span></span>
-<span id="L31"><span class="lineNum">      31</span>              :   }</span>
-<span id="L32"><span class="lineNum">      32</span>              : </span>
-<span id="L33"><span class="lineNum">      33</span> <span class="tlaGNC">           5 :   auto result = rref(Matrix&lt;T&gt;(aug));</span></span>
-<span id="L34"><span class="lineNum">      34</span> <span class="tlaGNC">           5 :   const Matrix&lt;T&gt;&amp; reduced = result.first;</span></span>
-<span id="L35"><span class="lineNum">      35</span>              : </span>
-<span id="L36"><span class="lineNum">      36</span> <span class="tlaGNC">           5 :   if (!detail::pivots_are_full(result.second, n)) {</span></span>
-<span id="L37"><span class="lineNum">      37</span> <span class="tlaGNC">           3 :     throw SingularMatrixError(&quot;Matrix is singular and has no inverse.&quot;);</span></span>
-<span id="L38"><span class="lineNum">      38</span>              :   }</span>
-<span id="L39"><span class="lineNum">      39</span>              : </span>
-<span id="L40"><span class="lineNum">      40</span> <span class="tlaGNC">           8 :   std::vector&lt;std::vector&lt;T&gt;&gt; inv(n, std::vector&lt;T&gt;(n));</span></span>
-<span id="L41"><span class="lineNum">      41</span> <span class="tlaGNC">          11 :   for (std::size_t r = 0; r &lt; n; ++r) {</span></span>
-<span id="L42"><span class="lineNum">      42</span> <span class="tlaGNC">          20 :     for (std::size_t c = 0; c &lt; n; ++c) inv[r][c] = reduced(r, n + c);</span></span>
-<span id="L43"><span class="lineNum">      43</span>              :   }</span>
-<span id="L44"><span class="lineNum">      44</span> <span class="tlaGNC">           8 :   return Matrix&lt;T&gt;(inv);</span></span>
-<span id="L45"><span class="lineNum">      45</span> <span class="tlaGNC">           6 : }</span></span>
-<span id="L46"><span class="lineNum">      46</span>              : </span>
-<span id="L47"><span class="lineNum">      47</span>              : }</span>
-<span id="L48"><span class="lineNum">      48</span>              : </span>
-<span id="L49"><span class="lineNum">      49</span>              : #endif</span>
+<span id="L1"><span class="lineNum">       1</span>                 :             : #ifndef LASC_INVERSE_HPP_</span>
+<span id="L2"><span class="lineNum">       2</span>                 :             : #define LASC_INVERSE_HPP_</span>
+<span id="L3"><span class="lineNum">       3</span>                 :             : </span>
+<span id="L4"><span class="lineNum">       4</span>                 :             : #include &lt;cstddef&gt;</span>
+<span id="L5"><span class="lineNum">       5</span>                 :             : #include &lt;string&gt;</span>
+<span id="L6"><span class="lineNum">       6</span>                 :             : #include &lt;stdexcept&gt;</span>
+<span id="L7"><span class="lineNum">       7</span>                 :             : #include &lt;utility&gt;</span>
+<span id="L8"><span class="lineNum">       8</span>                 :             : #include &lt;vector&gt;</span>
+<span id="L9"><span class="lineNum">       9</span>                 :             : </span>
+<span id="L10"><span class="lineNum">      10</span>                 :             : #include &quot;lasc/field_element.hpp&quot;</span>
+<span id="L11"><span class="lineNum">      11</span>                 :             : #include &quot;lasc/matrix.hpp&quot;</span>
+<span id="L12"><span class="lineNum">      12</span>                 :             : #include &quot;lasc/vector.hpp&quot;</span>
+<span id="L13"><span class="lineNum">      13</span>                 :             : #include &quot;utility.hpp&quot;</span>
+<span id="L14"><span class="lineNum">      14</span>                 :             : </span>
+<span id="L15"><span class="lineNum">      15</span>                 :             : namespace lasc {</span>
+<span id="L16"><span class="lineNum">      16</span>                 :             : </span>
+<span id="L17"><span class="lineNum">      17</span>                 :             : template &lt;typename T&gt;</span>
+<span id="L18"><span class="lineNum">      18</span>                 :<span class="tlaGNC">           6 : Matrix&lt;T&gt; matrix_inverse(const Matrix&lt;T&gt;&amp; A) {</span></span>
+<span id="L19"><span class="lineNum">      19</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           6 :   if (!A.is_square()) {</span></span>
+<span id="L20"><span class="lineNum">      20</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           2 :     throw MatrixDimensionError(</span></span>
+<span id="L21"><span class="lineNum">      21</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           2 :         &quot;Only square matrices can be inverted, got shape &quot; +</span></span>
+<span id="L22"><span class="lineNum">      22</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span> :<span class="tlaGNC">           4 :         std::to_string(A.rows()) + &quot;x&quot; + std::to_string(A.cols()));</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch 4 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 5 was not taken"> - </span><span class="tlaGBC" title="Branch 6 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 7 was not taken"> - </span>]
+<span id="L23"><span class="lineNum">      23</span>                 :             :   }</span>
+<span id="L24"><span class="lineNum">      24</span>                 :             : </span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">           5 :   const std::size_t n = A.rows();</span></span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : </span>
+<span id="L27"><span class="lineNum">      27</span>   [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           5 :   std::vector&lt;std::vector&lt;T&gt;&gt; aug(n, std::vector&lt;T&gt;(2 * n, T::zero()));</span></span>
+<span id="L28"><span class="lineNum">      28</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">          14 :   for (std::size_t r = 0; r &lt; n; ++r) {</span></span>
+<span id="L29"><span class="lineNum">      29</span>   [<span class="tlaGBC" title="Branch 0 was taken 17 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 17 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 9 times"> + </span>]:<span class="tlaGNC">          26 :     for (std::size_t c = 0; c &lt; n; ++c) aug[r][c] = A(r, c);</span></span>
+<span id="L30"><span class="lineNum">      30</span>                 :<span class="tlaGNC">           9 :     aug[r][n + r] = T::one();</span></span>
+<span id="L31"><span class="lineNum">      31</span>                 :             :   }</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : </span>
+<span id="L33"><span class="lineNum">      33</span>   [<span class="tlaGBC" title="Branch 0 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 5 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           5 :   auto result = rref(Matrix&lt;T&gt;(aug));</span></span>
+<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">           5 :   const Matrix&lt;T&gt;&amp; reduced = result.first;</span></span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : </span>
+<span id="L36"><span class="lineNum">      36</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           5 :   if (!detail::pivots_are_full(result.second, n)) {</span></span>
+<span id="L37"><span class="lineNum">      37</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           3 :     throw SingularMatrixError(&quot;Matrix is singular and has no inverse.&quot;);</span></span>
+<span id="L38"><span class="lineNum">      38</span>                 :             :   }</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : </span>
+<span id="L40"><span class="lineNum">      40</span>   [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">           8 :   std::vector&lt;std::vector&lt;T&gt;&gt; inv(n, std::vector&lt;T&gt;(n));</span></span>
+<span id="L41"><span class="lineNum">      41</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">          11 :   for (std::size_t r = 0; r &lt; n; ++r) {</span></span>
+<span id="L42"><span class="lineNum">      42</span>   [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 13 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 7 times"> + </span>]:<span class="tlaGNC">          20 :     for (std::size_t c = 0; c &lt; n; ++c) inv[r][c] = reduced(r, n + c);</span></span>
+<span id="L43"><span class="lineNum">      43</span>                 :             :   }</span>
+<span id="L44"><span class="lineNum">      44</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           8 :   return Matrix&lt;T&gt;(inv);</span></span>
+<span id="L45"><span class="lineNum">      45</span>                 :<span class="tlaGNC">           6 : }</span></span>
+<span id="L46"><span class="lineNum">      46</span>                 :             : </span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : }</span>
+<span id="L48"><span class="lineNum">      48</span>                 :             : </span>
+<span id="L49"><span class="lineNum">      49</span>                 :             : #endif</span>
         </pre>
               </td>
             </tr>

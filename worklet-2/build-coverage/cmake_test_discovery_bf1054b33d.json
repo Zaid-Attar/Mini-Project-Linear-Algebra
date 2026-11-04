@@ -1,7 +1,23 @@
 {
-  "tests": 10,
+  "tests": 12,
   "name": "AllTests",
   "testsuites": [
+    {
+      "name": "FieldElement",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "SatisfiesFieldAxiomsOverPrimeField",
+          "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
+          "line": 15
+        },
+        {
+          "name": "RejectsDivisionByZero",
+          "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
+          "line": 40
+        }
+      ]
+    },
     {
       "name": "Rank",
       "tests": 2,
@@ -9,12 +25,12 @@
         {
           "name": "HandlesZeroRectangularAndDependentMatrices",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 20
+          "line": 50
         },
         {
           "name": "PreservesInputAndFindsPivotsAfterZeroColumns",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 36
+          "line": 66
         }
       ]
     },
@@ -25,7 +41,7 @@
         {
           "name": "ComputesValuesAndRejectsNonSquareInput",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 46
+          "line": 76
         }
       ]
     },
@@ -36,12 +52,12 @@
         {
           "name": "ProducesUpperTriangularFormAndCountsSwaps",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 63
+          "line": 93
         },
         {
           "name": "RrefReportsPivotColumnsForZeroInput",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 72
+          "line": 102
         }
       ]
     },
@@ -52,12 +68,12 @@
         {
           "name": "HandlesIdentityOneByOneAndVerifiesProduct",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 80
+          "line": 110
         },
         {
           "name": "RejectsSingularAndNonSquareInput",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 90
+          "line": 120
         }
       ]
     },
@@ -68,12 +84,12 @@
         {
           "name": "SolvesUniqueSystemsIncludingPivotSwap",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 100
+          "line": 130
         },
         {
           "name": "RejectsSingularNonSquareAndMismatchedSystems",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 113
+          "line": 143
         }
       ]
     },
@@ -84,7 +100,7 @@
         {
           "name": "RankDeterminantInverseAndSolveAgree",
           "file": "\/home\/sumit\/projects\/Mini-Project-Linear-Algebra\/worklet-2\/tests\/test_phase4.cpp",
-          "line": 131
+          "line": 161
         }
       ]
     }
