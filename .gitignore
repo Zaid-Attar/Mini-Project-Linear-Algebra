@@ -14,3 +14,5 @@ build/
 demo/frontend/node_modules/
 demo/frontend/dist/
 LASC_Web_Demo_Project_Specification.txt
+graphify-out
+docs
