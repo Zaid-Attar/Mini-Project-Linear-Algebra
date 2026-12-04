@@ -35,30 +35,30 @@ export default function BatchProgress({ job }) {
 
       {/* Aggregate Metrics */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', margin: '24px 0' }}>
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">RECORDS PROCESSED</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--ink)' }}>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)' }}>
             {job.records_processed} / {job.records_total}
           </div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">ELEVATED RISK TRANSACTIONS</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--warning)' }}>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--warning)' }}>
             {job.elevated_risk_count}
           </div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">LOW RISK TRANSACTIONS</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--success)' }}>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--success)' }}>
             {job.low_risk_count}
           </div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">VERIFICATIONS PASSED</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--primary)' }}>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--link-blue)' }}>
             {job.verifications_passed} (100%)
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function BatchProgress({ job }) {
           <thead>
             <tr>
               <th>Transaction ID</th>
-              <th>Feature Vector x ∈ GF(97)³</th>
+              <th>Normalized Feature Vector (x)</th>
               <th>LASC Secure Output</th>
               <th>Plaintext Baseline</th>
               <th>Verifier Status</th>
@@ -121,7 +121,7 @@ export default function BatchProgress({ job }) {
               <tr key={idx}>
                 <td style={{ fontWeight: 700, color: 'var(--ink)' }}>{rec.transaction_id}</td>
                 <td>
-                  <code style={{ background: 'var(--surface-soft)', padding: '2px 8px', color: 'var(--ink)' }}>
+                  <code style={{ background: 'var(--canvas)', padding: '4px 10px', borderRadius: '999px', color: 'var(--ink)' }}>
                     [{rec.features.join(', ')}]
                   </code>
                 </td>

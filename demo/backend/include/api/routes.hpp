@@ -3,6 +3,7 @@
 
 #include <memory>
 #include "../third_party/httplib.h"
+#include "config/config.hpp"
 #include "application/session_service.hpp"
 #include "application/bank_service.hpp"
 #include "application/protocol_service.hpp"
@@ -19,7 +20,8 @@ void register_routes(
     std::shared_ptr<BankService> bank_service,
     std::shared_ptr<ProtocolService> protocol_service,
     std::shared_ptr<UploadService> upload_service,
-    std::shared_ptr<LascService> lasc_service);
+    std::shared_ptr<LascService> lasc_service,
+    const ServerConfig& config = ServerConfig{});
 
 } // namespace lasc::demo
 

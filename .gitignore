@@ -14,3 +14,18 @@ build/
 demo/frontend/node_modules/
 demo/frontend/dist/
 LASC_Web_Demo_Project_Specification.txt
+graphify-out
+docs
+
+# Local environments, secrets, and Python cache
+.env
+.env.local
+.env.*.local
+.env.production
+!.env.example
+!.env.development
+*.pem
+*.key
+**/__pycache__/
+*.pyc
+uploads/

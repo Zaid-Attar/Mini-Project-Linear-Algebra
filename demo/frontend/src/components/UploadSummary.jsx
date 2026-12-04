@@ -23,24 +23,24 @@ export default function UploadSummary({ report, onConfirmBatch, processing }) {
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '24px' }}>
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">RECORDS RECEIVED</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--ink)' }}>{report.records_received}</div>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)' }}>{report.records_received}</div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">ACCEPTED &amp; ENCODED</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: 'var(--success)' }}>{report.records_accepted}</div>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--success)' }}>{report.records_accepted}</div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">REJECTED (INVALID DATA)</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: hasErrors ? 'var(--error)' : 'var(--muted)' }}>{report.records_rejected}</div>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: hasErrors ? 'var(--error)' : 'var(--muted)' }}>{report.records_rejected}</div>
         </div>
 
-        <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
+        <div style={{ background: 'var(--canvas)', padding: '20px', borderRadius: '24px', border: '1px solid var(--hairline)' }}>
           <span className="caption">ENCODING TARGET</span>
-          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--primary)', marginTop: '8px' }}>GF(97)³ Field</div>
+          <div style={{ fontSize: '20px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', marginTop: '8px' }}>Normalized (3D) Vector</div>
         </div>
       </div>
 

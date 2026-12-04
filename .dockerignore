@@ -1,0 +1,30 @@
+
+# Git and editor files
+.git
+.vscode
+.idea
+.DS_Store
+*.swp
+*.swo
+
+# Node dependencies and frontend build output
+**/node_modules
+demo/frontend/dist
+
+# C++ build output
+build
+demo/backend/build
+**/__pycache__
+*.pyc
+*.exe
+
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Non-runtime generated directories
+graphify-out
+.temp_docs

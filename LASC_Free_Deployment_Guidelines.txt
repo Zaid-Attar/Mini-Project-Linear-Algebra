@@ -1,0 +1,546 @@
+LASC WEB DEMO — FREE DEPLOYMENT PREPARATION GUIDELINES Target: Vercel
+(React/Vite frontend) + Render Free (Dockerized C++ backend) Purpose:
+Give a coding agent a safe, repository-aware checklist for making the
+existing LASC repository deployable without changing or breaking the
+working secure-computation library.
+
+============================================================ 0. CORE
+REQUIREMENTS AND NON-NEGOTIABLE RULES
+============================================================
+
+1.  Preserve the existing LASC library implementation and its public
+    APIs unless a change is strictly required for integration or
+    deployment.
+2.  Do not rewrite algorithms, change their mathematical behavior, or
+    replace the C++ computation engine with JavaScript/Python mocks.
+3.  The deployed backend must invoke the actual C++ LASC implementation.
+4.  Do not assume the repository structure, HTTP framework, executable
+    name, build target, CMake layout, or dependency list. Inspect the
+    repository first.
+5.  Do not invent missing source files, APIs, routes, or build commands.
+    Identify what exists and report any missing pieces before
+    implementing them.
+6.  Keep changes minimal, modular, documented, and easy to review.
+7.  Do not commit secrets, credentials, private keys, API tokens, or
+    local environment files.
+8.  Do not add paid services or paid dependencies. The intended
+    deployment is Vercel Hobby for an eligible personal, non-commercial
+    project and Render Free.
+9.  Render Free services can spin down after inactivity. The application
+    must tolerate a slow first request after a cold start.
+10. Do not implement artificial keep-alive/ping mechanisms to prevent
+    the free service from sleeping.
+
+============================================================ 1. PHASE
+ONE — REPOSITORY AUDIT (DO THIS BEFORE EDITING)
+============================================================
+
+Inspect the complete repository and identify:
+
+A. Frontend - Framework and version (React, Vite, etc.). - Frontend root
+directory. - package.json scripts. - Build command and output
+directory. - Existing API client/service files. - All hardcoded
+localhost URLs, ports, and backend endpoints. - Whether the frontend
+uses relative API paths or absolute URLs. - Whether routing requires a
+Vercel SPA rewrite. - Whether any environment variables are already
+used.
+
+B. Backend - Backend language and entry point. - HTTP server
+framework/library (for example Crow, Drogon, Boost.Beast, cpp-httplib,
+or another framework). - Current server startup command. - Existing API
+routes and request/response formats. - Whether the server binds to
+localhost or 0.0.0.0. - Whether the listening port is hardcoded. -
+Existing health/status endpoint, if any. - Existing CORS configuration,
+if any. - Upload handling and maximum request/file sizes. - Temporary
+file paths and assumptions about persistent storage. - Whether the
+backend invokes the actual LASC library or a mock. - Any use of external
+services, databases, or runtime dependencies.
+
+C. C++ / LASC build - All CMakeLists.txt files and their
+relationships. - Actual library target names and executable target
+names. - C++ standard and compiler requirements. - Include directories
+and link dependencies. - Whether LASC is built as a static library,
+shared library, or directly compiled into the backend. - Required
+third-party libraries and how they are installed. - Whether the build
+currently succeeds from a clean checkout. - Whether tests exist and how
+to run them.
+
+D. Repository and Git - Determine whether frontend and backend are in
+one repository or separate repositories. - Identify the intended
+deployment branch. - Check for large files, generated build directories,
+node_modules, uploaded data, and secrets accidentally tracked by Git. -
+Do not delete or rewrite user data during cleanup.
+
+Deliver an audit summary before making structural changes. Include the
+discovered paths, build targets, executable name, framework, API routes,
+and any deployment blockers.
+
+Useful inspection commands (adapt paths as necessary):
+
+pwd find . -maxdepth 4 -type f
+-not -path ’./.git/*’
+-not -path ‘/node_modules/’
+-not -path ‘/build/’ | sort find . -name CMakeLists.txt -o -name
+package.json
+-o -name Dockerfile -o -name vercel.json git status –short git ls-files
+
+============================================================ 2. PHASE
+TWO — BACKEND COMPATIBILITY CHANGES
+============================================================
+
+The backend will run as a Render Web Service using Docker.
+
+A. Bind address and port
+
+The server must: - Bind to 0.0.0.0, not only 127.0.0.1 or localhost. -
+Read its listening port from the PORT environment variable. - Use a
+sensible local-development fallback port when PORT is not set. - Parse
+and validate PORT safely; handle invalid values with a clear startup
+error. - Log the selected bind address and port at startup.
+
+Conceptual C++ example (adapt to the existing HTTP framework):
+
+const char* port_env = std::getenv(“PORT”); int port = 10000;
+
+if (port_env != nullptr && port_env[0] != ‘\0’) { // Parse and validate
+the value safely. port = std::stoi(port_env); }
+
+// Start the existing HTTP server on 0.0.0.0 and port.
+
+Do not copy this fragment blindly if the existing framework has a
+different API. Use the framework’s supported configuration mechanism.
+
+B. Health endpoint
+
+Add a lightweight health endpoint if one does not already exist:
+
+GET /health
+
+Expected successful JSON response:
+
+{ “status”: “ok”, “service”: “LASC Backend” }
+
+Requirements: - It should not execute expensive secure computations. -
+It should return a successful HTTP status when the service is ready. -
+It should be usable as Render’s health-check path. - Do not expose
+secrets, filesystem paths, internal diagnostics, or sensitive runtime
+information. - If initialization of the LASC engine is required before
+serving requests, report healthy only after that initialization
+succeeds.
+
+C. CORS
+
+Configure Cross-Origin Resource Sharing so the deployed Vercel frontend
+can call the Render backend.
+
+Requirements: - Allow the exact production frontend origin, for example
+https://YOUR-PROJECT.vercel.app. - Allow localhost origins needed for
+local development, through a development-only configuration where
+practical. - Allow only required methods, normally GET, POST, and
+OPTIONS; add others only if the existing API needs them. - Allow
+required headers such as Content-Type and Authorization only if used. -
+Correctly handle OPTIONS preflight requests. - Do not use
+Access-Control-Allow-Origin: * as the production default when a specific
+frontend origin is known. - Do not combine wildcard origins with
+credentialed requests. - Make allowed origins configurable through an
+environment variable if supported cleanly, such as ALLOWED_ORIGINS. -
+Keep the existing API request and response behavior unchanged.
+
+D. API behavior and error handling
+
+-   Preserve existing API endpoint paths and JSON contracts unless a
+    necessary compatibility change is documented.
+-   Return correct HTTP status codes.
+-   Validate incoming JSON, numeric values, vector/matrix dimensions,
+    algorithm selection, and uploaded file metadata.
+-   Handle malformed requests without crashing the server.
+-   Return useful but non-sensitive error messages.
+-   Avoid exposing C++ stack traces, internal paths, compiler details,
+    or secrets to clients.
+-   Ensure exceptions are caught at the request boundary.
+-   Avoid logging sensitive input data or private values from
+    secure-computation sessions.
+-   Ensure multiple independent users/sessions do not accidentally share
+    mutable computation state.
+-   Avoid global mutable state for per-session data unless it is
+    properly isolated and synchronized.
+
+E. Request sizes and computation limits
+
+-   Inspect current CSV/JSON upload behavior and document the supported
+    file formats and limits.
+-   Configure reasonable maximum request and upload sizes.
+-   Reject oversized requests with an appropriate HTTP error instead of
+    exhausting memory.
+-   Validate file type and content; do not trust only the filename or
+    browser-provided MIME type.
+-   Avoid loading arbitrarily large files entirely into memory if the
+    current design can process them safely in a streaming or bounded
+    manner.
+-   Set reasonable limits for matrix dimensions, vector lengths, and
+    computation workload to protect the free instance.
+-   Keep limits configurable where appropriate.
+-   Do not silently truncate user data.
+
+F. Temporary files and filesystem
+
+Render Free instances do not provide durable local storage for
+application data. The filesystem must be treated as temporary.
+
+-   Store temporary uploads only in a dedicated temporary directory.
+-   Use unique per-request or per-session filenames; never use a shared
+    fixed filename for concurrent uploads.
+-   Prevent path traversal and unsafe user-controlled filenames.
+-   Clean up temporary files after processing, including on error paths
+    where practical.
+-   Do not assume uploaded files survive restarts, redeployments, or
+    instance replacement.
+-   Do not store permanent user records or important results only on the
+    local filesystem.
+-   If persistence is not required for the demo, explicitly document
+    that uploaded data and session state are temporary.
+-   Do not add a database unless the existing application genuinely
+    requires persistent records.
+
+G. Graceful startup and shutdown
+
+-   Ensure the server starts reliably in a container.
+-   Log startup failures clearly to standard output/error.
+-   Handle termination signals gracefully if supported by the existing
+    server framework.
+-   Stop accepting new work and finish or safely cancel in-flight work
+    where feasible.
+-   Do not swallow fatal startup errors.
+
+============================================================ 3. PHASE
+THREE — DOCKER SUPPORT FOR THE C++ BACKEND
+============================================================
+
+Create a Dockerfile in the backend directory (or repository root if that
+is more compatible with the current repository). Choose the Docker build
+context carefully.
+
+The Docker image must: - Build the real C++ backend and LASC library. -
+Use a reproducible Linux build environment. - Install the required
+compiler, CMake version, and native dependencies. - Build from source
+during the Docker build unless the repository has a deliberate,
+reproducible alternative. - Include all runtime shared libraries
+required by the executable. - Run as a non-root user where practical. -
+Start the actual backend executable. - Respect Render’s PORT environment
+variable. - Write logs to stdout/stderr. - Avoid including .git history,
+node_modules, local build output, secrets, or unnecessary files in the
+image.
+
+A multi-stage Docker build is recommended: 1. Builder stage: install
+compiler, CMake, and build dependencies; copy source; configure and
+compile. 2. Runtime stage: install only required runtime packages; copy
+the executable and required runtime assets/libraries; run the server.
+
+IMPORTANT: - Do not assume the build command is cmake -S . -B build
+until the CMake layout has been inspected. - Do not assume the
+executable is named server, main, or any other name. - Do not assume the
+backend’s CMakeLists.txt is at the Docker build context root. - If LASC
+is a sibling directory or separate submodule, ensure the Docker build
+context includes it. - If dependencies are fetched over the network
+during CMake configuration, make the build deterministic where practical
+and document the dependency source/version. - Do not copy the entire
+builder filesystem into the runtime image. - If the executable links
+dynamically to LASC or other shared libraries, ensure those libraries
+are copied/installed in the runtime image and loader paths are correct.
+
+Create a .dockerignore file matching the selected Docker build context.
+Exclude at least: - .git - node_modules - frontend build output - local
+build directories - temporary uploads and generated datasets - local
+environment files and secrets - editor/OS cache files
+
+Do not exclude source files or assets required by CMake.
+
+Local Docker verification before deployment: - Build the image using the
+correct context. - Run the container with a test PORT value. - Confirm
+it binds to 0.0.0.0 inside the container. - Test GET /health. - Test
+representative existing API endpoints. - Test one real LASC computation
+and verify it uses the C++ implementation. - Check container logs for
+errors. - Test a malformed request and an oversized request. - Stop and
+restart the container to check startup reliability.
+
+Example commands (replace paths and image name as appropriate):
+
+docker build -f backend/Dockerfile -t lasc-backend . docker run –rm -p
+10000:10000 -e PORT=10000 lasc-backend curl
+http://localhost:10000/health
+
+The build context in the example is the repository root. If the
+Dockerfile and required sources are arranged differently, adapt the
+command and Dockerfile paths.
+
+============================================================ 4. PHASE
+FOUR — FRONTEND CONFIGURATION FOR VERCEL
+============================================================
+
+A. API base URL
+
+-   Remove hardcoded production references to localhost and development
+    ports.
+
+-   Centralize API URL construction in one existing or new API
+    configuration module.
+
+-   Read the production backend base URL from the Vite environment
+    variable:
+
+    VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com
+
+-   In frontend code, access it through:
+
+    import.meta.env.VITE_API_URL
+
+-   Keep local development working using a local .env.development file
+    or a documented fallback.
+
+-   Do not commit real production secrets in Vite variables. VITE_*
+    values are embedded into browser assets and are public.
+
+-   Ensure all API calls, including uploads and health checks, use the
+    same configured API base URL.
+
+-   Avoid accidentally adding duplicate slashes or malformed endpoint
+    URLs.
+
+-   Show a clear user-facing message when the backend is unavailable or
+    waking from sleep.
+
+-   Handle network errors, non-2xx responses, JSON parsing failures, and
+    request timeouts gracefully.
+
+-   Do not interpret a cold-start delay as a failed computation
+    immediately.
+
+B. Frontend build
+
+Verify: - npm install (or the repository’s existing lockfile-based
+install command) succeeds from a clean checkout. - The existing
+production build command succeeds. - The output directory is correctly
+identified (commonly dist for Vite). - No source file depends on an
+untracked local file. - No build-time environment variable is missing. -
+The frontend does not expose backend secrets or private configuration.
+
+C. SPA routing
+
+If the React app uses client-side routing and direct navigation or
+refresh on nested routes fails on Vercel, add the appropriate Vercel
+rewrite so application routes serve the SPA entry point. Do not add a
+rewrite without checking the existing routing setup.
+
+D. Vercel configuration
+
+Document these deployment settings: - Root Directory: the actual
+frontend directory. - Framework Preset: Vite, if detected. - Build
+Command: use the existing package.json build script. - Output Directory:
+use the actual build output, commonly dist. - Install Command: use the
+package manager and lockfile already committed. - Environment variable:
+VITE_API_URL set to the deployed Render backend URL. - Redeploy after
+changing environment variables.
+
+Do not change package manager or regenerate lockfiles without a reason.
+
+============================================================ 5. PHASE
+FIVE — RENDER CONFIGURATION
+============================================================
+
+Create or document the Render Web Service configuration.
+
+Expected settings, subject to the actual repository layout:
+
+-   Service type: Web Service.
+-   Runtime: Docker.
+-   Branch: selected deployment branch.
+-   Dockerfile path: actual Dockerfile path relative to repository root.
+-   Docker build context: ensure all required LASC/backend source
+    directories are included.
+-   Instance type: Free.
+-   Health Check Path: /health.
+-   Environment: PORT is supplied by Render; application must read it.
+-   Add ALLOWED_ORIGINS if implemented, containing the exact Vercel
+    production origin and any intentionally supported origins.
+
+Render will provide a service URL similar to:
+https://lasc-backend.onrender.com
+
+Do not hardcode this URL in backend source code. Configure the frontend
+with it using VITE_API_URL.
+
+Render Free behavior to account for: - The service may spin down after
+approximately 15 minutes without inbound traffic. - A cold start can
+take around a minute or longer depending on build/startup and current
+platform conditions. - Free instance resources are limited. Benchmark
+actual LASC computations on the deployed service. - Local filesystem
+data is not durable. - Free service quotas and platform policies can
+change; verify current limits in Render’s official documentation before
+deployment.
+
+Do not claim the service is continuously available or suitable for
+production-critical workloads.
+
+============================================================ 6. PHASE
+SIX — VERCEL CONFIGURATION
+============================================================
+
+Deploy the frontend as a Vercel project connected to the GitHub
+repository.
+
+Expected settings, subject to repository layout: - Project root: actual
+frontend directory. - Framework: Vite if detected. - Build command:
+existing production build script. - Output directory: actual build
+output, usually dist. - Environment variable:
+VITE_API_URL=https://YOUR-RENDER-SERVICE.onrender.com
+
+After deployment: - Record the actual Vercel production URL. - Add that
+exact origin to the backend’s CORS allowlist. - Redeploy/restart the
+backend if the CORS environment configuration changes. - Redeploy the
+frontend after changing VITE_API_URL. - Test the production site, not
+only the local development server.
+
+Vercel Hobby eligibility and usage policies can change. Confirm the
+current plan permits the intended personal academic demonstration. Do
+not use the free Hobby plan for a commercial project if its terms do not
+permit that use.
+
+============================================================ 7. PHASE
+SEVEN — SECURITY AND PRIVACY CHECKLIST
+============================================================
+
+This is a secure-computation demonstration. Do not imply that deployment
+automatically makes the system production-grade or cryptographically
+secure.
+
+-   Confirm that all computation requests reach the real C++ LASC
+    backend.
+-   Do not put private computation inputs, secret shares, or sensitive
+    data in browser logs or server logs.
+-   Do not return internal secrets or other participants’ private inputs
+    in API responses.
+-   Validate all input dimensions and numeric ranges on the backend,
+    even if the frontend validates them too.
+-   Ensure each bank/session has isolated state.
+-   Prevent one session from reading or overwriting another session’s
+    temporary data.
+-   Use HTTPS URLs for deployed communication.
+-   Do not expose debugging endpoints publicly.
+-   Do not enable permissive CORS merely to make an error disappear.
+-   Do not store passwords, API keys, or credentials in source code.
+-   Add .env, .env.* (while allowing safe examples such as
+    .env.example), credentials, generated uploads, and local secrets to
+    .gitignore as appropriate.
+-   Review Git history if a secret was previously committed; deleting it
+    from the latest commit alone does not remove it from history.
+-   Add request size, computation size, and execution-time limits
+    appropriate to the free instance.
+-   Clearly label the application as an academic/demo system unless it
+    has undergone appropriate security review.
+
+============================================================ 8. PHASE
+EIGHT — TESTING AND ACCEPTANCE CRITERIA
+============================================================
+
+Do not consider the deployment preparation complete until the following
+tests pass.
+
+A. Clean build [ ] Backend builds from a clean checkout. [ ] LASC
+library builds using the real project build configuration. [ ] Frontend
+installs and builds from a clean checkout. [ ] Docker image builds
+successfully. [ ] No untracked local dependency is required.
+
+B. Backend runtime [ ] Server binds to 0.0.0.0. [ ] Server reads
+Render’s PORT environment variable. [ ] GET /health returns HTTP success
+and the expected JSON. [ ] Existing API routes remain compatible. [ ]
+CORS preflight works for the Vercel origin. [ ] Invalid JSON is handled
+without crashing. [ ] Oversized uploads are rejected safely. [ ]
+Temporary uploads are isolated and cleaned up. [ ] Multiple independent
+sessions do not share unintended mutable state.
+
+C. Actual LASC computation [ ] Secure addition runs through the actual
+C++ LASC implementation. [ ] Private inner product runs through the
+actual C++ LASC implementation. [ ] Any additional implemented algorithm
+is tested only if it already exists. [ ] Results match local test
+results for the same valid inputs. [ ] Invalid dimensions and invalid
+values are rejected. [ ] No mock or fallback implementation silently
+replaces the C++ engine.
+
+D. Frontend/backend integration [ ] Frontend uses VITE_API_URL. [ ] No
+production API call points to localhost. [ ] Frontend can call the
+deployed health endpoint. [ ] Existing computation workflows work
+through the deployed API. [ ] Upload workflows work within configured
+limits. [ ] Cold-start delay is handled with a loading/waking message. [
+] Backend errors are displayed clearly without exposing internals. [ ]
+Direct navigation and refresh work for supported frontend routes.
+
+E. Free-tier operational checks [ ] Render service is configured on the
+Free instance. [ ] Vercel project is on an eligible free plan. [ ] No
+paid database, storage, domain, or external service is required. [ ] The
+demo works after the Render service has slept and wakes again. [ ]
+Computation performance and memory use are measured on the free
+instance. [ ] No artificial keep-alive traffic is used.
+
+============================================================ 9. EXPECTED
+DELIVERABLES FROM THE CODING AGENT
+============================================================
+
+The coding agent should make the smallest set of changes necessary and
+provide:
+
+1.  Repository audit summary.
+2.  List of files created or modified, with reasons.
+3.  Dockerfile and .dockerignore at the correct locations.
+4.  C++ server changes for PORT, 0.0.0.0, health endpoint, CORS, and
+    robust errors, where needed.
+5.  Frontend API configuration using VITE_API_URL.
+6.  Vercel SPA rewrite only if required by the app’s routing.
+7.  Updated .gitignore if necessary.
+8.  .env.example documenting safe, non-secret environment variable names
+    and example values.
+9.  Exact local build and test commands.
+10. Exact Docker build/run/test commands.
+11. Exact Render dashboard settings.
+12. Exact Vercel dashboard settings.
+13. Any manual steps that cannot safely be automated.
+14. A final list of incomplete items, assumptions, and deployment
+    blockers.
+
+The agent must not claim that deployment is complete merely because code
+changes were made. Actual deployment requires connecting the GitHub
+repository to Render and Vercel and verifying the live URLs.
+
+============================================================ 10.
+OFFICIAL DOCUMENTATION
+============================================================
+
+Render Web Services: https://render.com/docs/web-services
+
+Render Docker: https://render.com/docs/docker
+
+Render Free instances: https://render.com/docs/free
+
+Vercel Vite deployment: https://vercel.com/docs/frameworks/frontend/vite
+
+Vercel environment variables:
+https://vercel.com/docs/environment-variables
+
+Vercel configuration: https://vercel.com/docs/project-configuration
+
+Docker documentation: https://docs.docker.com/
+
+============================================================ FINAL
+INSTRUCTION TO THE CODING AGENT
+============================================================
+
+First inspect and understand the existing repository. Then propose the
+exact changes based on the real source tree and build system. Preserve
+the existing LASC algorithms and API contracts. Implement only the
+changes required to make the existing application deployable on a free
+Render Docker Web Service and Vercel frontend. Test locally, report the
+results honestly, and provide a clear list of manual deployment steps.
+
+Do not guess paths, framework APIs, executable names, CMake targets, or
+dependencies. If any required detail is unclear, report the uncertainty
+and ask for clarification rather than making a risky architectural
+change.

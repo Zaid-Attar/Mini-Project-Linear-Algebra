@@ -6,8 +6,6 @@ import CreateSessionPage from './pages/CreateSessionPage';
 import JoinSessionPage from './pages/JoinSessionPage';
 import BankWorkspacePage from './pages/BankWorkspacePage';
 import UploadPage from './pages/UploadPage';
-import JuryGuidePage from './pages/JuryGuidePage';
-import SecurityDisclosurePage from './pages/SecurityDisclosurePage';
 import { api } from './api/client';
 
 export default function App() {
@@ -61,33 +59,52 @@ export default function App() {
   // Join Session handler
   const handleJoinSession = async (joinCode, participantLabel) => {
     const resp = await api.joinSession('', joinCode, participantLabel);
-    // Fetch full session details
-    // Resp contains participant_id, token, label
     setParticipantId(resp.participant_id);
     setParticipantToken(resp.participant_token);
     setComputationResult(null);
 
-    // Look up session by join code or get session details
-    // We can fetch session status
     if (resp.session_id) {
-      const sessData = await api.getSession(resp.session_id);
-      setSession(sessData);
-    } else {
-      // In join response, we can also query session
-      // For now set session skeleton and refresh
-      setSession({
-        session_id: 'active_session',
-        join_code: joinCode,
-        participant_count: 3,
-        status: 'joined',
-        label: participantLabel,
-        participants: [
-          { participant_id: resp.participant_id, label: resp.participant_label, status: 'joined', has_input: false }
-        ]
-      });
+      try {
+        const sessData = await api.getSession(resp.session_id);
+        setSession(sessData);
+      } catch (_) {
+        setSession({
+          session_id: resp.session_id,
+          join_code: joinCode,
+          participant_count: 3,
+          status: resp.status || 'joined',
+          label: participantLabel,
+          participants: [
+            { participant_id: resp.participant_id, label: resp.participant_label, status: 'joined', has_input: false }
+          ]
+        });
+      }
     }
     setActiveTab('workspace');
     return resp;
+  };
+
+  // Select / Resume Session from Overview
+  const handleSelectSession = async (sessionId) => {
+    try {
+      const data = await api.getSession(sessionId);
+      setSession(data);
+      setParticipantId('A');
+      setParticipantToken('');
+      if (data.status === 'completed') {
+        try {
+          const res = await api.getResult(sessionId);
+          setComputationResult(res);
+        } catch (_) {
+          setComputationResult(null);
+        }
+      } else {
+        setComputationResult(null);
+      }
+      setActiveTab('workspace');
+    } catch (err) {
+      console.error('Failed to load session:', err);
+    }
   };
 
   // Submit Transaction input
@@ -127,7 +144,6 @@ export default function App() {
     setParticipantToken('');
     setComputationResult(null);
     setActiveTab('home');
-    // Clear URL params
     window.history.pushState({}, document.title, window.location.pathname);
   };
 
@@ -142,7 +158,11 @@ export default function App() {
 
       <main style={{ flex: 1 }}>
         {activeTab === 'home' && (
-          <HomePage onNavigate={setActiveTab} session={session} />
+          <HomePage 
+            onNavigate={setActiveTab} 
+            session={session}
+            onSelectSession={handleSelectSession}
+          />
         )}
 
         {activeTab === 'create' && (
@@ -171,6 +191,7 @@ export default function App() {
             onRunComputation={handleRunComputation}
             onCloseSession={handleResetSession}
             computationResult={computationResult}
+            onNavigate={setActiveTab}
           />
         )}
 
@@ -179,14 +200,6 @@ export default function App() {
             session={session} 
             participantId={participantId} 
           />
-        )}
-
-        {activeTab === 'jury' && (
-          <JuryGuidePage onNavigate={setActiveTab} />
-        )}
-
-        {activeTab === 'security' && (
-          <SecurityDisclosurePage onNavigate={setActiveTab} />
         )}
       </main>
 

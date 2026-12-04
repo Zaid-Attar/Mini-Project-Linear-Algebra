@@ -3,10 +3,10 @@ import { Check, Clock, Play, Lock, ShieldCheck } from 'lucide-react';
 
 export default function ComputationTimeline({ status }) {
   const steps = [
-    { id: 'created', label: '1. Session Created' },
-    { id: 'collecting_inputs', label: '2. Inputs Registered' },
-    { id: 'ready_to_compute', label: '3. Ready For MPC' },
-    { id: 'computing', label: '4. Beaver Triples Multiplied' },
+    { id: 'created', label: '1. Session Initialized' },
+    { id: 'collecting_inputs', label: '2. Bank Ingestion & Inputs' },
+    { id: 'ready_to_compute', label: '3. Multi-Party Readiness' },
+    { id: 'computing', label: '4. Zero-Knowledge Computation' },
     { id: 'completed', label: '5. Result Reconstructed' },
   ];
 
@@ -24,9 +24,11 @@ export default function ComputationTimeline({ status }) {
     <div className="card-soft" style={{ marginBottom: '24px', padding: '20px 24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
         <span className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)' }}>
-          PROTOCOL LIFECYCLE PROGRESSION
+          COLLABORATIVE LIFECYCLE PROGRESSION
         </span>
-        <span className="caption">LASC Multi-Party Execution State Machine</span>
+        <span className="caption" style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <ShieldCheck size={14} /> Multi-Party State Machine Synchronized
+        </span>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${steps.length}, 1fr)`, gap: '8px' }}>
@@ -35,15 +37,16 @@ export default function ComputationTimeline({ status }) {
           return (
             <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{
-                height: '4px',
-                backgroundColor: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--hairline-strong)',
+                height: '5px',
+                borderRadius: '999px',
+                backgroundColor: state === 'done' ? 'var(--signal-orange-light)' : state === 'active' ? 'var(--ink)' : 'var(--dust-taupe)',
                 transition: 'background-color 0.2s ease'
               }} />
               <div style={{
                 fontSize: '12px',
-                fontWeight: state === 'active' || state === 'done' ? 700 : 400,
-                color: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--muted)',
-                letterSpacing: '0.3px'
+                fontWeight: state === 'active' || state === 'done' ? 700 : 450,
+                color: state === 'done' ? 'var(--clay-brown)' : state === 'active' ? 'var(--ink)' : 'var(--muted)',
+                letterSpacing: '0.01em'
               }}>
                 {s.label}
               </div>

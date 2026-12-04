@@ -29,7 +29,7 @@ export default function ValidationErrors({ errors }) {
           {errors.map((err, idx) => (
             <tr key={idx}>
               <td style={{ fontWeight: 700, color: 'var(--ink)' }}>Row {err.record}</td>
-              <td><code style={{ background: 'var(--surface-soft)', padding: '2px 6px', color: 'var(--primary)' }}>{err.field}</code></td>
+              <td><code style={{ background: 'var(--canvas)', padding: '4px 10px', borderRadius: '999px', color: 'var(--ink)' }}>{err.field}</code></td>
               <td style={{ color: 'var(--error)' }}>{err.message}</td>
             </tr>
           ))}

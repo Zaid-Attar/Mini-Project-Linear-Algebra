@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
-import { ArrowRight, AlertTriangle, Shield, Check } from 'lucide-react';
+import { ArrowRight, AlertTriangle, ShieldCheck, Users } from 'lucide-react';
 import MTricolorBar from '../components/MTricolorBar';
 
 export default function CreateSessionPage({ onCreateSession, onNavigate }) {
-  const [label, setLabel] = useState('Cross-Bank Fraud Risk Demo');
+  const [label, setLabel] = useState('Cross-Bank Fraud Risk Collaboration');
   const [participantCount, setParticipantCount] = useState(3);
   const [computation, setComputation] = useState('private_inner_product');
-  const [fieldModulus, setFieldModulus] = useState(97);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const countNum = parseInt(participantCount, 10);
+  const previewSlots = Array.from({ length: countNum }, (_, i) => String.fromCharCode(65 + i));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,9 +19,8 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
     try {
       await onCreateSession({
         label,
-        participant_count: parseInt(participantCount, 10),
+        participant_count: countNum,
         computation,
-        field_modulus: parseInt(fieldModulus, 10),
       });
     } catch (err) {
       setError(err.message);
@@ -32,12 +33,12 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
     <div className="section-padding">
       <div className="container" style={{ maxWidth: '800px' }}>
         <div style={{ marginBottom: '32px' }}>
-          <span className="label-uppercase" style={{ color: 'var(--primary)' }}>INITIALIZE PROTOCOL</span>
+          <span className="label-uppercase" style={{ color: 'var(--primary)' }}>INITIALIZE COLLABORATION</span>
           <h1 className="display-md" style={{ marginTop: '8px', marginBottom: '12px' }}>
-            Create Multi-Bank Demo Session
+            Create Multi-Bank Session
           </h1>
           <p className="body-md" style={{ color: 'var(--muted)' }}>
-            Configure protocol parameters, party count, and finite-field constraints for cross-bank computation.
+            Establish a privacy-preserving financial evaluation session across participating institutions.
           </p>
         </div>
 
@@ -46,7 +47,7 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
         <div className="card" style={{ marginTop: '32px' }}>
           <form onSubmit={handleSubmit}>
             {error && (
-              <div style={{ padding: '12px 16px', backgroundColor: 'rgba(220, 38, 38, 0.08)', borderLeft: '3px solid var(--error)', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <AlertTriangle size={18} />
                 {error}
               </div>
@@ -54,37 +55,43 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
 
             <div style={{ marginBottom: '24px' }}>
               <label className="label-uppercase" style={{ display: 'block', marginBottom: '8px' }}>
-                Session Label
+                Session Name
               </label>
               <input 
                 type="text"
                 className="text-input"
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
-                placeholder="e.g. Cross-Bank Fraud Risk Demo"
+                placeholder="e.g. Cross-Bank Fraud Risk Collaboration"
                 required
               />
               <span className="caption" style={{ marginTop: '4px', display: 'block' }}>
-                Descriptive identifier displayed to all participating banks
+                Descriptive name displayed to all participating institutions
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px', marginBottom: '24px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '20px', marginBottom: '24px' }}>
               <div>
                 <label className="label-uppercase" style={{ display: 'block', marginBottom: '8px' }}>
-                  Participant Count (N Parties)
+                  Number of Participating Banks
                 </label>
                 <select 
                   className="select-input"
                   value={participantCount}
-                  onChange={(e) => setParticipantCount(e.target.value)}
+                  onChange={(e) => setParticipantCount(parseInt(e.target.value, 10))}
                 >
                   <option value={2}>2 Banks (Bank A + Bank B)</option>
-                  <option value={3}>3 Banks (Bank A + Bank B + Bank C - Recommended)</option>
-                  <option value={4}>4 Banks (Extended Multi-Party)</option>
+                  <option value={3}>3 Banks (Bank A + Bank B + Bank C — Recommended)</option>
+                  <option value={4}>4 Banks (Extended Consortium)</option>
+                  <option value={5}>5 Banks (Regional Clearing Group)</option>
+                  <option value={6}>6 Banks (Multi-Party Ring)</option>
+                  <option value={7}>7 Banks (Extended Ring)</option>
+                  <option value={8}>8 Banks (Federated Network)</option>
+                  <option value={9}>9 Banks (Federated Network)</option>
+                  <option value={10}>10 Banks (Institutional Consortium)</option>
                 </select>
                 <span className="caption" style={{ marginTop: '4px', display: 'block' }}>
-                  Number of independent additive shares generated
+                  Configurable range: 2 to 10 independent participating institutions
                 </span>
               </div>
 
@@ -97,34 +104,58 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
                   value={computation}
                   onChange={(e) => setComputation(e.target.value)}
                 >
-                  <option value="private_inner_product">Private Inner Product &lt;x, w&gt;</option>
+                  <option value="private_inner_product">Private Inner Product &lt;x, w&gt; (Fraud Risk Scoring)</option>
                   <option value="secure_addition">Secure Addition (x + y)</option>
                 </select>
                 <span className="caption" style={{ marginTop: '4px', display: 'block' }}>
-                  Cryptographic routine executed by LASC C++ core
-                </span>
-              </div>
-
-              <div>
-                <label className="label-uppercase" style={{ display: 'block', marginBottom: '8px' }}>
-                  Finite Field Modulus
-                </label>
-                <input 
-                  type="number"
-                  className="text-input"
-                  value={fieldModulus}
-                  disabled
-                />
-                <span className="caption" style={{ marginTop: '4px', display: 'block' }}>
-                  GF(97) prime field used for standard demo
+                  Cryptographic routine executed across participating nodes
                 </span>
               </div>
             </div>
 
-            <div style={{ backgroundColor: 'var(--surface-soft)', padding: '20px', border: '1px solid var(--hairline)', marginBottom: '32px' }}>
-              <h4 className="title-sm" style={{ marginBottom: '8px' }}>SESSION OWNER ROLE</h4>
+            {/* Participating Bank Slots Preview */}
+            <div style={{ backgroundColor: 'var(--canvas)', padding: '24px', borderRadius: '24px', border: '1px solid var(--hairline)', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                <span className="label-uppercase" style={{ fontSize: '12px', color: 'var(--muted)' }}>
+                  PARTICIPATING INSTITUTION SLOTS ({countNum} BANKS)
+                </span>
+                <span className="badge badge-primary" style={{ fontSize: '11px' }}>
+                  Dynamic Participant Allocation
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                {previewSlots.map((letter, idx) => (
+                  <div 
+                    key={letter}
+                    style={{
+                      padding: '8px 16px',
+                      borderRadius: '999px',
+                      background: idx === 0 ? 'var(--ink)' : 'var(--surface-white)',
+                      color: idx === 0 ? 'var(--canvas)' : 'var(--ink)',
+                      border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hairline-strong)',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <span>Bank {letter}</span>
+                    <span style={{ fontSize: '10px', opacity: 0.8, fontWeight: 450 }}>
+                      {idx === 0 ? '(Coordinator)' : idx === 1 ? '(Co-Party)' : '(Participant)'}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="caption" style={{ marginTop: '12px', color: 'var(--muted)' }}>
+                Each participant will connect using the generated join code and receive an isolated cryptographic token.
+              </p>
+            </div>
+
+            <div style={{ backgroundColor: 'var(--canvas)', padding: '24px', borderRadius: '24px', border: '1px solid var(--hairline)', marginBottom: '32px' }}>
+              <h4 className="title-sm" style={{ marginBottom: '8px' }}>SESSION COORDINATOR ROLE</h4>
               <p className="body-sm" style={{ color: 'var(--body)' }}>
-                Creating this session will automatically assign your current browser tab as <strong>Bank A (Session Coordinator)</strong> and generate an unpredictable 6-character join code that other participants can enter from separate tabs or devices.
+                Creating this session will assign your current workspace as <strong>Bank A (Session Coordinator)</strong> and generate a secure 6-character invitation code for the other {countNum - 1} participating banks.
               </p>
             </div>
 
@@ -142,7 +173,7 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
                 className="btn btn-primary"
                 disabled={loading}
               >
-                {loading ? 'Creating Session...' : 'Create Session & Open Bank A Workspace'}
+                {loading ? 'Initializing Session...' : 'Create Session & Open Workspace'}
                 <ArrowRight size={16} />
               </button>
             </div>
