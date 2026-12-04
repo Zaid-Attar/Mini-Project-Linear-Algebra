@@ -27,9 +27,17 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
   });
   const [sessionsList, setSessionsList] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [wakingBackend, setWakingBackend] = useState(false);
+  const [backendError, setBackendError] = useState('');
   const [lastRefreshed, setLastRefreshed] = useState(null);
 
   const fetchDashboardData = useCallback(async () => {
+    setLoading(true);
+    setBackendError('');
+    const wakeTimer = setTimeout(() => {
+      setWakingBackend(true);
+    }, 2500);
+
     try {
       const data = await api.listSessions();
       if (data && data.summary) {
@@ -40,16 +48,16 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
       }
       setLastRefreshed(new Date());
     } catch (err) {
-      console.warn('Failed to load session metrics:', err);
+      setBackendError(err && err.message ? err.message : 'Unable to reach computation backend.');
     } finally {
+      clearTimeout(wakeTimer);
+      setWakingBackend(false);
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     fetchDashboardData();
-    const interval = setInterval(fetchDashboardData, 4000);
-    return () => clearInterval(interval);
   }, [fetchDashboardData]);
 
   const getStatusBadge = (status) => {
@@ -201,6 +209,26 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
               </button>
             </div>
           </div>
+
+          {wakingBackend && loading && (
+            <div style={{ padding: '14px 20px', backgroundColor: 'rgba(243, 115, 56, 0.1)', border: '1px solid rgba(243, 115, 56, 0.35)', borderRadius: '20px', marginBottom: '20px', color: 'var(--ink)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Clock size={18} color="var(--signal-orange)" />
+              <span>Waking C++ computation backend... Free-tier instances can take up to 60 seconds after inactivity.</span>
+            </div>
+          )}
+
+          {backendError && (
+            <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '20px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+              <span>{backendError}</span>
+              <button
+                onClick={fetchDashboardData}
+                className="btn btn-secondary"
+                style={{ height: '34px', padding: '0 14px', fontSize: '12px' }}
+              >
+                Retry Connection
+              </button>
+            </div>
+          )}
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
             {/* KPI 1 */}
