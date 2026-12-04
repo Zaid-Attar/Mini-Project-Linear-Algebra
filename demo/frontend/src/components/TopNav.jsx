@@ -28,7 +28,7 @@ export default function TopNav({ activeTab, setActiveTab, session, onResetSessio
               LASC
             </div>
             <div style={{ fontSize: '10px', fontWeight: 400, letterSpacing: '0.8px', color: 'var(--muted)', textTransform: 'uppercase' }}>
-              Secure Multi-Party Computation
+              Financial Privacy Collaboration
             </div>
           </div>
         </div>
@@ -47,7 +47,7 @@ export default function TopNav({ activeTab, setActiveTab, session, onResetSessio
               className={`nav-link ${activeTab === 'workspace' || activeTab === 'create' || activeTab === 'join' ? 'active' : ''}`}
               onClick={() => setActiveTab(session ? 'workspace' : 'create')}
             >
-              Bank Session
+              Bank Sessions
             </span>
           </li>
           <li>
@@ -58,22 +58,6 @@ export default function TopNav({ activeTab, setActiveTab, session, onResetSessio
               Batch Uploads
             </span>
           </li>
-          <li>
-            <span 
-              className={`nav-link ${activeTab === 'jury' ? 'active' : ''}`}
-              onClick={() => setActiveTab('jury')}
-            >
-              Jury Rehearsal
-            </span>
-          </li>
-          <li>
-            <span 
-              className={`nav-link ${activeTab === 'security' ? 'active' : ''}`}
-              onClick={() => setActiveTab('security')}
-            >
-              Trust Boundary
-            </span>
-          </li>
         </ul>
       </div>
 
@@ -81,7 +65,7 @@ export default function TopNav({ activeTab, setActiveTab, session, onResetSessio
         {session ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <span className="badge badge-primary">
-              Session: {session.session_id.substring(0, 8)}
+              Session: {session.session_id ? session.session_id.substring(0, 8) : 'Active'}
             </span>
             <span className="badge badge-neutral">
               Code: {session.join_code}
@@ -92,7 +76,7 @@ export default function TopNav({ activeTab, setActiveTab, session, onResetSessio
               style={{ height: '36px', padding: '6px 14px', fontSize: '12px' }}
               title="Close or reset session"
             >
-              Reset
+              Reset Session
             </button>
           </div>
         ) : (

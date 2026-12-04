@@ -116,6 +116,62 @@ void register_routes(
     handle_join("", req, res);
   });
 
+  // 2b. List Sessions & Dashboard Metrics: GET /api/v1/sessions
+  svr.Get("/api/v1/sessions", [=](const httplib::Request&, httplib::Response& res) {
+    auto all_sessions = session_service->getAllSessions();
+
+    std::size_t total_active = 0;
+    std::size_t total_banks = 0;
+    std::size_t awaiting_participants = 0;
+    std::size_t ready_to_compute = 0;
+    std::size_t completed = 0;
+    std::size_t verifications_passed = 0;
+
+    json sessions_arr = json::array();
+    for (const auto& s : all_sessions) {
+      if (s.status != SessionStatus::CLOSED) {
+        total_active++;
+        total_banks += s.participants.size();
+      }
+      if (s.status == SessionStatus::WAITING_FOR_PARTICIPANTS || s.status == SessionStatus::COLLECTING_INPUTS) {
+        awaiting_participants++;
+      } else if (s.status == SessionStatus::READY_TO_COMPUTE) {
+        ready_to_compute++;
+      } else if (s.status == SessionStatus::COMPLETED) {
+        completed++;
+        if (s.result && s.result->verification.matches_plaintext) {
+          verifications_passed++;
+        }
+      }
+
+      sessions_arr.push_back({
+        {"session_id", s.session_id},
+        {"label", s.label},
+        {"join_code", s.join_code},
+        {"status", session_status_to_string(s.status)},
+        {"participant_count", s.participant_count},
+        {"joined_count", s.participants.size()},
+        {"can_start", s.can_start()},
+        {"created_at", s.created_at},
+        {"has_result", s.result.has_value()},
+        {"verified", s.result ? s.result->verification.matches_plaintext : false}
+      });
+    }
+
+    json body = {
+      {"summary", {
+        {"total_active_sessions", total_active},
+        {"total_participating_banks", total_banks},
+        {"sessions_awaiting_participants", awaiting_participants},
+        {"sessions_ready_to_compute", ready_to_compute},
+        {"completed_computations", completed},
+        {"verifications_passed", verifications_passed}
+      }},
+      {"sessions", sessions_arr}
+    };
+    set_cors_and_json(res, 200, body);
+  });
+
   // 3. Get Session Status: GET /api/v1/sessions/:session_id
   svr.Get(R"(/api/v1/sessions/([^/]+))", [=](const httplib::Request& req, httplib::Response& res) {
     std::string session_id = req.matches[1];

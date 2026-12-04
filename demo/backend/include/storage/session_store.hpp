@@ -20,6 +20,7 @@ class SessionStore {
   bool saveSession(const Session& session);
   std::optional<Session> getSession(const std::string& session_id);
   std::optional<Session> findSessionByCode(const std::string& join_code);
+  std::vector<Session> getAllSessions();
   bool updateSession(const Session& session);
   bool deleteSession(const std::string& session_id);
 

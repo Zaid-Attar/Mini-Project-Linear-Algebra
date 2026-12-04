@@ -156,6 +156,10 @@ std::optional<Session> SessionService::getSession(const std::string& session_id)
   return store_->getSession(session_id);
 }
 
+std::vector<Session> SessionService::getAllSessions() {
+  return store_->getAllSessions();
+}
+
 bool SessionService::closeSession(const std::string& session_id) {
   auto session_opt = store_->getSession(session_id);
   if (!session_opt) return false;

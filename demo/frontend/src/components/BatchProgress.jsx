@@ -109,7 +109,7 @@ export default function BatchProgress({ job }) {
           <thead>
             <tr>
               <th>Transaction ID</th>
-              <th>Feature Vector x ∈ GF(97)³</th>
+              <th>Normalized Feature Vector (x)</th>
               <th>LASC Secure Output</th>
               <th>Plaintext Baseline</th>
               <th>Verifier Status</th>

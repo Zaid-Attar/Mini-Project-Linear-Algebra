@@ -1,11 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Send, CheckCircle2, RotateCcw, AlertTriangle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Send, CheckCircle2, RotateCcw, AlertTriangle, Lock } from 'lucide-react';
 
 export default function TransactionForm({ participantId, onSubmitTransaction, onSubmitVector, isSubmitted, existingFeatures }) {
-  // If Participant is Bank A, default to transaction form
-  // If Participant is Bank B, default to model weight vector [2, 3, 5]
   const isBankA = participantId === 'A';
-  const isBankB = participantId === 'B';
 
   const [mode, setMode] = useState(isBankA ? 'transaction' : 'vector');
 
@@ -15,7 +12,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
   const [freq, setFreq] = useState('8');
   const [newRecipient, setNewRecipient] = useState(true);
 
-  // Vector fields (for Bank B or custom input)
+  // Vector fields (for co-party weights or custom vector)
   const [w0, setW0] = useState('2');
   const [w1, setW1] = useState('3');
   const [w2, setW2] = useState('5');
@@ -88,7 +85,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '12px' }}>
         <div>
           <h3 className="title-md">
-            {isBankA ? 'BANK A: LOCAL TRANSACTION INGESTION' : isBankB ? 'BANK B: PRIVATE MODEL WEIGHT VECTOR' : `BANK ${participantId}: PRIVATE INPUT`}
+            BANK {participantId}: LOCAL INPUT WORKSPACE
           </h3>
           <p className="body-sm" style={{ color: 'var(--muted)' }}>
             Inputs remain local to your bank and are transformed into additive secret shares before multi-party execution.
@@ -111,7 +108,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
             style={{ height: '36px', padding: '6px 16px', fontSize: '12px' }}
             onClick={() => setMode('vector')}
           >
-            Direct Vector
+            Model Weights / Vector
           </button>
         </div>
       </div>
@@ -120,13 +117,13 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
         <div style={{ backgroundColor: 'var(--surface-soft)', border: '1px solid var(--hairline-strong)', padding: '20px', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--success)', marginBottom: '8px' }}>
             <CheckCircle2 size={20} />
-            <strong style={{ fontSize: '15px' }}>Input Submitted &amp; Encoded into GF(97)</strong>
+            <strong style={{ fontSize: '15px' }}>Input Submitted &amp; Cryptographically Encoded</strong>
           </div>
           <p className="body-sm" style={{ color: 'var(--body)' }}>
-            Your feature vector: <code style={{ fontWeight: 700, fontSize: '16px', color: 'var(--primary)', padding: '2px 8px', background: 'var(--canvas)' }}>[{existingFeatures.join(', ')}]</code>
+            Normalized local feature vector: <code style={{ fontWeight: 700, fontSize: '16px', color: 'var(--primary)', padding: '2px 8px', background: 'var(--canvas)' }}>[{existingFeatures.join(', ')}]</code>
           </p>
-          <p className="caption" style={{ marginTop: '8px' }}>
-            Additive secret shares have been generated and held ready for Beaver-triple protocol execution.
+          <p className="caption" style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <Lock size={12} /> Additive secret shares generated locally. Zero plaintext disclosed to other participants.
           </p>
         </div>
       ) : null}
@@ -150,7 +147,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                 className="btn btn-secondary" 
                 style={{ height: '32px', padding: '4px 12px', fontSize: '11px' }}
               >
-                Specification Baseline (24k / 2k / 8 / Yes)
+                Standard Transaction (24k / 2k / 8 / Yes)
               </button>
               <button 
                 type="button" 
@@ -158,7 +155,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                 className="btn btn-secondary" 
                 style={{ height: '32px', padding: '4px 12px', fontSize: '11px' }}
               >
-                Normal Behavior (1.5k / 1k / 2 / No)
+                Low Risk (1.5k / 1k / 2 / No)
               </button>
               <button 
                 type="button" 
@@ -166,7 +163,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                 className="btn btn-secondary" 
                 style={{ height: '32px', padding: '4px 12px', fontSize: '11px' }}
               >
-                High Anomaly (60k / 2k / 15 / Yes)
+                Elevated Risk (60k / 2k / 15 / Yes)
               </button>
             </div>
 
@@ -245,7 +242,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
             {/* Feature Extraction Pipeline Breakdown */}
             <div style={{ backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', padding: '16px', marginBottom: '24px' }}>
               <div className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '8px' }}>
-                FEATURE ENGINEERING MATRIX (DETERMINISTIC RULES):
+                LOCAL DETERMINISTIC FEATURE ENGINEERING:
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
                 <div>
@@ -267,7 +264,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                   </div>
                 </div>
                 <div>
-                  <span className="caption">Encoded Feature Vector x ∈ GF(97)³</span>
+                  <span className="caption">Normalized Feature Vector (x)</span>
                   <div style={{ fontWeight: 700, fontSize: '18px', color: 'var(--primary)' }}>
                     [{previewAnomaly}, {previewFreq}, {previewRecip}]
                   </div>
@@ -278,7 +275,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
         ) : (
           <div style={{ marginBottom: '24px' }}>
             <p className="body-sm" style={{ marginBottom: '16px', color: 'var(--muted)' }}>
-              Enter custom 3-dimensional vector elements in finite field GF(97):
+              Enter 3-dimensional normalized model weights or coefficient vector:
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', maxWidth: '600px' }}>
               <div>
@@ -288,8 +285,6 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                   className="text-input" 
                   value={w0} 
                   onChange={(e) => setW0(e.target.value)} 
-                  min="0" 
-                  max="96" 
                   required 
                 />
               </div>
@@ -300,8 +295,6 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                   className="text-input" 
                   value={w1} 
                   onChange={(e) => setW1(e.target.value)} 
-                  min="0" 
-                  max="96" 
                   required 
                 />
               </div>
@@ -312,14 +305,12 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
                   className="text-input" 
                   value={w2} 
                   onChange={(e) => setW2(e.target.value)} 
-                  min="0" 
-                  max="96" 
                   required 
                 />
               </div>
             </div>
             <span className="caption" style={{ marginTop: '8px', display: 'block' }}>
-              Default specification weights: [2, 3, 5]
+              Standard baseline weights: [2, 3, 5]
             </span>
           </div>
         )}

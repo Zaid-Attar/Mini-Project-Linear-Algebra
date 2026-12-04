@@ -30,6 +30,16 @@ std::optional<Session> SessionStore::findSessionByCode(const std::string& join_c
   return std::nullopt;
 }
 
+std::vector<Session> SessionStore::getAllSessions() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  std::vector<Session> result;
+  result.reserve(sessions_.size());
+  for (const auto& [_, sess] : sessions_) {
+    result.push_back(sess);
+  }
+  return result;
+}
+
 bool SessionStore::updateSession(const Session& session) {
   std::lock_guard<std::mutex> lock(mutex_);
   auto it = sessions_.find(session.session_id);

@@ -40,7 +40,7 @@ export default function UploadSummary({ report, onConfirmBatch, processing }) {
 
         <div style={{ background: 'var(--surface-soft)', padding: '16px', border: '1px solid var(--hairline)' }}>
           <span className="caption">ENCODING TARGET</span>
-          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--primary)', marginTop: '8px' }}>GF(97)³ Field</div>
+          <div style={{ fontSize: '20px', fontWeight: 700, color: 'var(--primary)', marginTop: '8px' }}>Normalized (3D) Vector</div>
         </div>
       </div>
 

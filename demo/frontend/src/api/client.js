@@ -21,12 +21,18 @@ export const api = {
     return handleResponse(res);
   },
 
+  // 0b. List Sessions & Dashboard Metrics
+  async listSessions() {
+    const res = await fetch(`${API_BASE}/sessions`);
+    return handleResponse(res);
+  },
+
   // 1. Create Session
-  async createSession({ label, participant_count = 3, computation = 'private_inner_product', field_modulus = 97 }) {
+  async createSession({ label, participant_count = 3, computation = 'private_inner_product' }) {
     const res = await fetch(`${API_BASE}/sessions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ label, participant_count, computation, field_modulus }),
+      body: JSON.stringify({ label, participant_count, computation }),
     });
     return handleResponse(res);
   },

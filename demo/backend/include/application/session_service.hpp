@@ -40,7 +40,7 @@ class SessionService {
       const std::string& participant_label);
 
   std::optional<Session> getSession(const std::string& session_id);
-  
+  std::vector<Session> getAllSessions();
   bool closeSession(const std::string& session_id);
 
  private:
