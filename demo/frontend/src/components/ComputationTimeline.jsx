@@ -1,0 +1,56 @@
+import React from 'react';
+import { Check, Clock, Play, Lock, ShieldCheck } from 'lucide-react';
+
+export default function ComputationTimeline({ status }) {
+  const steps = [
+    { id: 'created', label: '1. Session Created' },
+    { id: 'collecting_inputs', label: '2. Inputs Registered' },
+    { id: 'ready_to_compute', label: '3. Ready For MPC' },
+    { id: 'computing', label: '4. Beaver Triples Multiplied' },
+    { id: 'completed', label: '5. Result Reconstructed' },
+  ];
+
+  const getStepState = (stepId, index) => {
+    const order = ['created', 'waiting_for_participants', 'collecting_inputs', 'ready_to_compute', 'computing', 'completed'];
+    const currentIndex = order.indexOf(status);
+    const stepTargetIndex = order.indexOf(stepId);
+
+    if (currentIndex > stepTargetIndex) return 'done';
+    if (currentIndex === stepTargetIndex || (stepId === 'collecting_inputs' && status === 'waiting_for_participants')) return 'active';
+    return 'pending';
+  };
+
+  return (
+    <div className="card-soft" style={{ marginBottom: '24px', padding: '20px 24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+        <span className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)' }}>
+          PROTOCOL LIFECYCLE PROGRESSION
+        </span>
+        <span className="caption">LASC Multi-Party Execution State Machine</span>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${steps.length}, 1fr)`, gap: '8px' }}>
+        {steps.map((s, idx) => {
+          const state = getStepState(s.id, idx);
+          return (
+            <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{
+                height: '4px',
+                backgroundColor: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--hairline-strong)',
+                transition: 'background-color 0.2s ease'
+              }} />
+              <div style={{
+                fontSize: '12px',
+                fontWeight: state === 'active' || state === 'done' ? 700 : 400,
+                color: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--muted)',
+                letterSpacing: '0.3px'
+              }}>
+                {s.label}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

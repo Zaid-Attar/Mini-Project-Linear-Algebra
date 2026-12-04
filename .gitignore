@@ -1,0 +1,16 @@
+trushant-field-Element/implementation.md
+*.md
+README.md
+!**/README.md
+.temp_docs/
+*.exe
+.vscode
+PROJECT_SUMMARY.txt
+worklet-1
+worklet-2
+worklet-3
+build/
+*/build/
+demo/frontend/node_modules/
+demo/frontend/dist/
+LASC_Web_Demo_Project_Specification.txt
