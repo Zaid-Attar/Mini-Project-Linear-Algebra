@@ -64,7 +64,7 @@ export default function UploadPage({ session, participantId }) {
 
         <div style={{ marginTop: '32px' }}>
           {error && (
-            <div style={{ padding: '14px 20px', backgroundColor: 'rgba(220, 38, 38, 0.08)', borderLeft: '4px solid var(--error)', marginBottom: '24px', color: 'var(--error)', fontSize: '14px' }}>
+            <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '24px', color: 'var(--error)', fontSize: '14px' }}>
               {error}
             </div>
           )}

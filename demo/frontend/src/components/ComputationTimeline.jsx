@@ -37,15 +37,16 @@ export default function ComputationTimeline({ status }) {
           return (
             <div key={s.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{
-                height: '4px',
-                backgroundColor: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--hairline-strong)',
+                height: '5px',
+                borderRadius: '999px',
+                backgroundColor: state === 'done' ? 'var(--signal-orange-light)' : state === 'active' ? 'var(--ink)' : 'var(--dust-taupe)',
                 transition: 'background-color 0.2s ease'
               }} />
               <div style={{
                 fontSize: '12px',
-                fontWeight: state === 'active' || state === 'done' ? 700 : 400,
-                color: state === 'done' ? 'var(--primary)' : state === 'active' ? 'var(--ink)' : 'var(--muted)',
-                letterSpacing: '0.3px'
+                fontWeight: state === 'active' || state === 'done' ? 700 : 450,
+                color: state === 'done' ? 'var(--clay-brown)' : state === 'active' ? 'var(--ink)' : 'var(--muted)',
+                letterSpacing: '0.01em'
               }}>
                 {s.label}
               </div>

@@ -42,9 +42,9 @@ export default function SessionStatus({ session, currentParticipantId }) {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline-strong)', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline-strong)', borderRadius: '999px', padding: '8px 20px', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)' }}>Session Join Code:</span>
-            <strong style={{ fontSize: '18px', letterSpacing: '2px', color: 'var(--primary)', fontFamily: 'monospace' }}>{session.join_code}</strong>
+            <strong style={{ fontSize: '18px', letterSpacing: '2px', color: 'var(--ink)', fontFamily: 'monospace' }}>{session.join_code}</strong>
           </div>
           
           <button 

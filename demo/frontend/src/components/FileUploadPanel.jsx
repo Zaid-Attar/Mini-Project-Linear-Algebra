@@ -135,8 +135,9 @@ export default function FileUploadPanel({ onUpload, loading }) {
         onDrop={handleDrop}
         onClick={() => fileInputRef.current && fileInputRef.current.click()}
         style={{
-          border: dragOver ? '2px dashed var(--primary)' : '2px dashed var(--hairline-strong)',
-          backgroundColor: dragOver ? 'rgba(28, 105, 212, 0.04)' : 'var(--surface-soft)',
+          border: dragOver ? '2px dashed var(--signal-orange-light)' : '2px dashed var(--hairline-strong)',
+          borderRadius: '24px',
+          backgroundColor: dragOver ? 'rgba(243, 115, 56, 0.06)' : 'var(--canvas)',
           padding: '48px 24px',
           textAlign: 'center',
           cursor: 'pointer',

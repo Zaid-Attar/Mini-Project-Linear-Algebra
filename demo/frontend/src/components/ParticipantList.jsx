@@ -54,8 +54,8 @@ export default function ParticipantList({ participants, requiredCount, currentPa
             {readyCount} of {count} banking nodes have submitted validated secret inputs
           </p>
         </div>
-        <span className="caption" style={{ display: 'flex', alignItems: 'center', gap: '4px', color: 'var(--primary)' }}>
-          <Lock size={12} />
+        <span className="caption" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--muted)' }}>
+          <Lock size={12} color="var(--signal-orange)" />
           Zero-Knowledge Isolation Active
         </span>
       </div>
@@ -65,20 +65,22 @@ export default function ParticipantList({ participants, requiredCount, currentPa
           <div 
             key={slot.id}
             style={{
-              padding: '16px',
-              border: slot.isCurrent ? '2px solid var(--primary)' : '1px solid var(--hairline)',
-              backgroundColor: slot.isCurrent ? 'rgba(28, 105, 212, 0.02)' : 'var(--surface-card)',
+              padding: '18px',
+              borderRadius: '24px',
+              border: slot.isCurrent ? '1.5px solid var(--ink)' : '1px solid var(--hairline)',
+              backgroundColor: slot.isCurrent ? 'var(--surface-white)' : 'var(--canvas)',
               display: 'flex',
               flexDirection: 'column',
               gap: '8px'
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ 
-                  width: '28px', 
-                  height: '28px', 
-                  background: slot.joined ? 'var(--ink)' : 'var(--hairline-strong)', 
+                  width: '32px', 
+                  height: '32px', 
+                  borderRadius: '50%',
+                  background: slot.joined ? 'var(--ink)' : 'var(--dust-taupe)', 
                   color: 'var(--canvas)',
                   display: 'flex',
                   alignItems: 'center',

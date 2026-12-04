@@ -35,9 +35,9 @@ export default function VerificationResult({ result, onReset }) {
       {/* Main Results Grid */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', margin: '32px 0' }}>
         {/* Secure Result Cell */}
-        <div style={{ background: 'var(--surface-soft)', border: '1px solid var(--hairline-strong)', padding: '24px' }}>
+        <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '24px' }}>
           <span className="caption">RECONSTRUCTED SECURE OUTPUT</span>
-          <div style={{ fontSize: '48px', fontWeight: 700, color: 'var(--primary)', lineHeight: 1.1, margin: '8px 0' }}>
+          <div style={{ fontSize: '48px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', lineHeight: 1.1, margin: '8px 0' }}>
             {result.result || result.secure_result}
           </div>
           <span className="body-sm" style={{ color: 'var(--muted)' }}>
@@ -49,9 +49,9 @@ export default function VerificationResult({ result, onReset }) {
         </div>
 
         {/* Plaintext Baseline Cell */}
-        <div style={{ background: 'var(--surface-soft)', border: '1px solid var(--hairline-strong)', padding: '24px' }}>
+        <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '24px' }}>
           <span className="caption">AUTHORITATIVE AUDIT BASELINE</span>
-          <div style={{ fontSize: '48px', fontWeight: 700, color: 'var(--ink)', lineHeight: 1.1, margin: '8px 0' }}>
+          <div style={{ fontSize: '48px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', lineHeight: 1.1, margin: '8px 0' }}>
             {result.expected_plaintext}
           </div>
           <span className="body-sm" style={{ color: 'var(--muted)' }}>
@@ -63,9 +63,9 @@ export default function VerificationResult({ result, onReset }) {
         </div>
 
         {/* Risk Assessment Cell */}
-        <div style={{ background: 'var(--surface-soft)', border: '1px solid var(--hairline-strong)', padding: '24px' }}>
+        <div style={{ background: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '24px' }}>
           <span className="caption">COLLABORATIVE RISK INDICATOR</span>
-          <div style={{ fontSize: '32px', fontWeight: 700, color: isElevated ? 'var(--warning)' : 'var(--success)', lineHeight: 1.2, margin: '8px 0' }}>
+          <div style={{ fontSize: '32px', fontWeight: 500, letterSpacing: '-0.02em', color: isElevated ? 'var(--warning)' : 'var(--success)', lineHeight: 1.2, margin: '8px 0' }}>
             {isElevated ? 'ELEVATED RISK' : 'LOW RISK'}
           </div>
           <span className="body-sm" style={{ color: 'var(--muted)' }}>
@@ -78,7 +78,7 @@ export default function VerificationResult({ result, onReset }) {
       </div>
 
       {/* Protocol Metrics */}
-      <div style={{ backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline)', padding: '20px', marginBottom: '24px' }}>
+      <div style={{ backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '22px', marginBottom: '24px' }}>
         <h4 className="title-sm" style={{ marginBottom: '12px' }}>SECURE PROTOCOL EXECUTION TELEMETRY</h4>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }} className="body-sm">
           <div>
@@ -101,12 +101,12 @@ export default function VerificationResult({ result, onReset }) {
       </div>
 
       {/* Mathematical trace accordion */}
-      <div style={{ backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', padding: '20px', marginBottom: '24px' }}>
+      <div style={{ backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '22px', marginBottom: '24px' }}>
         <h4 className="title-sm" style={{ marginBottom: '8px' }}>COLLABORATIVE COMPUTATION AUDIT TRACE</h4>
         <p className="body-sm" style={{ color: 'var(--body)', marginBottom: '12px' }}>
           For feature vector <code style={{ fontWeight: 700 }}>x = [10, 8, 1]</code> and model weight vector <code style={{ fontWeight: 700 }}>w = [2, 3, 5]</code>:
         </p>
-        <div style={{ fontFamily: 'monospace', fontSize: '13px', background: 'var(--canvas)', padding: '12px 16px', border: '1px solid var(--hairline-strong)', color: 'var(--ink)' }}>
+        <div style={{ fontFamily: 'monospace', fontSize: '13px', background: 'var(--surface-white)', borderRadius: '20px', padding: '16px 20px', border: '1px solid var(--hairline)', color: 'var(--ink)' }}>
           <div>1. Coordinate-wise dot product terms: (10 × 2) + (8 × 3) + (1 × 5) = 20 + 24 + 5 = 49</div>
           <div>2. Beaver multiplication per coordinate: z_i = w_i + e·u_i + d·v_i (+ d·e for node 0)</div>
           <div>3. Homomorphic aggregation across all nodes reconstructs exact scalar sum: 49</div>

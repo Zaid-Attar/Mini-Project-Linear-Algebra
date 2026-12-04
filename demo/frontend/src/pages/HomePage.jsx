@@ -71,12 +71,50 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
 
   return (
     <div>
-      {/* Enterprise Financial Header / Hero */}
-      <section className="hero-band-dark">
-        <div className="container">
-          <div style={{ maxWidth: '960px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-              <span className="badge badge-primary" style={{ textTransform: 'uppercase', letterSpacing: '1.5px', fontSize: '11px' }}>
+      {/* Dark Stadium Hero Frame */}
+      <div style={{ padding: '0 24px' }}>
+        <section className="hero-band-dark">
+          {/* Decorative Light Signal Orange Orbital Arcs */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 420"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              pointerEvents: 'none',
+              opacity: 0.45,
+            }}
+          >
+            <path
+              d="M -80 340 Q 420 40 1280 240"
+              fill="none"
+              stroke="#F37338"
+              strokeWidth="1.2"
+            />
+            <circle
+              cx="1040"
+              cy="190"
+              r="140"
+              fill="none"
+              stroke="#F37338"
+              strokeWidth="1"
+              strokeOpacity="0.45"
+            />
+          </svg>
+
+          <div style={{ position: 'relative', zIndex: 1, maxWidth: '880px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px', flexWrap: 'wrap' }}>
+              <span
+                className="badge"
+                style={{
+                  backgroundColor: 'rgba(243, 240, 238, 0.12)',
+                  color: '#F3F0EE',
+                  border: '1px solid rgba(243, 240, 238, 0.24)',
+                }}
+              >
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#F37338' }} />
                 Financial Privacy Infrastructure
               </span>
               <span className="caption" style={{ color: 'var(--on-dark-soft)' }}>
@@ -84,20 +122,20 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
               </span>
             </div>
 
-            <h1 className="display-xl" style={{ marginBottom: '20px' }}>
+            <h1 className="display-xl" style={{ marginBottom: '24px' }}>
               Cross-Bank Collaborative Fraud Risk Intelligence
             </h1>
 
-            <p className="body-md" style={{ color: 'var(--on-dark-soft)', fontSize: '18px', marginBottom: '36px', maxWidth: '820px', lineHeight: 1.6 }}>
+            <p className="body-md" style={{ color: 'var(--on-dark-soft)', fontSize: '18px', marginBottom: '40px', maxWidth: '780px', lineHeight: 1.5 }}>
               Enable financial institutions to jointly compute collaborative fraud-risk scores and detect multi-bank syndicates using additive secret sharing and Beaver multiplication triples — with strict mathematical guarantees that raw customer records and proprietary transaction data never leave local bank perimeters.
             </p>
 
-            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
               {session ? (
                 <button 
                   onClick={() => onNavigate('workspace')} 
                   className="btn btn-primary"
-                  style={{ height: '48px', padding: '0 24px', fontSize: '14px' }}
+                  style={{ height: '48px', padding: '0 26px', fontSize: '15px' }}
                 >
                   Return to Active Session ({session.session_id.slice(0, 12)}...)
                   <ArrowRight size={16} />
@@ -106,7 +144,7 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
                 <button 
                   onClick={() => onNavigate('create')} 
                   className="btn btn-primary"
-                  style={{ height: '48px', padding: '0 24px', fontSize: '14px' }}
+                  style={{ height: '48px', padding: '0 26px', fontSize: '15px' }}
                 >
                   <Building2 size={18} />
                   Initialize New Bank Session
@@ -117,7 +155,7 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
               <button 
                 onClick={() => onNavigate('join')} 
                 className="btn btn-secondary-on-dark"
-                style={{ height: '48px', padding: '0 24px', fontSize: '14px' }}
+                style={{ height: '48px', padding: '0 26px', fontSize: '15px' }}
               >
                 Join Session With Code
               </button>
@@ -125,15 +163,15 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
               <button 
                 onClick={() => onNavigate('batch')} 
                 className="btn btn-secondary-on-dark"
-                style={{ height: '48px', padding: '0 24px', fontSize: '14px' }}
+                style={{ height: '48px', padding: '0 26px', fontSize: '15px' }}
               >
                 <Database size={16} />
                 Batch Dataset Ingestion
               </button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <MTricolorBar />
 
@@ -166,12 +204,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
             {/* KPI 1 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">ACTIVE COLLABORATIONS</span>
-                <Building2 size={20} color="var(--primary)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Building2 size={18} color="var(--ink)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--ink)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', margin: '12px 0 4px 0' }}>
                 {metrics.total_active_sessions}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -180,12 +220,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </div>
 
             {/* KPI 2 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">PARTICIPATING BANK NODES</span>
-                <Users size={20} color="var(--primary)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Users size={18} color="var(--ink)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--ink)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', margin: '12px 0 4px 0' }}>
                 {metrics.total_participating_banks}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -194,12 +236,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </div>
 
             {/* KPI 3 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">AWAITING BANK NODES</span>
-                <Clock size={20} color="var(--warning)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(207, 69, 0, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Clock size={18} color="var(--warning)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--ink)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', margin: '12px 0 4px 0' }}>
                 {metrics.sessions_awaiting_participants}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -208,12 +252,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </div>
 
             {/* KPI 4 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">READY FOR COMPUTATION</span>
-                <Play size={20} color="var(--primary)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(56, 96, 190, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Play size={18} color="var(--link-blue)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--primary)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--link-blue)', margin: '12px 0 4px 0' }}>
                 {metrics.sessions_ready_to_compute}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -222,12 +268,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </div>
 
             {/* KPI 5 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">COMPLETED EVALUATIONS</span>
-                <CheckCircle size={20} color="var(--success)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(27, 122, 67, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <CheckCircle size={18} color="var(--success)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--ink)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--ink)', margin: '12px 0 4px 0' }}>
                 {metrics.completed_computations}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -236,12 +284,14 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </div>
 
             {/* KPI 6 */}
-            <div className="card" style={{ padding: '24px' }}>
+            <div className="card" style={{ padding: '28px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <span className="caption">VERIFICATIONS PASSED</span>
-                <ShieldCheck size={20} color="var(--success)" />
+                <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'rgba(27, 122, 67, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <ShieldCheck size={18} color="var(--success)" />
+                </div>
               </div>
-              <div style={{ fontSize: '38px', fontWeight: 700, color: 'var(--success)', margin: '12px 0 4px 0' }}>
+              <div style={{ fontSize: '38px', fontWeight: 500, letterSpacing: '-0.02em', color: 'var(--success)', margin: '12px 0 4px 0' }}>
                 {metrics.verifications_passed}
               </div>
               <p className="caption" style={{ color: 'var(--muted)' }}>
@@ -256,10 +306,10 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
       <section className="section-padding" style={{ paddingTop: '16px', paddingBottom: '48px' }}>
         <div className="container">
           <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-            <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+            <div style={{ padding: '28px 32px', borderBottom: '1px solid var(--hairline)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <h3 className="title-md">Active Financial Collaboration Sessions</h3>
-                <p className="body-sm" style={{ color: 'var(--muted)', marginTop: '2px' }}>
+                <p className="body-sm" style={{ color: 'var(--muted)', marginTop: '4px' }}>
                   Live multi-party computation sessions currently maintained on the C++ backend
                 </p>
               </div>
@@ -267,7 +317,7 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
               <button 
                 onClick={() => onNavigate('create')} 
                 className="btn btn-primary"
-                style={{ height: '38px', fontSize: '13px', padding: '0 16px' }}
+                style={{ height: '40px', fontSize: '13px', padding: '0 20px' }}
               >
                 + New Collaboration
               </button>
@@ -275,7 +325,7 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
 
             {sessionsList.length === 0 ? (
               <div style={{ padding: '48px 24px', textAlign: 'center' }}>
-                <div style={{ width: '48px', height: '48px', background: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
+                <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--canvas)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
                   <Building2 size={24} color="var(--muted)" />
                 </div>
                 <h4 className="title-sm" style={{ marginBottom: '8px' }}>No Active Collaboration Sessions</h4>
@@ -317,7 +367,7 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
                             </div>
                           </td>
                           <td>
-                            <code style={{ fontSize: '14px', fontWeight: 700, letterSpacing: '1.5px', color: 'var(--primary)', padding: '2px 8px', background: 'var(--surface-soft)' }}>
+                            <code style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '1.5px', color: 'var(--ink)', padding: '5px 14px', borderRadius: '999px', background: 'var(--canvas)', border: '1px solid var(--hairline)' }}>
                               {s.join_code}
                             </code>
                           </td>
@@ -370,11 +420,11 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
       </section>
 
       {/* Product Architecture & Privacy Guarantees */}
-      <section style={{ backgroundColor: 'var(--surface-soft)', padding: '64px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)' }}>
+      <section style={{ backgroundColor: 'var(--surface-lifted)', padding: '72px 0', borderTop: '1px solid var(--hairline)', borderBottom: '1px solid var(--hairline)' }}>
         <div className="container">
-          <div style={{ marginBottom: '40px', maxWidth: '800px' }}>
-            <span className="label-uppercase" style={{ color: 'var(--primary)' }}>ENTERPRISE PRIVACY ASSURANCE</span>
-            <h2 className="display-sm" style={{ marginTop: '8px', marginBottom: '12px' }}>
+          <div style={{ marginBottom: '44px', maxWidth: '800px' }}>
+            <span className="label-uppercase" style={{ color: 'var(--ink)' }}>ENTERPRISE PRIVACY ASSURANCE</span>
+            <h2 className="display-md" style={{ marginTop: '10px', marginBottom: '12px' }}>
               Rigorous Mathematical Privacy Guarantees
             </h2>
             <p className="body-md" style={{ color: 'var(--muted)' }}>
@@ -382,42 +432,42 @@ export default function HomePage({ onNavigate, session, onSelectSession }) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-            <div className="card">
-              <div style={{ width: '44px', height: '44px', background: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                <Lock size={22} color="var(--primary)" />
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px' }}>
+            <div className="card" style={{ backgroundColor: 'var(--canvas)', padding: '32px' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-white)', border: '1px solid var(--hairline)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Lock size={22} color="var(--ink)" />
               </div>
-              <h3 className="title-md" style={{ marginBottom: '8px' }}>Additive Secret Sharing</h3>
+              <h3 className="title-md" style={{ marginBottom: '10px' }}>Additive Secret Sharing</h3>
               <p className="body-sm" style={{ color: 'var(--muted)' }}>
                 Local feature vectors are split into information-theoretically secure pseudo-random shares. No subset of colluding parties can reconstruct original customer data.
               </p>
             </div>
 
-            <div className="card">
-              <div style={{ width: '44px', height: '44px', background: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                <Cpu size={22} color="var(--primary)" />
+            <div className="card" style={{ backgroundColor: 'var(--canvas)', padding: '32px' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-white)', border: '1px solid var(--hairline)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <Cpu size={22} color="var(--ink)" />
               </div>
-              <h3 className="title-md" style={{ marginBottom: '8px' }}>Beaver Multiplication Triples</h3>
+              <h3 className="title-md" style={{ marginBottom: '10px' }}>Beaver Multiplication Triples</h3>
               <p className="body-sm" style={{ color: 'var(--muted)' }}>
                 Non-linear collaborative inner products are calculated securely by consuming pre-distributed Beaver triples, safeguarding weights and features throughout execution.
               </p>
             </div>
 
-            <div className="card">
-              <div style={{ width: '44px', height: '44px', background: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                <FileCheck2 size={22} color="var(--primary)" />
+            <div className="card" style={{ backgroundColor: 'var(--canvas)', padding: '32px' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-white)', border: '1px solid var(--hairline)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <FileCheck2 size={22} color="var(--ink)" />
               </div>
-              <h3 className="title-md" style={{ marginBottom: '8px' }}>Deterministic Feature Ingestion</h3>
+              <h3 className="title-md" style={{ marginBottom: '10px' }}>Deterministic Feature Ingestion</h3>
               <p className="body-sm" style={{ color: 'var(--muted)' }}>
                 Synthetic transaction attributes (amount anomaly, transaction velocity, recipient risk) are deterministically mapped into normalized vectors prior to sharing.
               </p>
             </div>
 
-            <div className="card">
-              <div style={{ width: '44px', height: '44px', background: 'var(--surface-soft)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '16px' }}>
-                <ShieldCheck size={22} color="var(--primary)" />
+            <div className="card" style={{ backgroundColor: 'var(--canvas)', padding: '32px' }}>
+              <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--surface-white)', border: '1px solid var(--hairline)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '20px' }}>
+                <ShieldCheck size={22} color="var(--ink)" />
               </div>
-              <h3 className="title-md" style={{ marginBottom: '8px' }}>Authoritative Verification</h3>
+              <h3 className="title-md" style={{ marginBottom: '10px' }}>Authoritative Verification</h3>
               <p className="body-sm" style={{ color: 'var(--muted)' }}>
                 Every collaborative evaluation is audited against an authoritative verification baseline, ensuring absolute mathematical correctness and zero numerical drift.
               </p>

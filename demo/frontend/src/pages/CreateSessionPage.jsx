@@ -47,7 +47,7 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
         <div className="card" style={{ marginTop: '32px' }}>
           <form onSubmit={handleSubmit}>
             {error && (
-              <div style={{ padding: '12px 16px', backgroundColor: 'rgba(220, 38, 38, 0.08)', borderLeft: '3px solid var(--error)', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <AlertTriangle size={18} />
                 {error}
               </div>
@@ -114,12 +114,12 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
             </div>
 
             {/* Participating Bank Slots Preview */}
-            <div style={{ backgroundColor: 'var(--surface-soft)', padding: '20px', border: '1px solid var(--hairline)', marginBottom: '24px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                <span className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)' }}>
+            <div style={{ backgroundColor: 'var(--canvas)', padding: '24px', borderRadius: '24px', border: '1px solid var(--hairline)', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                <span className="label-uppercase" style={{ fontSize: '12px', color: 'var(--muted)' }}>
                   PARTICIPATING INSTITUTION SLOTS ({countNum} BANKS)
                 </span>
-                <span className="badge badge-primary" style={{ fontSize: '10px' }}>
+                <span className="badge badge-primary" style={{ fontSize: '11px' }}>
                   Dynamic Participant Allocation
                 </span>
               </div>
@@ -128,10 +128,11 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
                   <div 
                     key={letter}
                     style={{
-                      padding: '8px 14px',
-                      background: idx === 0 ? 'var(--primary)' : 'var(--canvas)',
-                      color: idx === 0 ? '#ffffff' : 'var(--ink)',
-                      border: idx === 0 ? '1px solid var(--primary)' : '1px solid var(--hairline-strong)',
+                      padding: '8px 16px',
+                      borderRadius: '999px',
+                      background: idx === 0 ? 'var(--ink)' : 'var(--surface-white)',
+                      color: idx === 0 ? 'var(--canvas)' : 'var(--ink)',
+                      border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hairline-strong)',
                       fontSize: '12px',
                       fontWeight: 700,
                       display: 'flex',
@@ -140,7 +141,7 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
                     }}
                   >
                     <span>Bank {letter}</span>
-                    <span style={{ fontSize: '10px', opacity: 0.8, fontWeight: 400 }}>
+                    <span style={{ fontSize: '10px', opacity: 0.8, fontWeight: 450 }}>
                       {idx === 0 ? '(Coordinator)' : idx === 1 ? '(Co-Party)' : '(Participant)'}
                     </span>
                   </div>
@@ -151,7 +152,7 @@ export default function CreateSessionPage({ onCreateSession, onNavigate }) {
               </p>
             </div>
 
-            <div style={{ backgroundColor: 'var(--surface-soft)', padding: '20px', border: '1px solid var(--hairline)', marginBottom: '32px' }}>
+            <div style={{ backgroundColor: 'var(--canvas)', padding: '24px', borderRadius: '24px', border: '1px solid var(--hairline)', marginBottom: '32px' }}>
               <h4 className="title-sm" style={{ marginBottom: '8px' }}>SESSION COORDINATOR ROLE</h4>
               <p className="body-sm" style={{ color: 'var(--body)' }}>
                 Creating this session will assign your current workspace as <strong>Bank A (Session Coordinator)</strong> and generate a secure 6-character invitation code for the other {countNum - 1} participating banks.

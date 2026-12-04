@@ -65,7 +65,7 @@ export default function JoinSessionPage({ onJoinSession, onNavigate, initialCode
         <div className="card" style={{ marginTop: '32px' }}>
           <form onSubmit={handleSubmit}>
             {error && (
-              <div style={{ padding: '12px 16px', backgroundColor: 'rgba(220, 38, 38, 0.08)', borderLeft: '3px solid var(--error)', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '24px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <AlertTriangle size={18} />
                 {error}
               </div>

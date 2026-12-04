@@ -114,13 +114,13 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
       </div>
 
       {isSubmitted && existingFeatures ? (
-        <div style={{ backgroundColor: 'var(--surface-soft)', border: '1px solid var(--hairline-strong)', padding: '20px', marginBottom: '20px' }}>
+        <div style={{ backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '20px', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--success)', marginBottom: '8px' }}>
             <CheckCircle2 size={20} />
             <strong style={{ fontSize: '15px' }}>Input Submitted &amp; Cryptographically Encoded</strong>
           </div>
           <p className="body-sm" style={{ color: 'var(--body)' }}>
-            Normalized local feature vector: <code style={{ fontWeight: 700, fontSize: '16px', color: 'var(--primary)', padding: '2px 8px', background: 'var(--canvas)' }}>[{existingFeatures.join(', ')}]</code>
+            Normalized local feature vector: <code style={{ fontWeight: 700, fontSize: '15px', color: 'var(--ink)', padding: '4px 12px', borderRadius: '999px', background: 'var(--surface-white)', border: '1px solid var(--hairline)' }}>[{existingFeatures.join(', ')}]</code>
           </p>
           <p className="caption" style={{ marginTop: '8px', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <Lock size={12} /> Additive secret shares generated locally. Zero plaintext disclosed to other participants.
@@ -130,7 +130,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
 
       <form onSubmit={handleSubmit}>
         {error && (
-          <div style={{ padding: '12px 16px', backgroundColor: 'rgba(220, 38, 38, 0.08)', borderLeft: '3px solid var(--error)', marginBottom: '20px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ padding: '14px 20px', backgroundColor: 'rgba(200, 30, 30, 0.08)', border: '1px solid rgba(200, 30, 30, 0.25)', borderRadius: '20px', marginBottom: '20px', color: 'var(--error)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
             <AlertTriangle size={18} />
             {error}
           </div>
@@ -240,7 +240,7 @@ export default function TransactionForm({ participantId, onSubmitTransaction, on
             </div>
 
             {/* Feature Extraction Pipeline Breakdown */}
-            <div style={{ backgroundColor: 'var(--surface-card)', border: '1px solid var(--hairline)', padding: '16px', marginBottom: '24px' }}>
+            <div style={{ backgroundColor: 'var(--canvas)', border: '1px solid var(--hairline)', borderRadius: '24px', padding: '20px', marginBottom: '24px' }}>
               <div className="label-uppercase" style={{ fontSize: '11px', color: 'var(--muted)', marginBottom: '8px' }}>
                 LOCAL DETERMINISTIC FEATURE ENGINEERING:
               </div>
