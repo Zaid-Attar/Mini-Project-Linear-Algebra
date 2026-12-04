@@ -1,0 +1,36 @@
+# Version control & editor artifacts
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+
+# Build outputs & dependencies
+build
+demo/backend/build
+demo/frontend/node_modules
+demo/frontend/dist
+**/__pycache__
+*.pyc
+*.exe
+
+# Local environments & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Documentation & non-runtime directories
+docs
+graphify-out
+examples
+network
+src
+worklet-1
+worklet-2
+worklet-3
+.temp_docs
+
